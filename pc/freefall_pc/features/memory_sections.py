@@ -118,7 +118,7 @@ def section_lines(name: str, title: str, lines) -> list[str]:
 @hooks.memory_lines
 def memory(ctx):
     """Every saved section as memory lines, newest state on disk; model providers only."""
-    if ctx.request.get("vendor") in ("fake", "controls"):
+    if not hasattr(ctx, "config") or ctx.request.get("vendor") in ("fake", "controls"):
         return []
     out: list[str] = []
     used = 0

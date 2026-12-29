@@ -52,7 +52,7 @@ def _state(ctx) -> dict:
 
 def record(ctx, role: str, text: object, source: str) -> None:
     """Append one local entry; a save failure is logged and never ends the task."""
-    if not enabled(ctx):
+    if not enabled(ctx) or not hasattr(ctx, "config"):
         return
     if not isinstance(text, str) or not text.strip():
         return
@@ -125,7 +125,7 @@ def _clip(text: str) -> str:
 
 def memory_lines(ctx) -> list[str]:
     """Newest saved exchanges that fit the budget, oldest first, newest kept."""
-    if not enabled(ctx):
+    if not enabled(ctx) or not hasattr(ctx, "config"):
         return []
     try:
         entries = open_store(ctx.config).recent(min(RECENT_LIMIT, MAX_RECENT))

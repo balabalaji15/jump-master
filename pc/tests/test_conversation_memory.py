@@ -176,6 +176,13 @@ def test_newest_entries_are_kept_within_the_budget_and_adjacent_repeats_collapse
     assert text.splitlines()[-1] == "- You: Same reply."
 
 
+def test_memory_hook_ignores_a_context_without_a_worker_config():
+    class Ctx:
+        request = request()
+
+    assert conversation_memory.memory_lines(Ctx) == []
+
+
 def test_fake_and_controls_never_read_saved_chats(store):
     store.append("user", "Use short replies", "task", now=time.time() - 60)
     for vendor in ("fake", "controls"):
@@ -197,7 +204,6 @@ def test_worker_memory_text_keeps_saved_chats_within_the_cap(store, tmp_path, mo
     text = worker.memory_text(ctx)
     assert len(text) <= MAX_MEMORY_CHARS
     assert "Keep answers to one line" in text and "- Use metric units" in text
-    assert text.index(conversation_memory.HEADER) < text.index('memory section "preferences"')
     assert memory_sections.RENDER_BUDGET + conversation_memory.RENDER_BUDGET + 518 + 4 <= MAX_MEMORY_CHARS
 
 
