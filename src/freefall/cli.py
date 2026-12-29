@@ -1412,6 +1412,22 @@ def build_parser() -> argparse.ArgumentParser:
     nr.add_argument("app")
     nsub.add_parser("clear", help="forget all notes for all apps")
     notes.set_defaults(func=cmd_notes)
+
+    memory = sub.add_parser("memory", help="local agent memory kept in independent sections on this PC")
+    memory.add_argument("--config", help="TOML config path")
+    msub = memory.add_subparsers(dest="memory_cmd")
+    msub.add_parser("list", help="show every memory section (the default)")
+    ma = msub.add_parser("add", help='add a line to a section: freefall memory add preferences "Use metric units"')
+    ma.add_argument("section")
+    ma.add_argument("text")
+    ma.add_argument("--title", help="display name for a new section")
+    mr = msub.add_parser("remove", help="forget one memory section")
+    mr.add_argument("section")
+    msub.add_parser("clear", help="forget every memory section")
+    mc = msub.add_parser("chats", help="show the saved chats that guide Jump Master's reply style")
+    mc.add_argument("--limit", type=int, default=20, help="how many recent entries to show (default 20)")
+    mc.add_argument("--clear", action="store_true", help="forget every saved chat entry")
+    memory.set_defaults(func=cmd_memory)
     return p
 
 
@@ -1430,6 +1446,69 @@ def _running_apps() -> list[tuple[str, str]]:
         if shown and url is not None:
             out.append((str(url.lastPathComponent()), str(shown)))
     return out
+
+
+def cmd_memory(args) -> int:
+    from datetime import datetime
+
+    from .conversation_store import ConversationStore, ConversationStoreError
+    from .memory_store import (
+        MAX_LINE_CHARS,
+        MAX_LINES,
+        MAX_SECTIONS,
+        MAX_SECTION_CHARS,
+        MemoryStore,
+        MemoryStoreError,
+    )
+
+    cfg = _config_from_args(args)
+    store = MemoryStore.in_data_dir(cfg.data_dir)
+    try:
+        match args.memory_cmd or "list":
+            case "chats":
+                chats = ConversationStore.in_data_dir(cfg.data_dir)
+                if getattr(args, "clear", False):
+                    removed = chats.clear()
+                    print(f"removed {removed} saved chat entr" + ("y" if removed == 1 else "ies"))
+                    return 0
+                entries = chats.recent(args.limit)
+                if not entries:
+                    print('no saved chats yet: they are kept during Jump Master tasks')
+                for entry in entries:
+                    when = datetime.fromtimestamp(entry.ts).strftime("%Y-%m-%d %H:%M:%S")
+                    who = "User" if entry.role == "user" else "Jump Master"
+                    source = f" ({entry.source})" if entry.source else ""
+                    print(f"{when} {who}{source}: {entry.text}")
+                print(f"({len(entries)} newest saved chat entries in {chats.root})")
+                return 0
+            case "add":
+                section = store.add(args.section, args.text, title=getattr(args, "title", None))
+                print(f"{section.name} ({section.title}): {len(section.lines)} of {MAX_LINES} lines")
+            case "remove":
+                if not store.delete(args.section):
+                    print(f"no memory section named {args.section}")
+                    return 1
+                print(f"removed the memory section {args.section}")
+            case "clear":
+                removed = store.clear()
+                print(f"removed {removed} memory section" + ("" if removed == 1 else "s"))
+            case _:
+                sections = store.sections()
+                if not sections:
+                    print('no memory sections yet: freefall memory add <section> "<line>"')
+                for section in sections:
+                    print(f"{section.name} ({section.title}):")
+                    for line in section.lines:
+                        print(f"  - {line}")
+                print(
+                    f"(up to {MAX_SECTIONS} sections, {MAX_LINES} lines each, "
+                    f"{MAX_SECTION_CHARS} characters per section ({MAX_LINE_CHARS} per line); "
+                    f"one file per section in {store.root})"
+                )
+    except (MemoryStoreError, ConversationStoreError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
 
 
 def cmd_notes(args) -> int:

@@ -6,6 +6,7 @@ so each works as a decorator:
     hooks.request_field("timer", validate=check_timer)   # a request field
     @hooks.on_config                                    # fn(cfg, req) -> None or Config
     @hooks.on_op("pause")                               # fn(ctx, msg), sync or async
+    @hooks.on_user_text                                 # fn(ctx, source, text): accepted typed words
     @hooks.on_client_message("ax.elements")             # fn(ctx, event) -> see below
     @hooks.on_brain_message("computer.commands")
     @hooks.on_brain_media                               # fn(ctx, data) -> None or DROP
@@ -63,6 +64,7 @@ class Registry:
         self.fields = {}          # name -> validate(value, req) or None
         self.config = []          # fn(cfg, req)
         self.ops = {}             # op -> fn(ctx, msg)
+        self.inputs = []          # fn(ctx, source, text): accepted typed words
         self.client_messages = []  # (types or None, fn)
         self.brain_messages = []
         self.brain_media = []     # fn(ctx, data) for binary frames from the brain
@@ -126,6 +128,25 @@ def on_op(op):
         _registry.ops[op] = fn
         return fn
     return register
+
+
+def on_user_text(fn):
+    """`fn(ctx, source, text)` sees the person's accepted typed words: a Live
+    message (`live_text`), an answer to a question (`answer`) or a change to the
+    running task (`correction`). Sync, short and optional: a failure is logged
+    and ignored."""
+    _registry.inputs.append(fn)
+    return fn
+
+
+def user_text(ctx, source, text):
+    """Tell on_user_text hooks about words a feature just accepted."""
+    for fn in _registry.inputs:
+        try:
+            fn(ctx, source, text)
+        except Exception as exc:  # noqa: BLE001 - a listener never breaks the feature
+            from . import events
+            events.log("user text hook failed: " + repr(exc)[:300])
 
 
 def _message_hook(target, types):

@@ -453,9 +453,11 @@ def typed(ctx, msg):
     if not isinstance(text, str) or not text.strip() or len(text) > MAX_TYPED or "\0" in text:
         events.log("live: a typed line could not be read")
         return
+    text = text.strip()
+    hooks.user_text(ctx, "live_text", text)
     if s["on"] and s["agent"] is not None:
-        return _type(ctx, s["agent"], text.strip())
-    s["typed"].append(text.strip())
+        return _type(ctx, s["agent"], text)
+    s["typed"].append(text)
 
 
 async def _type(ctx, agent, text):

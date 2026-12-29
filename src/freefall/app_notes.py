@@ -13,10 +13,12 @@ from __future__ import annotations
 import json
 import os
 import tempfile
-import time
 from contextlib import contextmanager
 from pathlib import Path
 
+from . import local_file
+
+# Kept as module attributes: tests patch these to stand in for Windows.
 try:
     import fcntl
 except ImportError:  # Windows: msvcrt.locking below instead
@@ -26,46 +28,14 @@ try:
 except ImportError:  # macOS and Linux: fcntl.flock above
     msvcrt = None
 
-LOCK_WAIT_S = 10.0  # how long a writer waits for another one on Windows
-# Windows: another program can hold the notes file open for a moment (a
-# reader, a virus scan); renaming over it or deleting it is retried then.
-SHARING_RETRY_S = (0.001, 0.004, 0.016, 0.032, 0.064)
+LOCK_WAIT_S = local_file.LOCK_WAIT_S
+SHARING_RETRY_S = local_file.SHARING_RETRY_S
 
 FILE_NAME = "app-notes.json"
 MAX_APPS = 10
 MAX_LINES = 5  # per app
 MAX_CHARS = 200  # per line
 MAX_APP_NAME = 256
-
-
-def _lock_windows(fd: int) -> None:
-    """The Windows equivalent of flock here: lock the first byte of the lock
-    file. LK_NBLCK fails at once while another writer (a process, or another
-    handle in this one) holds it, so wait with short sleeps, up to
-    LOCK_WAIT_S."""
-    deadline = time.monotonic() + LOCK_WAIT_S
-    while True:
-        os.lseek(fd, 0, os.SEEK_SET)
-        try:
-            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
-            return
-        except OSError:
-            if time.monotonic() >= deadline:
-                raise AppNotesError("another program kept the per-app notes locked; try again") from None
-            time.sleep(0.01)
-
-
-def _while_shared(op):
-    """Run `op`, retrying when Windows says another program has the file open
-    (winerror 5 or 32); any other error is raised at once."""
-    for delay in SHARING_RETRY_S:
-        try:
-            return op()
-        except PermissionError as exc:
-            if getattr(exc, "winerror", None) not in (5, 32):
-                raise
-            time.sleep(delay)
-    return op()
 
 
 class AppNotesError(ValueError):
@@ -184,23 +154,15 @@ class AppNotes:
         Windows. Writes go through a unique temp file and an atomic replace,
         so a reader never sees half a file."""
         # Private like the rest of the data folder (tasks, control endpoint).
-        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        fd = os.open(self.path.with_name(self.path.name + ".lock"), os.O_CREAT | os.O_RDWR, 0o600)
-        try:
-            if fcntl is not None:
-                fcntl.flock(fd, fcntl.LOCK_EX)
-                yield
-            elif msvcrt is not None:
-                _lock_windows(fd)
-                try:
-                    yield
-                finally:
-                    os.lseek(fd, 0, os.SEEK_SET)
-                    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
-            else:  # no lock call on this system: the atomic replace still keeps the file whole
-                yield
-        finally:
-            os.close(fd)  # closing releases a flock
+        with local_file.exclusive(
+            self.path.with_name(self.path.name + ".lock"),
+            AppNotesError,
+            "another program kept the per-app notes locked; try again",
+            fcntl_module=fcntl,
+            msvcrt_module=msvcrt,
+            wait=LOCK_WAIT_S,
+        ):
+            yield
 
     def _write(self, notes: dict[str, list[str]]) -> None:
         """Replace the file atomically. Call with the lock held."""
@@ -212,14 +174,14 @@ class AppNotes:
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:  # mkstemp makes it 0600
                 json.dump({"version": 1, "apps": notes}, fh, ensure_ascii=False, indent=2)
-            _while_shared(lambda: os.replace(tmp, self.path))
+            local_file.while_shared(lambda: os.replace(tmp, self.path), SHARING_RETRY_S)
         except BaseException:
             Path(tmp).unlink(missing_ok=True)
             raise
 
     def _unlink(self) -> None:
         try:
-            _while_shared(self.path.unlink)
+            local_file.while_shared(self.path.unlink, SHARING_RETRY_S)
         except FileNotFoundError:
             pass
 

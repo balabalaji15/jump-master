@@ -198,6 +198,7 @@ def answer(ctx, msg):
         return  # unknown, repeated, late, oversized or empty: ignored
     s["open"] = None
     future.set_result(text)
+    hooks.user_text(ctx, "answer", text)
 
 
 def follow_up(task, question, reply):

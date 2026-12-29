@@ -332,6 +332,7 @@ def correct(ctx, msg):
                 if review._unseen else "Answer the review first.")
     else:
         _freeze(ctx, token, text)
+        hooks.user_text(ctx, "correction", text)
 
 
 def _freeze(ctx, token, text):
