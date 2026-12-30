@@ -8,6 +8,7 @@ using System.Windows.Controls;
 // Network status in the companion and dashboard using Skyfall's existing tokens.
 partial class Desktop {
     TextBlock statusDashboardLine, statusCompanionLine;
+    FrameworkElement statusDashboardCard, statusCompanionCard;
     string statusPhase = "Idle";
     bool statusNetworkUp = true;
 
@@ -21,6 +22,13 @@ partial class Desktop {
         string text = FormatStatusOverlay();
         if(statusDashboardLine != null) statusDashboardLine.Text = text;
         if(statusCompanionLine != null) statusCompanionLine.Text = text;
+        bool showCard = statusPhase != "Idle" || !statusNetworkUp;
+        if(statusDashboardCard != null){
+            statusDashboardCard.Visibility = Show(showCard);
+            if(Dashboard != null)
+                Dashboard.Visibility = Show(System.Linq.Enumerable.Any(System.Linq.Enumerable.OfType<UIElement>(Dashboard.Children), c => c.Visibility == Visibility.Visible));
+        }
+        if(statusCompanionCard != null) statusCompanionCard.Visibility = Show(showCard);
         if(statusPhase == "Thinking" || statusPhase == "Working")
             SetState("status_overlay", statusPhase, StateBusy);
         else if(!statusNetworkUp)
@@ -46,8 +54,12 @@ partial class Desktop {
 
         statusDashboardLine = Ui.FactLine(FormatStatusOverlay());
         statusCompanionLine = Ui.FactLine(FormatStatusOverlay());
-        AddDashboardCard(490, delegate{ return Ui.Card(statusDashboardLine); });
-        AddCompanionCard(490, delegate{ return Ui.Card(statusCompanionLine); });
+        statusDashboardCard = Ui.Card(statusDashboardLine);
+        statusDashboardCard.Visibility = Visibility.Collapsed;
+        statusCompanionCard = Ui.Card(statusCompanionLine);
+        statusCompanionCard.Visibility = Visibility.Collapsed;
+        AddDashboardCard(490, delegate{ return statusDashboardCard; });
+        AddCompanionCard(490, delegate{ return statusCompanionCard; });
 
         TaskStarting += delegate(RunPlan plan){ UpdateStatusOverlay("Thinking"); };
         On("step", delegate(WorkerEvent e){ UpdateStatusOverlay("Working"); });
