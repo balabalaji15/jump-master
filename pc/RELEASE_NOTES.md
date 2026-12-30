@@ -1,13 +1,17 @@
 Skyfall 0.5.38 for Windows 11 x64
 
-This release adds Phase 1 safety, privacy, status, and context upgrades on top of Skyfall 0.5.37.
+This release completes Phases 1 to 4 of the Skyfall requirements roadmap on top of Skyfall 0.5.37.
 
 ## What is new in 0.5.38
 
-- **Encrypted local memory at rest**: Local memory sections and daily conversation logs are sealed with Windows DPAPI for your Windows account (`skyfall-dpapi:v1:`), with transparent compatibility for existing plaintext files.
+- **Encrypted local memory at rest**: Local memory sections, daily conversation logs, and daily activity logs are sealed with Windows DPAPI (`skyfall-dpapi:v1:`) for your Windows account, with transparent compatibility for existing plaintext files.
 - **Custom emergency stop voice phrase**: Set a personal emergency stop phrase in Settings (for example, "red alert") to halt Skyfall immediately in Live voice or hands-free mode, alongside Esc twice.
-- **Live status overlay**: The dashboard and companion now display real-time phase (`Idle`, `Thinking`, `Working`) and network availability status.
-- **Local time and region awareness**: Model tasks now receive your local date, time, time zone, UTC offset, and region automatically (toggleable in Settings, never sent to the offline demo or local commands).
+- **Live status overlay**: The dashboard and companion display real-time phase (`Idle`, `Thinking`, `Working`) and network availability status.
+- **Local time and region awareness**: Model tasks receive your local date, time, time zone, UTC offset, and region automatically (toggleable in Settings, never sent to the offline demo or local commands).
+- **Correction memory & daily activity log**: Mid-task corrections are remembered locally to avoid repeating past mistakes, and tasks are logged chronologically in encrypted daily files.
+- **User profile & custom voice commands**: Save your name, role, preferences, and up to 20 custom voice aliases in Settings.
+- **Dynamic tone matching, session continuity, visual verification & recovery**: Guides live voice and planner to match user tone with empathy, retain task context across app switches until explicitly closed, verify the screen before responding, and recover cleanly from unexpected pop-ups or lag.
+- **Download integrity, resource awareness & safe skill guidance**: SHA-256 verification helper for downloaded software, lightweight CPU/desk responsiveness query, and safe clarification guidance for unfamiliar requests.
 
 ## Make it sound like you
 

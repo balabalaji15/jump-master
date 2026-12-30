@@ -30,10 +30,10 @@ partial class Desktop {
     }
 
     void OnNetworkAvailabilityChanged(object sender, NetworkAvailabilityEventArgs e){
-        Dispatcher.BeginInvoke((Action)delegate{
+        win.Dispatcher.BeginInvoke(new Action(delegate{
             statusNetworkUp = e.IsAvailable;
             UpdateStatusOverlay(null);
-        });
+        }));
     }
 
     void Init_StatusOverlay(){
