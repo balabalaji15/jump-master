@@ -1,6 +1,13 @@
-Skyfall 0.5.37 for Windows 11 x64
+Skyfall 0.5.38 for Windows 11 x64
 
-Skyfall is the new name for Jump Master. Same app, same privacy and approvals, now with editable reply style, talking skills, OpenAI reply options, a startup guide and animation styles.
+This release adds Phase 1 safety, privacy, status, and context upgrades on top of Skyfall 0.5.37.
+
+## What is new in 0.5.38
+
+- **Encrypted local memory at rest**: Local memory sections and daily conversation logs are sealed with Windows DPAPI for your Windows account (`skyfall-dpapi:v1:`), with transparent compatibility for existing plaintext files.
+- **Custom emergency stop voice phrase**: Set a personal emergency stop phrase in Settings (for example, "red alert") to halt Skyfall immediately in Live voice or hands-free mode, alongside Esc twice.
+- **Live status overlay**: The dashboard and companion now display real-time phase (`Idle`, `Thinking`, `Working`) and network availability status.
+- **Local time and region awareness**: Model tasks now receive your local date, time, time zone, UTC offset, and region automatically (toggleable in Settings, never sent to the offline demo or local commands).
 
 ## Make it sound like you
 

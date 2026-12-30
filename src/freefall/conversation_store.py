@@ -30,7 +30,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from . import local_file
+from . import local_crypto, local_file
 from .redact import redact
 
 CONVERSATION_DIR = "conversations"
@@ -141,7 +141,7 @@ class ConversationStore:
         out = []
         for line in data.splitlines():
             try:
-                raw = json.loads(line)
+                raw = json.loads(local_crypto.open_text(line))
             except ValueError:
                 continue  # a half-written or hand-edited line never hides the rest
             entry = self._parse_entry(raw)
@@ -179,7 +179,7 @@ class ConversationStore:
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:  # mkstemp makes it 0600
                 for entry in entries:
-                    fh.write(json.dumps(entry.as_dict(), ensure_ascii=False) + "\n")
+                    fh.write(local_crypto.seal_text(json.dumps(entry.as_dict(), ensure_ascii=False)) + "\n")
             local_file.while_shared(lambda: os.replace(tmp, self.day_path(day)))
         except BaseException:
             Path(tmp).unlink(missing_ok=True)
@@ -213,7 +213,7 @@ class ConversationStore:
             if len(existing) >= MAX_PER_DAY:
                 self._write_file(day, [*existing[-(MAX_PER_DAY - 1) :], entry])
             else:
-                data = (json.dumps(entry.as_dict(), ensure_ascii=False) + "\n").encode("utf-8")
+                data = (local_crypto.seal_text(json.dumps(entry.as_dict(), ensure_ascii=False)) + "\n").encode("utf-8")
                 fd = os.open(path, os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
                 try:
                     view = memoryview(data)

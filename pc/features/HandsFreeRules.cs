@@ -71,8 +71,12 @@ static class Spoken {
             b.Append(Char.IsPunctuation(c) && c!='\'' && c!='-' ? ' ' : c);
         return String.Join(" ",b.ToString().Split((char[])null,StringSplitOptions.RemoveEmptyEntries)).Trim(' ','\'','-');
     }
+    public static string CustomStopPhrase = "";
     public static bool IsStop(string text){
-        string s=Polite.Replace(Norm(Clean(text)),"").Trim();
+        string normalized = Norm(Clean(text));
+        string custom = Norm(CustomStopPhrase);
+        if(custom.Length >= 2 && (" " + normalized + " ").IndexOf(" " + custom + " ", StringComparison.Ordinal) >= 0) return true;
+        string s=Polite.Replace(normalized,"").Trim();
         var words=s.Split((char[])null,StringSplitOptions.RemoveEmptyEntries);
         if(words.Length==0)return false;
         var ends=new bool[words.Length+1];ends[0]=true;

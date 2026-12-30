@@ -22,7 +22,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import local_file
+from . import local_crypto, local_file
 
 SECTION_VERSION = 1
 SECTION_DIR = "memory"
@@ -137,7 +137,8 @@ class MemoryStore:
         """Read one section file; raises MemoryStoreError when it is unusable."""
         name = path.stem
         try:
-            raw = json.loads(path.read_text(encoding="utf-8"))
+            text = local_crypto.open_text(path.read_text(encoding="utf-8"))
+            raw = json.loads(text)
         except (OSError, ValueError) as exc:
             raise MemoryStoreError(f"cannot read memory section {path.name}: {exc}") from exc
         if not isinstance(raw, dict):
@@ -226,17 +227,17 @@ class MemoryStore:
         fd, tmp = tempfile.mkstemp(dir=self.root, prefix=name + ".", suffix=".tmp")
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as fh:  # mkstemp makes it 0600
-                json.dump(
+                payload = json.dumps(
                     {
                         "version": SECTION_VERSION,
                         "name": section.name,
                         "title": section.title,
                         "lines": list(section.lines),
                     },
-                    fh,
                     ensure_ascii=False,
                     indent=2,
                 )
+                fh.write(local_crypto.seal_text(payload))
             local_file.while_shared(lambda: os.replace(tmp, self.section_path(name)))
         except BaseException:
             Path(tmp).unlink(missing_ok=True)
