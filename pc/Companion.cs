@@ -273,8 +273,8 @@ partial class Desktop {
         workWords.ToolTip=action;System.Windows.Automation.AutomationProperties.SetName(workWords,action);
         // A new state or a new kind of line cross-fades; words arriving while listening do not.
         string key=state+"|"+kind;
-        if(was && key!=pillWordsKey && SystemParameters.ClientAreaAnimation)
-            workWords.BeginAnimation(UIElement.OpacityProperty,new System.Windows.Media.Animation.DoubleAnimation(0,1,Theme.Motion));
+        if(was && key!=pillWordsKey && MotionStyle.Allowed)
+            workWords.BeginAnimation(UIElement.OpacityProperty,new System.Windows.Media.Animation.DoubleAnimation(0,1,MotionStyle.Motion));
         pillWordsKey=key;
         FitPill(line,kind=="heard" || kind=="task");
         if(!was)PositionBar();
@@ -368,14 +368,14 @@ partial class Desktop {
     void Glide(double left,double top,double width,double opacity,Action done){
         if(done!=null)glideDone.Add(done);
         glideTo=new[]{left,top,width,opacity};
-        if(!SystemParameters.ClientAreaAnimation || !bubble.IsVisible){GlideSet(glideTo);GlideStop();return;}
+        if(!MotionStyle.Allowed || !bubble.IsVisible){GlideSet(glideTo);GlideStop();return;}
         glideFrom=new[]{bubble.Left,bubble.Top,Double.IsNaN(card.Width)?card.ActualWidth:card.Width,bubble.Opacity};
         if(!glideClock.IsRunning)CompositionTarget.Rendering+=PillFrame;
         glideClock.Restart();
     }
     void PillFrame(object sender,EventArgs e){
         if(bubble==null || !bubble.IsVisible || closing){GlideSet(glideTo);GlideStop();return;}
-        double t=glideClock.Elapsed.TotalMilliseconds/Theme.Slide.TotalMilliseconds, k=DisplayLayout.Ease(t);
+        double t=Math.Min(1,glideClock.Elapsed.TotalMilliseconds/MotionStyle.Slide.TotalMilliseconds), k=DisplayLayout.Ease(t);
         var v=new double[4];
         for(int i=0;i<4;i++)v[i]=glideFrom[i]+(glideTo[i]-glideFrom[i])*k;
         GlideSet(v);

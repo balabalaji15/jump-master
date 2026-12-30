@@ -235,6 +235,10 @@ static class Theme {
     // no bounce). PillLinger: how long the pill shows a result before the idle bar returns.
     public static readonly TimeSpan Motion=TimeSpan.FromMilliseconds(120), Slide=TimeSpan.FromMilliseconds(200),
         PillLinger=TimeSpan.FromSeconds(3);
+    // The other animation styles (features/AnimationStyle.cs) stay within the same limit.
+    public static readonly TimeSpan MotionLimit=TimeSpan.FromMilliseconds(200),
+        GentleMotion=TimeSpan.FromMilliseconds(180), GentleSlide=TimeSpan.FromMilliseconds(200),
+        QuickMotion=TimeSpan.FromMilliseconds(70), QuickSlide=TimeSpan.FromMilliseconds(110);
     // The Live level meter redraws this often (about 15 times a second); a step or pointer
     // move this recent makes the Live state "Working".
     public static readonly TimeSpan MeterTick=TimeSpan.FromMilliseconds(66), WorkingFor=TimeSpan.FromSeconds(2);

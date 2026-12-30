@@ -221,8 +221,8 @@ partial class Desktop {
             SetWindowDisplayAffinity(hw,0x11);
         };
         arrows.Enqueue(marker);marker.Show();
-        if(SystemParameters.ClientAreaAnimation)
-            marker.BeginAnimation(Window.OpacityProperty,new System.Windows.Media.Animation.DoubleAnimation(0,1,Theme.Motion));
+        if(MotionStyle.Allowed)
+            marker.BeginAnimation(Window.OpacityProperty,new System.Windows.Media.Animation.DoubleAnimation(0,1,MotionStyle.Motion));
         hide.Stop();hide.Interval=TimeSpan.FromSeconds(mode==1?12:2);hide.Start();
     }
     // Dark or light window chrome (title bar) to match the palette.

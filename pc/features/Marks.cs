@@ -350,8 +350,8 @@ partial class Desktop {
         if(w.IsVisible)return;
         bool first=!w.IsLoaded;
         w.Show();
-        if(first && SystemParameters.ClientAreaAnimation)
-            w.BeginAnimation(Window.OpacityProperty,new System.Windows.Media.Animation.DoubleAnimation(0,1,Theme.Motion));
+        if(first && MotionStyle.Allowed)
+            w.BeginAnimation(Window.OpacityProperty,new System.Windows.Media.Animation.DoubleAnimation(0,1,MotionStyle.Motion));
     }
     static void Conceal(Window w){if(w.IsVisible)w.Hide();}
 

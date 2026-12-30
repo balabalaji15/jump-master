@@ -38,11 +38,21 @@ class OpenAIResponses:
     supports_images = True
     supports_audio_in = False
 
-    def __init__(self, model="gpt-6-luna", *, api_key=None, base_url="https://api.openai.com/v1"):
+    def __init__(
+        self,
+        model="gpt-6-luna",
+        *,
+        api_key=None,
+        base_url="https://api.openai.com/v1",
+        reasoning_effort="",
+        verbosity="",
+    ):
         self.model = model
         self.name = f"openai:{model}"
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
+        self.reasoning_effort = str(reasoning_effort or "").strip().lower()
+        self.verbosity = str(verbosity or "").strip().lower()
 
     def _count(self, event) -> bool:
         """The tokens of a reply that ended, whole or cut short: both are billed."""
@@ -66,6 +76,10 @@ class OpenAIResponses:
         cache_key = _prompt_cache_key(messages)
         if cache_key is not None:
             body["prompt_cache_key"] = cache_key
+        if self.reasoning_effort:
+            body["reasoning"] = {"effort": self.reasoning_effort}
+        if self.verbosity:
+            body["text"] = {"verbosity": self.verbosity}
         if tools:
             body["tools"] = [{"type": "function", **asdict(t)} for t in tools]
         key = self.api_key or os.environ.get("OPENAI_API_KEY")
@@ -161,4 +175,6 @@ def create(model, config):
         model,
         api_key=config.api_key("openai"),
         base_url=config.base_url("openai") or "https://api.openai.com/v1",
+        reasoning_effort=getattr(config, "openai_reasoning_effort", ""),
+        verbosity=getattr(config, "openai_verbosity", ""),
     )

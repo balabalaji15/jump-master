@@ -22,7 +22,7 @@ partial class Desktop {
         DockPanel.SetDock(arrow,Dock.Right);label.Children.Add(arrow);label.Children.Add(sectionCaption);
         SectionPicker.HorizontalContentAlignment=HorizontalAlignment.Stretch;SectionPicker.Content=label;
         Ui.Role(SettingsTop,Ui.RolePlain);
-        SettingsTop.Click+=delegate{ScrollSettings(0,Theme.Motion.TotalMilliseconds);};
+        SettingsTop.Click+=delegate{ScrollSettings(0,MotionStyle.Motion.TotalMilliseconds);};
         SectionPicker.Click+=delegate{SectionMenu();};
         Prefs.ScrollChanged+=(s,e)=>{if(e.OriginalSource==Prefs){pendingWheel=false;RefreshSection();}};
         Prefs.IsVisibleChanged+=delegate{StopSettingsMotion();if(Prefs.IsVisible)RefreshSection();};
@@ -62,7 +62,7 @@ partial class Desktop {
         if(s.View==null)return;
         RevealSection(s);
         if(!s.View.IsVisible)return;
-        ScrollSettings(s.View.TranslatePoint(new Point(),(UIElement)Prefs.Content).Y,animate?Theme.Motion.TotalMilliseconds:0);
+        ScrollSettings(s.View.TranslatePoint(new Point(),(UIElement)Prefs.Content).Y,animate?MotionStyle.Motion.TotalMilliseconds:0);
     }
     void RefreshSection(){
         var current=SettingsInPlace().Where(s=>!String.IsNullOrEmpty(s.Title) && s.View!=null && s.View.IsVisible)
@@ -94,14 +94,14 @@ partial class Desktop {
         double remaining=scrollGoal-Prefs.VerticalOffset;
         double start=(glide.IsRunning || pendingWheel) && step*remaining>0?scrollGoal:Prefs.VerticalOffset;
         // Precision touchpads already produce a sequence of small, eased deltas.
-        ScrollSettings(start+step,Math.Abs(e.Delta)<120?0:Theme.Motion.TotalMilliseconds);
+        ScrollSettings(start+step,Math.Abs(e.Delta)<120?0:MotionStyle.Motion.TotalMilliseconds);
         pendingWheel=!glide.IsRunning && scrollGoal!=Prefs.VerticalOffset;
     }
     void ScrollSettings(double offset,double ms){
         StopSettingsMotion();
         scrollGoal=Math.Max(0,Math.Min(offset,Prefs.ScrollableHeight));
         scrollFrom=Prefs.VerticalOffset;
-        if(ms<=0 || !SystemParameters.ClientAreaAnimation || Math.Abs(scrollGoal-scrollFrom)<2){
+        if(ms<=0 || !MotionStyle.Allowed || Math.Abs(scrollGoal-scrollFrom)<2){
             Prefs.ScrollToVerticalOffset(scrollGoal);return;
         }
         scrollDuration=ms;

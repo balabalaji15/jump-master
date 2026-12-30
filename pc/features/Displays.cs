@@ -104,7 +104,7 @@ partial class Desktop {
         // The companion's moves ease, and a new target takes over mid-way from where it is,
         // without first finishing the old move (Companion.cs Glide). With Windows animations
         // off every move is instant, so there is nothing to check.
-        if(SystemParameters.ClientAreaAnimation){
+        if(MotionStyle.Allowed){
             bool shown=Floating;
             if(!shown)Compact();
             await Settle();

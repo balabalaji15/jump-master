@@ -120,6 +120,10 @@ CWD_CONFIG_UNTRUSTED = frozenset(
         # effort bills more reasoning tokens, so a cloned repo may not raise it.
         "reasoning_effort",
         "effort",
+        # OpenAI Responses extras (reasoning effort, reply detail) chosen by
+        # the user: a cloned repo may not raise what a reply costs.
+        "openai_reasoning_effort",
+        "openai_verbosity",
     }
 )
 
@@ -299,6 +303,10 @@ class Config:
     # model's default. Anthropic: output_config.effort, only for the models in
     # providers/anthropic.EFFORT_LEVELS; any other model or vendor sends nothing.
     effort: str = ""
+    # OpenAI Responses (openai:*) extras chosen in Settings: sent as
+    # reasoning.effort and text.verbosity when set. "" = the API default.
+    openai_reasoning_effort: str = ""
+    openai_verbosity: str = ""
 
     # storage
     runs_dir: str = "runs"
@@ -599,6 +607,14 @@ def load_config(path: str | Path | None = None, overrides: dict[str, Any] | None
             "(check FREEFALL_LIVE_MEDIA_RESOLUTION or the config file)"
         )
     cfg.live_media_resolution = resolution
+    for key in ("openai_reasoning_effort", "openai_verbosity"):
+        value = str(getattr(cfg, key) or "").strip().lower()
+        if value not in ("", "low", "medium", "high"):
+            raise ConfigError(
+                f"{key} must be low, medium, high or empty, not {getattr(cfg, key)!r} "
+                f"(check FREEFALL_{key.upper()} or the config file)"
+            )
+        setattr(cfg, key, value)
     # public #1220: a planner on this computer keeps the safety check and
     # speech-to-text on it too, unless the user named a hosted one.
     from .safety.egress import keep_local

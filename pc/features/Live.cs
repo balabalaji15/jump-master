@@ -643,7 +643,7 @@ partial class Desktop {
         SetBarAside(true);
         if(!bubble.IsVisible){
             // In place before it shows, then it fades in (at once with Windows animations off).
-            PositionBar();bubble.Opacity=SystemParameters.ClientAreaAnimation?0:1;
+            PositionBar();bubble.Opacity=MotionStyle.Allowed?0:1;
             bubble.ShowActivated=false;bubble.Show();QuietBar(true);PositionBar();
         }
         SetWindowDisplayAffinity(new WindowInteropHelper(bubble).Handle,0x11);

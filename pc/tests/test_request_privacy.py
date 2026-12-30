@@ -12,8 +12,8 @@ PROTECTS = {"exclude_apps", "exclude_sites", "time_limit", "usage_budget"}
 # What features add to an ordinary task and reading the mail list leaves out: each would send more or do more than read,
 # and none of them keeps anything back.
 NOT_WITH_MAIL = {"app_notes", "avoid_toolbar", "barge", "check_file", "decider", "decider_key", "display", "fill_form", "guide_act",
-                 "handoff", "live_key", "live_routines", "marks", "open_allowed", "pace", "playbook_role", "pointer_url", "routine",
-                 "screen_dates", "screen_table", "video_search"}
+                 "handoff", "live_key", "live_routines", "marks", "openai_extras", "open_allowed", "pace", "persona", "playbook_role",
+                 "pointer_url", "routine", "screen_dates", "screen_table", "skills", "video_search"}
 
 
 def names(text, start):

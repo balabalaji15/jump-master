@@ -507,6 +507,14 @@ OUT_RATE = 24_000  # the agent's voice, PCM16 mono, to the client
 # Agent voice counts as still playing this long after its estimated end:
 # the client starts playing a little after the audio arrives here.
 PLAYBACK_SLACK_S = 1.0
+# The agent's own voice coming back through the speakers can be transcribed as
+# user speech; answering it loops. While voice is playing or was heard this
+# recently, a user transcript whose words repeat the agent's recent words is
+# dropped before it opens an utterance (LiveAgent._echo_of_agent).
+ECHO_WINDOW_S = 4.0
+ECHO_MIN_WORDS = 3
+ECHO_KEEP_WORDS = 120
+ECHO_SHORT_OK = frozenset({"stop", "wait", "no", "yes", "cancel", "pause", "mute", "undo", "enough"})
 NOT_PLAYING = float("-inf")
 BARGED_IN = "stopped: the user started talking over you"
 NOT_SENT = " (skipped: interrupted)"  # how the brain ends the status of a line it did not send
@@ -735,6 +743,7 @@ class LiveMetrics:
     decisions: int = 0
     decision_tokens: int = 0
     interrupts: int = 0
+    echo_dropped: int = 0  # user transcripts dropped as the agent's own voice heard back
     errors: list[str] = field(default_factory=list)
     speech_events: list[tuple[float, bool]] = field(default_factory=list)
     lists_sent: int = 0  # screen lists sent as context
@@ -1172,6 +1181,11 @@ class LiveAgent:
         self._list_drawn = False  # the newest list lacks the document in front (send_list)
         self.agent_text = ""
         self.user_text = ""
+        # Words the agent said recently, for dropping its own voice heard back
+        # as user speech (see _echo_of_agent). Each entry is one streaming
+        # reply's normalized words with the time its latest piece arrived.
+        self._echo_words: list[list[str]] = []
+        self._echo_heard_t = -1e9
         self.closed = False
         # Full-duplex models (gemini-live-duplex-1) send no `interrupted` and
         # cancel no tool calls: the agent does both when the user talks.
@@ -1805,6 +1819,8 @@ class LiveAgent:
                     task.cancel()
         elif ev.kind == "transcript_in":
             if ev.text.strip():
+                if self._echo_of_agent(ev.text):
+                    return
                 now = s.clock.now()
                 if not self._utterance_open or now - self._last_heard_t > self.UTTERANCE_GAP_S:
                     self.user_inputs += 1
@@ -1840,6 +1856,7 @@ class LiveAgent:
             if self.heard_stop:
                 return
             self.agent_text += ev.text
+            self._note_echo_words(ev.text)
             self._answered_inputs = self.user_inputs
             await s.emit("live.transcript", role="agent", text=self.agent_text[-400:], final=False)
         elif ev.kind == "audio_out":
@@ -1938,6 +1955,61 @@ class LiveAgent:
             self.metrics.usage.add(ev.usage)
         elif ev.kind == "error":
             self.metrics.errors.append(ev.text[:200])
+
+    @staticmethod
+    def _echo_tokens(text: str) -> list[str]:
+        return re.findall(r"[a-z0-9]+", (text or "").lower())
+
+    def _note_echo_words(self, text: str) -> None:
+        """Remember the agent's reply words with when they were last said."""
+        now = self.s.clock.now()
+        parts = self._echo_words[-8:]
+        same_reply = parts and now - getattr(self, "_echo_turn_t", -1e9) <= 1.5
+        if not same_reply:
+            parts.append([now, []])
+        parts[-1][0] = now
+        parts[-1][1].extend(self._echo_tokens(text))
+        if len(parts[-1][1]) > ECHO_KEEP_WORDS:
+            del parts[-1][1][: len(parts[-1][1]) - ECHO_KEEP_WORDS]
+        self._echo_turn_t = now
+        self._echo_heard_t = now
+        self._echo_words = parts
+
+    def _echo_of_agent(self, text: str) -> bool:
+        """True when `text` is the agent's own voice heard back through the
+        speakers while that voice plays or has just played: the words repeat
+        the agent's recent reply. Short replies and calls to stop or wait are
+        never dropped, so a real barge-in reaches the model."""
+        now = self.s.clock.now()
+        if not (
+            now <= self.playing_until + PLAYBACK_SLACK_S
+            or now - self._echo_heard_t <= ECHO_WINDOW_S
+        ):
+            return False
+        heard = self._echo_tokens(self.user_text + text if self._utterance_open else text)
+        if not heard:
+            return False
+        if len(heard) <= 2 and any(w in ECHO_SHORT_OK for w in heard):
+            return False
+        recent: list[str] = []
+        for part in self._echo_words:
+            recent.extend(part[1])
+        recent = recent[-ECHO_KEEP_WORDS:]
+        if not recent:
+            return False
+        matched = False
+        for i in range(len(recent) - len(heard) + 1):
+            if recent[i : i + len(heard)] == heard:
+                matched = True
+                break
+        if not matched and len(heard) >= ECHO_MIN_WORDS:
+            agent_set = set(recent)
+            matched = sum(1 for w in heard if w in agent_set) / len(heard) >= 0.75
+        if not matched:
+            return False
+        self.metrics.echo_dropped += 1
+        self.trace.append({"t": round(now, 3), "echo_dropped": text[-200:]})
+        return True
 
     def _words_replace_act(self) -> bool:
         """The words that just opened a new utterance ask for something else
