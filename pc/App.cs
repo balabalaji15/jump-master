@@ -29,14 +29,14 @@ partial class Desktop {
     // Kept from Freefall PC on purpose: saved settings and keys stay readable after the rename,
     // and the single-instance names below still find a running older build (FullAccess.cs repeats them).
     static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        DesktopPreview?"JumpMasterDesktopPreview":"FreefallPC");
+        DesktopPreview?"SkyfallDesktopPreview":"FreefallPC");
     static readonly string FileName = Path.Combine(Folder,"settings.dat");
     static readonly string[] Vendors = {"fake","openai","anthropic","gemini","openrouter","ollama","lmstudio","controls","deepseek","vercel","openai-compatible","chatgpt"};
     static readonly string[] Names = {"Offline demo","OpenAI","Anthropic","Google Gemini","OpenRouter","Ollama","LM Studio","Local commands","DeepSeek","Vercel AI Gateway","Custom server","ChatGPT plan (Codex CLI)"};
     const string GeminiDefault="gemini-3.5-flash";
     static readonly string[] Models = {"demo","gpt-4.1-mini","claude-sonnet-5-5",GeminiDefault,"google/gemini-2.5-flash","qwen3-vl:8b","","controls","deepseek-flash","","","default"};
     static readonly string[] Modes = {"dry-run","guide","background","drive"};
-    static readonly string LoginLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup),"Jump Master.lnk");
+    static readonly string LoginLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup),"Skyfall.lnk");
     bool closing;
     Window consentWindow;
     static EventWaitHandle wake;
@@ -100,7 +100,7 @@ partial class Desktop {
             return app.Run();
         } catch(Exception e) {
             if(test) CheckFailed(e);
-            else MessageBox.Show(e.Message,"Jump Master");
+            else MessageBox.Show(e.Message,"Skyfall");
             return 1;
         }
     }
@@ -150,7 +150,7 @@ partial class Desktop {
                 if(profile.SharedSeen==null)profile.SharedSeen=new string[0];
                 profile.Models[7]="controls";cfg=profile;
             }
-        } catch {MessageBox.Show("Could not read the saved settings, so Jump Master starts with the offline demo.","Jump Master");}
+        } catch {MessageBox.Show("Could not read the saved settings, so Skyfall starts with the offline demo.","Skyfall");}
         CoreSettings();
         CoreEvents();
         Settings.Click += delegate { if(Home.IsVisible) Edit(); else ReturnHome(); };
@@ -211,7 +211,7 @@ partial class Desktop {
             tray.Text=win.Title; tray.Visible=true;
             tray.DoubleClick+=delegate{Restore();};
             var menu=new Forms.ContextMenuStrip();
-            menu.Items.Add("Open Jump Master",null,delegate{Restore();});
+            menu.Items.Add("Open Skyfall",null,delegate{Restore();});
             // The demo is offered only before a key is saved: the first screen has one action.
             var demoItem=new Forms.ToolStripMenuItem("Run the demo",null,async delegate{Restore();await RunDemo();});
             menu.Items.Add(demoItem);
@@ -248,7 +248,7 @@ partial class Desktop {
         Ui.AsGlyph(Ui.Role(SendTask,Ui.RoleSecondary),"Run it (Enter)");
         SendTask.Padding=Theme.NoBorder;SendTask.MinWidth=SendTask.MinHeight=0;SendTask.Width=SendTask.Height=Theme.SendSize;
         Prompt.Resources["RadiusControl"]=Theme.RadiusSurface;
-        ModeMenu.ToolTip="Choose how Jump Master helps";
+        ModeMenu.ToolTip="Choose how Skyfall helps";
         MuteLive.ToolTip="Mute or unmute the microphone";
         TryFirst.ToolTip=TrySecond.ToolTip="Put this in the task field";
         SeeAll.ToolTip="What you can ask";SeeAll.FontSize=Theme.SizeSmall;SeeAll.Padding=Theme.NoBorder;SeeAll.MinHeight=0;
@@ -369,7 +369,7 @@ partial class Desktop {
         Said.Visibility=Show(liveNow && (heard || replied));
         // No label column on screen: who said it is the line's accessible name.
         System.Windows.Automation.AutomationProperties.SetName(SaidYou,"You: "+SaidYou.Text);
-        System.Windows.Automation.AutomationProperties.SetName(SaidReply,"Jump Master: "+SaidReply.Text);
+        System.Windows.Automation.AutomationProperties.SetName(SaidReply,"Skyfall: "+SaidReply.Text);
         // During Live the activity is plain lines at the heading's edge, with no rules (Ui.Plain).
         Ui.Plain(Feed,liveNow);
         // With no key saved the key field takes the task field's place (features/FirstKey.cs),
@@ -506,7 +506,7 @@ partial class Desktop {
         foreach(var p in Process.GetProcesses()){
             using(p)try{
                 // The practice launcher's self-test lists only the sample (features/PracticeLauncher.cs).
-                if(practiceOnly && p.ProcessName!="JumpMasterPractice")continue;
+                if(practiceOnly && p.ProcessName!="SkyfallPractice")continue;
                 if(p.Id==selfId || p.MainWindowHandle==IntPtr.Zero ||
                     p.ProcessName.Equals("WindowsTerminal",StringComparison.OrdinalIgnoreCase) ||
                     // The frame of every Store app (Calculator, Settings): the client never shares it.
@@ -541,16 +541,16 @@ partial class Desktop {
     }
     void Add(string label,string message){
         if(label=="Issue" || label=="Voice"){lastError=message;if(Floating)Expand(true);}
-        if(label=="Jump Master" || label=="Result" || label=="Preview" || label=="Plan" || label=="Action"){
-            if(label=="Jump Master" || label=="Result" || label=="Preview")answer=message;
-            if((label!="Result" && label!="Preview") || String.IsNullOrEmpty(response) || !response.StartsWith("Jump Master · "))
+        if(label=="Skyfall" || label=="Result" || label=="Preview" || label=="Plan" || label=="Action"){
+            if(label=="Skyfall" || label=="Result" || label=="Preview")answer=message;
+            if((label!="Result" && label!="Preview") || String.IsNullOrEmpty(response) || !response.StartsWith("Skyfall · "))
                 response=Ui.Facts(label,message);
-            if(Floating && label=="Jump Master" && !liveOn)Expand(true);   // Live replies never open the panel
+            if(Floating && label=="Skyfall" && !liveOn)Expand(true);   // Live replies never open the panel
             if(Busy && !expanded && (label=="Action" || label=="Plan"))Caption(Captioned(currentTask,StateBusy));
         }
         if(Floating && expanded)UpdateFloat();
         // Planned steps look planned. A demo task is marked as simulated once, on its own row.
-        Feed.Children.Add(Ui.Row(Shown(label),message,Demo && label=="Request"?"Simulated":null,label=="Plan",label=="Jump Master"?Theme.Say:null));
+        Feed.Children.Add(Ui.Row(Shown(label),message,Demo && label=="Request"?"Simulated":null,label=="Plan",label=="Skyfall"?Theme.Say:null));
         // A long Live session: the newest rows only.
         while(Feed.Children.Count>FeedRows)Feed.Children.RemoveAt(0);
         if(label!="Ready")activity=true;
@@ -582,7 +582,7 @@ partial class Desktop {
     // The first-time dialog for an app (Run) has the app as its heading and no fact line.
     static string NameOf(params string[] parts){return String.Join(" ",parts.Where(p=>!String.IsNullOrWhiteSpace(p)).Select(p=>p.Trim()).Select(p=>".?!".IndexOf(p[p.Length-1])<0?p+".":p));}
     Window Approval(string task,string facts,string disclosure,string allow,out Button accept){
-        var review=new Window{Title="Jump Master",Owner=Floating?bubble:win,ShowInTaskbar=false,
+        var review=new Window{Title="Skyfall",Owner=Floating?bubble:win,ShowInTaskbar=false,
             WindowStartupLocation=WindowStartupLocation.CenterScreen,Width=Theme.DialogWidth,SizeToContent=SizeToContent.Height,
             ResizeMode=ResizeMode.NoResize,UseLayoutRounding=true};
         Ui.Paint(review,Window.BackgroundProperty,Token.Ground);Ui.Paint(review,Window.ForegroundProperty,Token.Ink);
@@ -615,7 +615,7 @@ partial class Desktop {
         consentWindow=review;
         try{return review.ShowDialog()==true;}finally{consentWindow=null;}
     }
-    // Who receives what Jump Master sees, in plain words: never a model id.
+    // Who receives what Skyfall sees, in plain words: never a model id.
     static string ServiceWords(int vendor){
         switch(vendor){
             case 5: case 6: return "a model on this PC";   // Ollama, LM Studio
@@ -624,13 +624,13 @@ partial class Desktop {
             default: return Names[vendor];
         }
     }
-    // The first-time dialog's text: what Jump Master sees and does in the app, who receives
+    // The first-time dialog's text: what Skyfall sees and does in the app, who receives
     // it (null: nothing leaves this PC), and how to stop. About 20 words.
     static string ConsentSentence(string app,bool acting,bool hears,string receivers){
         string does=acting?(hears?"hear you, see "+app+" and click and type in it.":"see "+app+" and click and type in it."):
             (hears?"hear you and see ":"see ")+app+". It will not click or type.";
         string goes=receivers==null?"Nothing it sees leaves this PC.":"What it "+(hears?"hears and sees":"sees")+" goes to "+receivers+".";
-        return "Jump Master will "+does+" "+goes+" Esc twice stops.";
+        return "Skyfall will "+does+" "+goes+" Esc twice stops.";
     }
     // The shared app in words ("Notepad"): the name the app gives itself, else its process
     // name. Never the process number. The first entry is the list's own words ("Whole desktop").
@@ -733,7 +733,7 @@ partial class Desktop {
     void CoreEvents(){
         On("step",e=>Add(Acting(mode)?"Action":"Plan",StepRow(e.Text)));
         On("summary",e=>Add(mode==0?"Preview":"Result",reportUnchecked?"Model report, not independently checked. "+Friendly(e.Text):Friendly(e.Text)));
-        On("reply",e=>{Add("Jump Master",e.Text);if(cfg.Speak && !liveOn)ReadAloud(e.Text);});
+        On("reply",e=>{Add("Skyfall",e.Text);if(cfg.Speak && !liveOn)ReadAloud(e.Text);});
         On("point",e=>{if(!Demo && cfg.Marks)Mark((int)e.Data["x"],(int)e.Data["y"],e.Text);});
         On("error",e=>{failed=true;Add("Issue",e.Text.Contains("stale_target")?"The screen or control changed. Check the app and try again.":e.Text);});
         On("stopped",e=>{cancelled=true;});
@@ -824,7 +824,7 @@ partial class Desktop {
             await ExcelBudget(plan);return;
         }
         if(vendor==7 && !liveRun && !reviewPointer && ExcelChartWords(plan.Task??"")){
-            if(mcpTaskId>0 || resume){Add("Issue","Start the Excel copy directly from Jump Master.");return;}
+            if(mcpTaskId>0 || resume){Add("Issue","Start the Excel copy directly from Skyfall.");return;}
             await ExcelChart(plan);return;
         }
         if(reviewPointer && guideActRun==null)return;
@@ -846,7 +846,7 @@ partial class Desktop {
             bool oneStep=guideActRun!=null;
             bool differentApp=fromPause && resumeElsewhere;
             if(oneStep || differentApp || !LiveRules.Seen(cfg.SharedSeen,sharedKey)){
-                // The app is the title; one sentence says what Jump Master sees and does there and
+                // The app is the title; one sentence says what Skyfall sees and does there and
                 // who receives it, in words: no process number, no model id, no mode word.
                 string title=AppTitle(index), there=title;
                 if(ScreenAt(index)){there=ShareWords(index,3);if(index>0)title=Char.ToUpper(there[0])+there.Substring(1);}
@@ -883,7 +883,7 @@ partial class Desktop {
         }
         if(inSession && (!live || !ScopeAlive()))return;
         if(vendor==7 && !liveRun && !reviewPointer && !inSession && WindowCommands.Parse(task)!=null){
-            if(mcpTaskId>0 || resume){Add("Issue","Request a window move directly from Jump Master.");return;}
+            if(mcpTaskId>0 || resume){Add("Issue","Request a window move directly from Skyfall.");return;}
             await ArrangeSelected(plan);return;
         }
         paused=false;

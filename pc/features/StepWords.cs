@@ -68,7 +68,7 @@ static class StepWords {
         string said=planned?todo:done;
         return inApp && app.Length>0?said+" in "+app:said;
     }
-    // " “hello from Jump Master”", cut when long; "" when there is no text.
+    // " “hello from Skyfall”", cut when long; "" when there is no text.
     static string Typed(string quoted){
         string text=Unquote(quoted);
         return text.Length==0?"":" \u201C"+Cut(text)+"\u201D";
@@ -118,7 +118,7 @@ static class StepWordChecks {
         want("click 640 360","",false,"Clicked");
         want("click 640 360","",true,"Click");
         want("move 640 360","",true,"Move the pointer");
-        want("type \"hello from Jump Master\"","",true,"Type \u201Chello from Jump Master\u201D");
+        want("type \"hello from Skyfall\"","",true,"Type \u201Chello from Skyfall\u201D");
         want("type #4 \"ann\"","Notepad",false,"Typed \u201Cann\u201D in Notepad");
         want("press #12","Notepad",false,"Clicked in Notepad");
         want("press ctrl+s","Notepad",false,"Pressed Ctrl + S in Notepad");

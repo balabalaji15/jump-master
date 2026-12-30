@@ -65,7 +65,7 @@ partial class Desktop {
     bool WorkspaceHoldsRun(bool resume){
         if(!workspaceOpen)return false;
         // An MCP client is answered at once; its task is not kept for later.
-        if(mcpTaskId>0){lastError="Jump Master has the workspace open. Ask again when it is closed.";return true;}
+        if(mcpTaskId>0){lastError="Skyfall has the workspace open. Ask again when it is closed.";return true;}
         if(liveStarting)return WorkspaceHolds(StartOrEndLive);
         return WorkspaceHolds(async delegate{
             try{await Run(resume);}catch(Exception e){Add("Issue",e.Message);}
@@ -90,7 +90,7 @@ partial class Desktop {
 
         public Workspace(Desktop parent,Notebook store,string lastReply=null,bool preview=false){
             book=store;standalone=preview;host=parent;if(!preview)Owner=parent.win;
-            Title=preview?"Jump Master preview":"Jump Master workspace";
+            Title=preview?"Skyfall preview":"Skyfall workspace";
             Width=Math.Min(Theme.PageWidth+Theme.CardWidth,SystemParameters.WorkArea.Width);
             Height=Math.Min(Theme.PageWidth+Theme.S8,SystemParameters.WorkArea.Height);
             MinWidth=Theme.PracticeWidth;MinHeight=Theme.DialogWidth;

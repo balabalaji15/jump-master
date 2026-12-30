@@ -210,12 +210,12 @@ class Config:
     frames_per_turn: int = 1
     app_response_timeout_s: float = 1.5
     # A saved routine whose next control no longer matches: False stops the
-    # task and names the step (Jump Master); True hands the rest to the planner.
+    # task and names the step (Skyfall); True hands the rest to the planner.
     routine_handoff: bool = True
     # The name the planner and Live prompts give the assistant. A desktop app
-    # that ships under its own name (the Windows app, Jump Master) sets it;
+    # that ships under its own name (the Windows app, Skyfall) sets it;
     # unset, the prompts read as they always have.
-    assistant_name: str = "Jump Master"
+    assistant_name: str = "Skyfall"
     coordinate_space: str = "auto"  # how the planner writes X Y: auto (per provider) | pixels | norm1000
 
     # safety

@@ -491,7 +491,7 @@ def test_a_list_the_client_could_not_finish_is_said(emitted, more):
     packet = table(elements=[field("Lunch", "Subject")])
     packet["data"].update(more)
     assert ask_with(make_ctx(), emitted, packet) == [
-        "press #2\n\nVisible fields\nSubject: Lunch\nThere may be more fields than Jump Master could read."]
+        "press #2\n\nVisible fields\nSubject: Lunch\nThere may be more fields than Skyfall could read."]
 
 
 def test_an_older_list_that_was_not_finished_does_not_mark_a_new_one(emitted):
@@ -678,7 +678,7 @@ def test_an_unreadable_app_declines_and_says_why(emitted, monkeypatch):
     ctx = make_ctx()
     assert asyncio.run(review.review(ctx, confirm())) is hooks.DROP
     assert [e["text"] for e in emitted if e["kind"] == "error"] == [
-        "Jump Master could not read the app to show this step for review, so the step was declined."]
+        "Skyfall could not read the app to show this step for review, so the step was declined."]
 
 
 @pytest.mark.parametrize("change", ["no cmd_id", "too long"])

@@ -43,7 +43,7 @@ from collections import deque
 
 HERE = Path(__file__).resolve().parent
 root = HERE.parent
-STAGE = root / "dist" / os.getenv("PC_STAGE", "JumpMaster")  # verify.ps1 sets an absolute path
+STAGE = root / "dist" / os.getenv("PC_STAGE", "Skyfall")  # verify.ps1 sets an absolute path
 RUNTIME = STAGE / "runtime"
 FIXTURE = root / "clients/target/debug/freefall-fixture.exe"
 BUTTON = "Press me"

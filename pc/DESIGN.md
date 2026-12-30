@@ -1,6 +1,6 @@
-# Jump Master design
+# Skyfall design
 
-This file decides how Jump Master looks and reads. It applies Nad's design brief
+This file decides how Skyfall looks and reads. It applies Nad's design brief
 ("What good design is, to Nad", 16 December 2026) to a Windows desktop assistant.
 Where the two differ, this file wins. Where this file is silent, the brief applies.
 
@@ -10,16 +10,16 @@ Use the [Windows experience review](UX-QUALITY.md) to test a change from start t
 ## 1. Direction
 
 **Checklist.** A pilot's checklist beside your work: plain ruled lines that say what
-will happen, in order, and one signal colour that only ever means Jump Master can see or
+will happen, in order, and one signal colour that only ever means Skyfall can see or
 act on your screen right now.
 
 What that means on screen:
 
-- The person's own apps are the content. Jump Master takes the least room that still tells
+- The person's own apps are the content. Skyfall takes the least room that still tells
   the truth about what it sees and does.
-- A task reads as a short list of lines: what Jump Master will do, then what it did.
+- A task reads as a short list of lines: what Skyfall will do, then what it did.
   Ruled rows, no cards.
-- Colour is off until Jump Master is live. When an app is shared or an action is running,
+- Colour is off until Skyfall is live. When an app is shared or an action is running,
   the signal colour appears on the status line, the edge of the shared window and the
   main window's Stop button; on the pill it is only the level meter or the state dot. When
   nothing is shared there is no colour on screen at all.
@@ -81,7 +81,7 @@ Neutrals plus one signal. Two palettes with the same token names.
 | `Heading` | Segoe UI Variable Display, Segoe UI, semibold | 34 | The home screen's heading, and the Live state |
 | `SayLarge` | Segoe UI Variable Display, Segoe UI, semibold | 22 | Page headings: Settings, Workspace, the review |
 | `Large` | Segoe UI Variable Text, Segoe UI | 17 | Start Live, Stop, Mute; what was heard and said during Live |
-| `Say` | Segoe UI Variable Text, Segoe UI | 16 | What Jump Master tells you: answers, the plan in words |
+| `Say` | Segoe UI Variable Text, Segoe UI | 16 | What Skyfall tells you: answers, the plan in words |
 | `Body` | Segoe UI Variable Text, Segoe UI | 14 | Controls, rows, settings |
 | `Small` | Segoe UI Variable Text, Segoe UI | 12 | Labels, the status line |
 | `Figure` | same as `Body`, tabular figures | 14 | Times, counts, coordinates |
@@ -170,7 +170,7 @@ These are rules, not style.
   0 and never a tick.
 - Waiting names the real work: "Reading the screen", "Waiting for the model". No
   percentages unless something is counted.
-- A step Jump Master could not check is "not checked", never "done".
+- A step Skyfall could not check is "not checked", never "done".
 - Cost and usage figures say where they come from (the model's own count, or an estimate
   from text length) and when.
 
@@ -208,7 +208,7 @@ These are rules, not style.
   The app is named by its own name, never a process name or number. Its height never
   changes between these states; a click on its words opens the field to type.
 - **On-screen marks** (pointer, labels, boxes). The signature mark: one thin `Signal`
-  ring and a small label in `Raised`. Used only for what Jump Master is pointing at.
+  ring and a small label in `Raised`. Used only for what Skyfall is pointing at.
 - **Settings.** Sections with ruled rows. Every row is a label, a control and at most
   one sentence. Fields and menus share one height and one radius.
 - **Approval.** What will be done, to which app, as a fact line. Two buttons that say
@@ -235,7 +235,7 @@ new snapshot from the Windows runner and reading it cold.
 
 - [ ] Opened the Windows runner's snapshot of it in light and dark, at 100% and 150% scale.
 - [ ] The main action is visible without scrolling at the smallest window size.
-- [ ] One filled button. No colour unless Jump Master is live.
+- [ ] One filled button. No colour unless Skyfall is live.
 - [ ] No fact twice. No shortcut twice. No row with one item.
 - [ ] No word alone on a last line. No clipped or wrapped label.
 - [ ] Every slot filled for every row, or for none.
@@ -363,7 +363,7 @@ light neutrals (`#F5F5F0` / `#FFFFFF` / `#DADAD0`) with Aviation Signal Amber (`
 fills on secondary buttons (`Ui.RoleSecondary`); hairline architectural dividers framing the
 top navigation bar, the Live dialogue block above the step log, the Settings sticky header and
 footer, the Approval dialog footer, and the Companion telemetry strip; quieter `InkSoft` top
-navigation links so the Jump Master mark and Display headline lead; a properly proportioned
+navigation links so the Skyfall mark and Display headline lead; a properly proportioned
 32 px Send control in the idle Companion bar; and a semibold state word in the 58 px Live
 working bar.
 
@@ -376,7 +376,7 @@ button (54 px, 17 semibold, a microphone glyph) with the talk shortcut, or why L
 start, beside it; a one-line field with an outlined arrow; a Try block whose second line
 runs the demo when no Live key is saved; a footer of plain words. The window opens at about
 720 x 470. During Live: the state as the heading with a five-bar meter from the real
-microphone level, You and Jump Master rows, the steps, End and Mute. The companion while
+microphone level, You and Skyfall rows, the steps, End and Mute. The companion while
 it works is the mock's 58 px bar with one soft shadow, the only one. The Drive pointer's
 ring gets a dark label ("Clicking in Notepad"). Departures from the mock, and why:
 WPF has no letter spacing, so the heading is not tightened; the dark signal stays the
@@ -481,7 +481,7 @@ the six. Live voice opens with the service, the key and Speak replies; the pause
 turn choice and the headphones switch are in Live voice timing. Full access opens with Turn
 everything on and its report; the five switches are in Full access, one at a time. Both new
 sections sit right after their parent in order, behind More settings. Updates lost its
-switch: Jump Master checks once a day for everyone, and Check for updates still checks at
+switch: Skyfall checks once a day for everyone, and Check for updates still checks at
 once.
 
 **23 December 2026. What was sent.** Picked: a quiet link beside Save report, which opens the pictures

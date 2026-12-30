@@ -88,7 +88,7 @@ static partial class DeskFiles {
 
     public static void SaveOutline(string path,string title,string under,IEnumerable<SlideItem> items){
         var slides=items.ToList();
-        string look=ThemeXml.Replace("\"Desks\"","\"Jump Master\"");
+        string look=ThemeXml.Replace("\"Desks\"","\"Skyfall\"");
         Write(path,delegate(Package file){
             var ids=new StringBuilder();
             for(int i=0;i<=slides.Count;i++)ids.Append("<p:sldId id=\""+(256+i)+"\" r:id=\"rId"+(i+4)+"\"/>");

@@ -14,7 +14,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-// Compare files: native Windows WPF window launched from the Jump Master tray menu.
+// Compare files: native Windows WPF window launched from the Skyfall tray menu.
 // Explicit Compare action authorizes reading only the two chosen local files via the
 // bundled runtime (ParallelReviewRunner). No files are written, no external actions
 // are taken, and results are never executed as commands.
@@ -956,7 +956,7 @@ partial class Desktop {
         await LookBoth("compare-done", parallelReviewWindow, CompareWords, true, null);
     }
 
-    // ---- Self-test (JumpMaster.exe --check)
+    // ---- Self-test (Skyfall.exe --check)
     async Task Check_ParallelReview() {
         if (!trayItems.Any(item => item.Item1 == "Compare files"))
             throw new Exception("Compare files tray item is missing");

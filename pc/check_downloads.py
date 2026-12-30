@@ -5,7 +5,7 @@ import re
 from urllib.request import urlopen
 
 
-RELEASES = "https://github.com/nadkilani/jump-master/releases"
+RELEASES = "https://github.com/balabalaji15/skyfall/releases"
 
 
 def links(markdown):
@@ -27,7 +27,7 @@ def links(markdown):
             raise ValueError(f"Missing README link for {label}")
     tag = found["release notes"].removeprefix(RELEASES + "/tag/")
     if tag == found["release notes"] or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?", tag):
-        raise ValueError("Use a published Jump Master release tag")
+        raise ValueError("Use a published Skyfall release tag")
     prefix = f"{RELEASES}/download/{tag}/"
     for label, suffix in (("windows installer", ".msi"), ("portable zip", ".zip"), ("checksums", "SHA256SUMS.txt")):
         name = found[label].removeprefix(prefix)

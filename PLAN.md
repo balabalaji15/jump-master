@@ -1,10 +1,10 @@
-# Jump Master • Windows 11 x64
+# Skyfall • Windows 11 x64
 
 Based on walidboulanouar/freefall 4ddb9ab, MIT. Independent Windows edition. The development repository is public.
 
 ## Local preview delivered
 
-The [Windows guide](pc/README.md) covers first launch, model setup, privacy, controls and rebuilds. Open `dist/JumpMaster/JumpMaster.exe` or use the MSI or ZIP under `dist`. The installer is scoped to the current Windows user. This build is Jump Master 0.5.17, after Freefall PC 0.4.0 and Jump Master 0.5.0.
+The [Windows guide](pc/README.md) covers first launch, model setup, privacy, controls and rebuilds. Open `dist/Skyfall/Skyfall.exe` or use the MSI or ZIP under `dist`. The installer is scoped to the current Windows user. This build is Skyfall 0.5.17, after Freefall PC 0.4.0 and Skyfall 0.5.0.
 
 ### 0.4.0 scope and remaining checks
 
@@ -112,4 +112,4 @@ To regenerate the ranges, install pytest in CPython 3.15 and run `PYTHONPATH=src
 
 Change these together: the version, hash, dates and `python314` file names in `pc/engine.ps1`; the version, hash and thumbprints in `build-msi.ps1`; `WINDOWS_PY_MINOR` in `scripts/dmg_brain.py`; the `local-stt` markers in `pyproject.toml` and `python_supported` in `src/freefall/audio/local_speech.py`; the workflows' `python-version`; and `pc/RELEASE_NOTES.md`. Then run `python3 scripts/dmg_brain.py lock`.
 
-On Windows, run `./pc/engine.ps1`, then `./dist/JumpMaster/runtime/python.exe -I scripts/check_speech_runtime.py`. Run offline recognition on a known utterance and `./pc/verify.ps1 -Fixture` on the built app.
+On Windows, run `./pc/engine.ps1`, then `./dist/Skyfall/runtime/python.exe -I scripts/check_speech_runtime.py`. Run offline recognition on a known utterance and `./pc/verify.ps1 -Fixture` on the built app.

@@ -62,7 +62,7 @@ static class KeyRules {
     // when the key could not be saved (null when it was). It works until the app closes.
     public static string SavedStatus(bool saved){return saved?"Key saved on this PC":"Key not saved";}
     public static string NotSaved(bool saved){
-        return saved?null:"Your key works, but it was not saved. It is gone when you close Jump Master. The disk may be full, or the settings file read-only. Fix that, then save in Settings.";
+        return saved?null:"Your key works, but it was not saved. It is gone when you close Skyfall. The disk may be full, or the settings file read-only. Fix that, then save in Settings.";
     }
 }
 

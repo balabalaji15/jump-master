@@ -45,7 +45,7 @@ partial class Desktop {
         if(v==7)return "Local commands read the app you choose on this PC, with no model or network.";
         if(v==VendorOllama || v==VendorLmStudio)return "Start your model on this PC, then enter its exact name above.";
         if(v==VendorCustom)return "Your server receives your task and what you share. The key is saved for this address only.";
-        if(v==VendorChatGpt)return "Uses the Codex CLI you installed and signed in to. Jump Master never installs it or reads its sign-in.";
+        if(v==VendorChatGpt)return "Uses the Codex CLI you installed and signed in to. Skyfall never installs it or reads its sign-in.";
         string note=Names[v]+" receives your task and what you share. Use may cost money. Windows encrypts the saved key for your account.";
         if(v==3 && (Model.Text.Trim()=="gemini-2.5-flash" || Model.Text.Trim()=="models/gemini-2.5-flash"))
             note+=" If this model is unavailable, try "+GeminiDefault+" from the model list.";
@@ -189,7 +189,7 @@ partial class Desktop {
                 var m=row as Dictionary<string,object>;
                 if(m==null || !(m["id"] is string))continue;
                 bool tested=m.ContainsKey("tested") && m["tested"] is bool && (bool)m["tested"];
-                menu.Items.Add(ModelItem((string)m["id"],tested?"tested with Jump Master":"not tested"));
+                menu.Items.Add(ModelItem((string)m["id"],tested?"tested with Skyfall":"not tested"));
                 if(++shown>=300)break;
             }
             menu.IsOpen=true;
@@ -214,7 +214,7 @@ partial class Desktop {
                 }
             });
         }catch(Exception e){
-            return new Dictionary<string,object>{{"ok",false},{"error","Jump Master could not answer this ("+e.GetType().Name+")."}};
+            return new Dictionary<string,object>{{"ok",false},{"error","Skyfall could not answer this ("+e.GetType().Name+")."}};
         }
     }
 

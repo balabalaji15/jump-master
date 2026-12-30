@@ -1230,8 +1230,8 @@ partial class Desktop {
         return table;
     }
     List<string[]> DeskTable(){return DeskResults().Flat();}
-    // Where Jump Master saves what it makes for the person: Documents\Jump Master.
-    static string JumpMasterDocuments(){return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"Jump Master");}
+    // Where Skyfall saves what it makes for the person: Documents\Skyfall.
+    static string SkyfallDocuments(){return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"Skyfall");}
     // The table as a file in the person's documents, under a name that says when and what. Returns its path.
     string DeskSaveFile(bool slides,string folder){
         Directory.CreateDirectory(folder);
@@ -1247,7 +1247,7 @@ partial class Desktop {
         if(!desks.Any(d=>d.Ended && !d.Plan))return;
         string path;
         try{
-            path=DeskSaveFile(slides,deskOutFolder??JumpMasterDocuments());
+            path=DeskSaveFile(slides,deskOutFolder??SkyfallDocuments());
         }catch(IOException e){DeskSay((slides?"The presentation":"The spreadsheet")+" was not saved. "+e.Message);return;}
         catch(UnauthorizedAccessException e){DeskSay((slides?"The presentation":"The spreadsheet")+" was not saved. "+e.Message);return;}
         bool opened=testing;   // the self-test writes the file and opens no app
@@ -1919,7 +1919,7 @@ partial class Desktop {
             DeskExpect(!must,"no Microsoft Edge or Chrome was found");
             CheckLog("desks: no browser on this PC, so the browser was not checked");
         }else{
-            string folder=Path.Combine(Path.GetTempPath(),"jump-master-desk-check");
+            string folder=Path.Combine(Path.GetTempPath(),"skyfall-desk-check");
             var clock=Stopwatch.StartNew();
             var browser=await DeskBrowser.Start(exe,folder,DeskStartSeconds);
             DeskLink link=null;
@@ -1965,13 +1965,13 @@ partial class Desktop {
                 if(link!=null)link.Close();
                 browser.Close();
             }
-            // Jump Master going away for any reason takes its browsers with it.
+            // Skyfall going away for any reason takes its browsers with it.
             var orphan=await DeskBrowser.Start(exe,folder,DeskStartSeconds);
             try{
                 if(orphan.Held){
                     orphan.Abandon();
-                    DeskExpect(await Task.Run(()=>orphan.WaitForExit(15000)),"a desk's browser outlives Jump Master");
-                }else DeskExpect(!must,"Windows did not hold the desk's browser for Jump Master");
+                    DeskExpect(await Task.Run(()=>orphan.WaitForExit(15000)),"a desk's browser outlives Skyfall");
+                }else DeskExpect(!must,"Windows did not hold the desk's browser for Skyfall");
             }finally{orphan.Close();}
         }
 

@@ -9,7 +9,7 @@ using System.Windows.Threading;
 
 // "Walk me through turning on dark mode": Guide, one step at a time. Each step is an ordinary Guide task with its own
 // words for the model (WalkRules.cs): one short answer and one mark. When the person clicks the marked control, presses
-// Next step or types, the next one is asked. Jump Master never clicks, and asks nothing without one of the three.
+// Next step or types, the next one is asked. Skyfall never clicks, and asks nothing without one of the three.
 // The mode is Guide from the first step to the end, so that no words typed meanwhile can act; it is not saved, and the
 // person's own mode comes back. The mouse is read only while a marked step waits, and only to see whether its control
 // was clicked.
@@ -83,7 +83,7 @@ partial class Desktop {
         if(walkRun)return false;
         // The mode comes back when that task has ended, never in the middle of a Run.
         if(Demo || live || liveOn || mcpTaskId>0 || replaying){WalkForget();return false;}
-        if(walkGoal!=null && WalkRules.IsEnd(task)){Prompt.Clear();WalkEnd();Add("Jump Master","The walkthrough is over.");return true;}
+        if(walkGoal!=null && WalkRules.IsEnd(task)){Prompt.Clear();WalkEnd();Add("Skyfall","The walkthrough is over.");return true;}
         string goal=WalkRules.Goal(task);
         if(goal!=null && RoutineRules.Match(task,routineList.Select(r=>SavedOf(r.Name,PlanOf(r))))!=null)goal=null;
         if(goal==null && walkGoal==null)return false;
@@ -100,7 +100,7 @@ partial class Desktop {
     async Task WalkAsk(string typed,string says){
         // Its app has closed, and the list fell back to the whole desktop: that was not chosen.
         if(WalkScope()!=walkScope){Prompt.Text=typed;WalkOver("its app is not the chosen one any more");return;}
-        if(walkTold.Count>=WalkRules.MostSteps){Add("Jump Master","That was "+WalkRules.MostSteps+" steps. Ask again to go on from here.");WalkEnd();return;}
+        if(walkTold.Count>=WalkRules.MostSteps){Add("Skyfall","That was "+WalkRules.MostSteps+" steps. Ask again to go on from here.");WalkEnd();return;}
         // Words of its own, which no other feature takes.
         walkText=says!=null?WalkRules.NextWords+": "+says:walkTold.Count==0?"Step 1: "+walkGoal:WalkRules.NextWords;
         string words=Prompt.Text=walkText;
@@ -115,7 +115,7 @@ partial class Desktop {
     async Task WalkGo(){
         if(walkGoal==null || walkRun || Busy || paused || reviewing || speech!=null || live || liveOn){WalkShow();return;}
         string draft=Prompt.Text;
-        if(draft.Trim()!="" && !WalkRules.IsNext(draft)){WalkShow();Add("Jump Master","Send or clear the words in the task field, then ask for the next step.");return;}
+        if(draft.Trim()!="" && !WalkRules.IsNext(draft)){WalkShow();Add("Skyfall","Send or clear the words in the task field, then ask for the next step.");return;}
         await WalkAsk("",null);
     }
     void WalkEnded(TaskResult r){
@@ -131,7 +131,7 @@ partial class Desktop {
         if(turn==WalkTurn.Again){WalkWait(null);WalkShow();return;}
         if(String.IsNullOrWhiteSpace(walkSaid)){
             walkSaid="(no words were shown)";
-            Add("Jump Master","This step came without words. Steps that ask for a password or a code are not shown. Do that in the app yourself, then ask for the next step.");
+            Add("Skyfall","This step came without words. Steps that ask for a password or a code are not shown. Do that in the app yourself, then ask for the next step.");
         }
         walkTold.Add(walkSaid);
         foreach(var m in screenMarks)m.Keep=true;   // until the step is done
@@ -143,7 +143,7 @@ partial class Desktop {
     void WalkOver(string why){
         if(walkGoal==null)return;
         WalkEnd();
-        Add("Jump Master","The walkthrough is over: "+why+". The mode is "+ModeNames[mode]+" again.");
+        Add("Skyfall","The walkthrough is over: "+why+". The mode is "+ModeNames[mode]+" again.");
     }
     string WalkScope(){int i=Scope.SelectedIndex;return i>=0 && i<identities.Count?identities[i]:"";}
     void WalkForget(){
@@ -183,7 +183,7 @@ partial class Desktop {
         // Another click while the app changes, such as the second of two: wait again.
         if(walkClicked!=DateTime.MaxValue){walkClicked=now;return;}
         if(!screenMarks.Contains(walkMark) || !walkMark.View.IsVisible)return;   // hidden under another app
-        // The companion, or on a whole screen Jump Master itself, can lie over the control.
+        // The companion, or on a whole screen Skyfall itself, can lie over the control.
         int under=Overlay.ProcessOf(Overlay.RootAt((int)x,(int)y));
         if(walkMark.Hwnd==IntPtr.Zero?under==SelfPid:under!=walkMark.Pid)return;
         var window=walkMark.Hwnd==IntPtr.Zero?walkMark.Window:Overlay.Rect(walkMark.Hwnd);

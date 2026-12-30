@@ -1,4 +1,4 @@
-"""Local conversation memory: the worker saves what the person and Jump Master
+"""Local conversation memory: the worker saves what the person and Skyfall
 say in daily files and adds recent saved chats to the brain's memory text as
 untrusted style examples. pc/freefall_pc/features/conversation_memory.py,
 src/freefall/conversation_store.py."""

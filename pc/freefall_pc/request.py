@@ -34,7 +34,7 @@ GUARDED = ("provider", "decider", "confirmations", "drive_allowed", "log_session
 
 
 def control_script(text, elements, mode):
-    """Resolve exact, unique UI Automation labels only. All lines still go through Jump Master."""
+    """Resolve exact, unique UI Automation labels only. All lines still go through Skyfall."""
     return control_plan(text, elements, mode)[0]
 
 
@@ -96,7 +96,7 @@ def core_config(req):
     provider = "fake:controls" if vendor == "controls" else vendor + ":" + model
     return Config(provider=provider, decider="local", grounder="", app_notes=False,
                   log_sessions=False, confirmations=True, dry_run=mode not in ACTING,
-                  assistant_name="Jump Master")
+                  assistant_name="Skyfall")
 
 
 def configure(req):

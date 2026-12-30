@@ -4,9 +4,9 @@ using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Media.Imaging;
 
-// The name Jump Master shows for the window it shares (App.cs AppTitle reads it from the file).
-[assembly: System.Reflection.AssemblyTitle("Jump Master practice")]
-[assembly: System.Reflection.AssemblyProduct("Jump Master")]
+// The name Skyfall shows for the window it shares (App.cs AppTitle reads it from the file).
+[assembly: System.Reflection.AssemblyTitle("Skyfall practice")]
+[assembly: System.Reflection.AssemblyProduct("Skyfall")]
 
 // Separate process so Local commands can use the same capture, identity
 // checks and consent dialogs as it does for any other Windows application.

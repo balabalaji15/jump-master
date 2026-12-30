@@ -74,16 +74,16 @@ pub fn disclosure(a: &Args) -> String {
         // Nothing of the person's is shared or taken, so nothing is promised
         // that only holds for their screen: no border, no Esc twice.
         return format!(
-            "Jump Master is sharing {what} with the brain at {} until this run ends. \
+            "Skyfall is sharing {what} with the brain at {} until this run ends. \
              Nothing is drawn on your screen, and your keyboard and pointer are never taken. \
-             Esc does not stop a desk: stop it in the Jump Master window, or close this terminal.",
+             Esc does not stop a desk: stop it in the Skyfall window, or close this terminal.",
             a.brain
         );
     }
     format!(
-        "Jump Master is sharing {what} with the brain at {} until this run ends. \
+        "Skyfall is sharing {what} with the brain at {} until this run ends. \
          Windows draws a yellow border around what is shared. Press Esc twice to stop everything. \
-         Esc twice may not reach Jump Master while a window running as administrator has focus, \
+         Esc twice may not reach Skyfall while a window running as administrator has focus, \
          so the agent stops acting until you click a normal window; close this terminal to stop for good.",
         a.brain
     )
@@ -159,7 +159,7 @@ fn picture(_path: &str, _page: u32) -> i32 {
 }
 
 /// A desk run: the session is bound to the browser at `endpoint`, which the
-/// Jump Master app started for it. No hooks watch the person's keyboard or
+/// Skyfall app started for it. No hooks watch the person's keyboard or
 /// mouse: a desk never takes them, and the app stops a desk by ending it.
 fn run_desk(a: &Args, endpoint: &str, output: impl FnMut(String)) -> Result<(), String> {
     eprintln!("{}", disclosure(a));
@@ -226,7 +226,7 @@ fn real(a: &Args, output: impl FnMut(String)) -> Result<(), String> {
         && !a.exclude_apps.is_empty()
         && win::probe::image_path(t.pid).is_some_and(|path| mask::is_excluded(&path, &a.exclude_apps))
     {
-        return Err("This app is on your list of apps Jump Master never shares.".into());
+        return Err("This app is on your list of apps Skyfall never shares.".into());
     }
     if let Ok(expected) = std::env::var("FREEFALL_PC_TARGET") {
         let actual = target.map(|t| format!("{}-{}", t.pid, t.start_time));
@@ -303,7 +303,7 @@ mod tests {
             !desk.contains("Press Esc twice") && !desk.contains("yellow border"),
             "a desk promises nothing that only holds for the screen: {desk}"
         );
-        assert!(desk.contains("stop it in the Jump Master window"), "{desk}");
+        assert!(desk.contains("stop it in the Skyfall window"), "{desk}");
         let second = runner::parse_args(&["--display".to_string(), "2".to_string()]).unwrap();
         assert!(
             disclosure(&second).contains("your full screen (display 2)"),

@@ -21,7 +21,7 @@ import threading
 import time
 
 root = Path(__file__).resolve().parents[1]
-STAGE = root / "dist" / os.getenv("PC_STAGE", "JumpMaster")
+STAGE = root / "dist" / os.getenv("PC_STAGE", "Skyfall")
 RUNS = 5
 STAGES = ["worker_ready", "client_connected", "live_on", "first_frame", "first_audio"]
 REQUEST = dict(vendor="fake", model="demo", key="", task="", context="", instructions="", desktop=True,

@@ -18,7 +18,7 @@ partial class Desktop {
         TaskEnded+=delegate{
             if(captureTicket!="" && !cancelled && !failed)CaptureIssue("No current frame was available. Check that the selected app is visible and try again.");
             captureTicket="";
-            if(captureResult!=""){Add("Jump Master",captureResult);captureResult="";}
+            if(captureResult!=""){Add("Skyfall",captureResult);captureResult="";}
         };
     }
     void CaptureIssue(string why){
@@ -39,7 +39,7 @@ partial class Desktop {
         if(String.IsNullOrEmpty(pictures) || jpeg.Length<4 || jpeg[0]!=255 || jpeg[1]!=216 ||
            jpeg[jpeg.Length-2]!=255 || jpeg[jpeg.Length-1]!=217)
             throw new IOException("Missing pictures folder or invalid JPEG.");
-        string folder=Path.Combine(pictures,"Jump Master");
+        string folder=Path.Combine(pictures,"Skyfall");
         Directory.CreateDirectory(folder);
         string name="Screenshot "+DateTime.Now.ToString("yyyyMMdd-HHmmssfff")+"-"+Guid.NewGuid().ToString("N").Substring(0,6)+".jpg";
         string path=Path.Combine(folder,name);
@@ -58,7 +58,7 @@ partial class Desktop {
         try{
             var pictures=testing?Directory.GetCurrentDirectory():Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
             string name=SaveScreenshot(pictures,Convert.FromBase64String((string)jpeg));
-            string result="Saved to Pictures\\Jump Master\\"+name;
+            string result="Saved to Pictures\\Skyfall\\"+name;
             captureResult=result;
         }catch(Exception){CaptureIssue("Couldn't save the screenshot. Check write access and free space in your pictures folder.");}
     }

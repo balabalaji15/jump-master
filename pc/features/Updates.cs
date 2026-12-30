@@ -20,9 +20,9 @@ using System.Windows.Threading;
 // is installed until they press "Install <version>"; then the file is hashed again
 // here, held open so it cannot change, and handed to Windows Installer with its own UI.
 partial class Desktop {
-    const string AppVersion="0.5.36";                     // pc/VERSION and updates.VERSION say the same
-    const string UpdateInstaller="JumpMaster-Setup-x64.msi";
-    const string UpdateNotesPrefix="https://github.com/nadkilani/jump-master/releases/tag/v";   // the pinned feed
+    const string AppVersion="0.5.37";                     // pc/VERSION and updates.VERSION say the same
+    const string UpdateInstaller="Skyfall-Setup-x64.msi";
+    const string UpdateNotesPrefix="https://github.com/balabalaji15/skyfall/releases/tag/v";   // the pinned feed
     static readonly Regex UpdateVersionPattern=new Regex(@"^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$");
     static readonly Regex UpdateHashPattern=new Regex(@"^[0-9a-f]{64}$");
     static readonly string UpdateFolder=Path.Combine(Folder,"updates");
@@ -117,7 +117,7 @@ partial class Desktop {
                 throw new Exception("The download has no size, so it was refused");
             updateStatus="Checking "+version;ShowUpdate();
             var held=OpenVerifiedInstaller(UpdateField(r,"path"),dir,UpdateField(r,"sha256"),size);
-            // Held open with read sharing only until Jump Master closes: the file cannot change
+            // Held open with read sharing only until Skyfall closes: the file cannot change
             // between this check and Windows Installer reading it.
             var start=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"msiexec.exe"),"/i \""+held.Name+"\""){UseShellExecute=false};
             Process.Start(start).Dispose();
@@ -200,7 +200,7 @@ partial class Desktop {
         string full=Path.GetFullPath(path);
         if(!String.Equals(Path.GetDirectoryName(full),Path.GetFullPath(dir),StringComparison.OrdinalIgnoreCase) ||
            !String.Equals(Path.GetFileName(full),UpdateInstaller,StringComparison.Ordinal))
-            throw new Exception("The download is not where Jump Master put it, so it was refused");
+            throw new Exception("The download is not where Skyfall put it, so it was refused");
         var held=new FileStream(full,FileMode.Open,FileAccess.Read,FileShare.Read);
         try{
             if((File.GetAttributes(full)&FileAttributes.ReparsePoint)!=0)throw new Exception("The download is a link, so it was refused");
@@ -251,7 +251,7 @@ partial class Desktop {
         if(UpdateNotesUrl("0.4.0")!=UpdateNotesPrefix+"0.4.0" || UpdateNotesUrl("0.4.0/../x")!=null)throw new Exception("Release notes link failed");
 
         // The installer check, on a file in this account's temporary folder.
-        string dir=Path.Combine(Path.GetTempPath(),"jump-master-update-check-"+Guid.NewGuid().ToString("N"));
+        string dir=Path.Combine(Path.GetTempPath(),"skyfall-update-check-"+Guid.NewGuid().ToString("N"));
         // Give the positive fixture a private ACL even on machines with a shared temp folder.
         // The later negative case still adds another writer and requires refusal.
         var security=new DirectorySecurity();

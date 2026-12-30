@@ -1275,7 +1275,7 @@ fn a_held_mouse_button_is_released_when_the_person_takes_over() {
     );
 }
 
-/// A click on a window of the Jump Master app (`--ui-pid`, here the
+/// A click on a window of the Skyfall app (`--ui-pid`, here the
 /// fixture) is the person using the app, never a takeover. Esc twice there
 /// still stops.
 #[test]

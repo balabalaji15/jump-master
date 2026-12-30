@@ -41,7 +41,7 @@ fn now() -> f64 {
 /// typed characters to stop a long line at once (`keys::TypingWatch`); the
 /// events still go to the session, which decides Esc twice or a takeover.
 static BACKGROUND_PID: AtomicU64 = AtomicU64::new(0);
-/// The Jump Master app's process (`--ui-pid`), 0 for none: input on its
+/// The Skyfall app's process (`--ui-pid`), 0 for none: input on its
 /// windows is never a takeover.
 static UI_PID: AtomicU64 = AtomicU64::new(0);
 

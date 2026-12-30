@@ -96,7 +96,7 @@ partial class Desktop {
         var foot=new StackPanel{Margin=Theme.Above};DockPanel.SetDock(foot,Dock.Bottom);pane.Children.Add(foot);
         formGo=Ui.Primary("Fill in","Type the ticked values into the form",delegate{var t=FormFill();});
         formGo.HorizontalAlignment=HorizontalAlignment.Left;foot.Children.Add(formGo);
-        formSaid=Ui.Note("Jump Master types only the ticked ones. It is told not to send the form: you do that yourself.");foot.Children.Add(formSaid);
+        formSaid=Ui.Note("Skyfall types only the ticked ones. It is told not to send the form: you do that yourself.");foot.Children.Add(formSaid);
         var list=new StackPanel();
         foreach(var item in items){
             var i=item;

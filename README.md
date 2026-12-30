@@ -1,12 +1,12 @@
-# Jump Master
+# Skyfall
 
 ### Talk to your PC. It does the clicking.
 
-[**Download for Windows 11**](https://github.com/nadkilani/jump-master/releases/download/v0.5.36/JumpMaster-Setup-x64.msi) · [Portable ZIP](https://github.com/nadkilani/jump-master/releases/download/v0.5.36/JumpMaster-Portable-x64.zip) · [Checksums](https://github.com/nadkilani/jump-master/releases/download/v0.5.36/SHA256SUMS.txt) · [Release notes](https://github.com/nadkilani/jump-master/releases/tag/v0.5.36) · [Website](https://nadkilani.github.io/jump-master/) · [User guide](pc/README.md)
+[**Download for Windows 11**](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/Skyfall-Setup-x64.msi) · [Portable ZIP](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/Skyfall-Portable-x64.zip) · [Checksums](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/SHA256SUMS.txt) · [Release notes](https://github.com/balabalaji15/skyfall/releases/tag/v0.5.37) · [Website](https://balabalaji15.github.io/skyfall/) · [User guide](pc/README.md)
 
 Free, open-source AI assistant and voice control for Windows 11. The app is not signed yet, so Windows warns the first time: [what you will see](pc/README.md#the-windows-warning). Hosted models may charge for use.
 
-![Jump Master listening after typing a shopping list in Notepad](docs/assets/site-live.png)
+![Skyfall listening after typing a shopping list in Notepad](docs/assets/site-live.png)
 
 ## Just ask
 
@@ -24,7 +24,7 @@ Or press **Start Live** and talk. [Set up Live voice](pc/README.md#live-voice).
 
 ## You have the last word
 
-Jump Master asks before it sends, pays or deletes. **Esc** twice stops everything. After a typed task, **What was sent** shows the pictures and words that went out.
+Skyfall asks before it sends, pays or deletes. **Esc** twice stops everything. After a typed task, **What was sent** shows the pictures and words that went out.
 
 | Mode | What it does |
 |---|---|
@@ -49,7 +49,7 @@ Jump Master asks before it sends, pays or deletes. **Esc** twice stops everythin
 
 ## Quickstart
 
-1. Compare the download with its [SHA-256 checksum](https://github.com/nadkilani/jump-master/releases/download/v0.5.36/SHA256SUMS.txt). Run the installer or extract the ZIP and open `JumpMaster.exe`.
+1. Compare the download with its [SHA-256 checksum](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/SHA256SUMS.txt). Run the installer or extract the ZIP and open `Skyfall.exe`.
 2. Choose **Get a free key** for Gemini, or **Use another service** to try Local commands without a key.
 3. For voice control, choose an app with no private information, click **Start Live** and review what you’re sharing. Try “Type hello” in Notepad. Press **Esc** twice to stop.
 
@@ -59,8 +59,8 @@ Jump Master asks before it sends, pays or deletes. **Esc** twice stops everythin
 In PowerShell, run the command for the file you downloaded. Compare the hash with the matching line in `SHA256SUMS.txt`. If they differ, don’t run the file.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\JumpMaster-Setup-x64.msi
-Get-FileHash -Algorithm SHA256 .\JumpMaster-Portable-x64.zip
+Get-FileHash -Algorithm SHA256 .\Skyfall-Setup-x64.msi
+Get-FileHash -Algorithm SHA256 .\Skyfall-Portable-x64.zip
 ```
 
 </details>
@@ -71,27 +71,27 @@ Get-FileHash -Algorithm SHA256 .\JumpMaster-Portable-x64.zip
 
 With recorded speech and a simulated screen, Gemini Live chose the right action in 294 of 300 trials on version 0.5.17. The median time from the end of speech to the first action was 0.68 seconds. [See the measurements and Windows tests](docs/benchmarks.md).
 
-## Jump Master vs OpenAI Skydive
+## Skyfall vs OpenAI Skydive
 
-Jump Master is an independent Windows app. You choose a model for Live voice, run local commands without a key or send several browser Desks to work in parallel. [Compare Jump Master, Skydive and Cowork](https://nadkilani.github.io/jump-master/openai-skydive-alternative-windows/).
+Skyfall is an independent Windows app. You choose a model for Live voice, run local commands without a key or send several browser Desks to work in parallel. [Compare Skyfall, Skydive and Cowork](https://balabalaji15.github.io/skyfall/openai-skydive-alternative-windows/).
 
 ## Privacy and safety
 
 - **Choose what you share.** A hosted model can receive your task, screen images and controls. Live also shares microphone audio. Keep sensitive content out of view.
-- **Password fields.** Jump Master masks fields marked as passwords and pauses screen sharing if it can’t verify their locations. Other secrets can remain visible. [Choose apps to hide](pc/README.md#hidden-apps-and-password-fields).
+- **Password fields.** Skyfall masks fields marked as passwords and pauses screen sharing if it can’t verify their locations. Other secrets can remain visible. [Choose apps to hide](pc/README.md#hidden-apps-and-password-fields).
 - **Review a step.** Check the app and destination before approving a sensitive action. You can decline or stop the task.
 - **Keys and logs.** Windows encrypts saved keys for your account. The local test log is off by default.
 
 
 ## Architecture & documentation
 
-Jump Master pairs a native **C# / WPF** Flight Deck interface ([`pc/`](pc)) with a **Python** agent worker ([`src/freefall/`](src/freefall)) and a **Rust** Windows UI Automation & DevTools client ([`clients/windows/`](clients/windows)) communicating over authenticated loopback.
+Skyfall pairs a native **C# / WPF** Flight Deck interface ([`pc/`](pc)) with a **Python** agent worker ([`src/freefall/`](src/freefall)) and a **Rust** Windows UI Automation & DevTools client ([`clients/windows/`](clients/windows)) communicating over authenticated loopback.
 
 - [**Full User Guide**](pc/README.md) — every mode, shortcut, routine, MCP integration, and Workspace preview
 - [**Desks Guide**](pc/DESKS.md) — parallel browser automation and `.xlsx` / `.pptx` export
 - [**Benchmarks**](docs/benchmarks.md) — latency and accuracy methodology
 - [**Architecture**](pc/ARCHITECTURE.md) · [**Flight Deck Design System**](pc/DESIGN.md) · [**Build from Source**](pc/README.md#developer-rebuild)
-- [**Report a Bug**](https://github.com/nadkilani/jump-master/issues/new) — attach a packed Test log (omit keys and private screenshots)
+- [**Report a Bug**](https://github.com/balabalaji15/skyfall/issues/new) — attach a packed Test log (omit keys and private screenshots)
 
 Built on [Freefall](https://github.com/walidboulanouar/freefall/tree/4ddb9ab5ba59b7576f63ae4d8a7423344bd25bee) ([upstream docs](README.upstream.md)). MIT License.
 

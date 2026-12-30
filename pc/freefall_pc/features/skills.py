@@ -1,5 +1,5 @@
 """Talking skills: short habits the person turns on in Settings for working
-with Jump Master in conversation.
+with Skyfall in conversation.
 
 Request field `skills`: a list of ids, each one of ``SKILLS``. The habits are
 added to the brain's memory text as untrusted guidance for the planner and

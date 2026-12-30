@@ -332,7 +332,7 @@ def render(ctx, outcome, detailed):
     req = ctx.request
     took = (s["ended"] or time.perf_counter()) - s["started"]
     sums = summary(s["steps"])
-    out = ["Jump Master task report",
+    out = ["Skyfall task report",
            "Started: " + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(s["wall"])),
            "Outcome: " + outcome,
            "Mode: " + MODES.get(req.get("mode"), "unknown"),

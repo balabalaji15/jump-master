@@ -576,7 +576,7 @@ partial class Desktop {
         if(!ConfirmCorrection(recentUpdateTitle,table,resolved.Proposal,editor.Window))return false;
         if(updateEditor!=editor)return false;
         if(version!=updateReviewVersion || !UpdateReviewAllowed() || !editor.Edits(recentUpdate)){
-            editor.Say("Nothing changed. Jump Master was interrupted during the review. Try again.");
+            editor.Say("Nothing changed. Skyfall was interrupted during the review. Try again.");
             return false;
         }
         editor.Prefill(UpdateCorrection.Apply(table,resolved.Proposal));

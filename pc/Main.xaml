@@ -1,5 +1,5 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Jump Master" Background="{DynamicResource Ground}" Foreground="{DynamicResource Ink}" FontFamily="{DynamicResource FontSans}" FontSize="{DynamicResource SizeBody}"
+ Title="Skyfall" Background="{DynamicResource Ground}" Foreground="{DynamicResource Ink}" FontFamily="{DynamicResource FontSans}" FontSize="{DynamicResource SizeBody}"
  Width="736" Height="510" MinWidth="640" MinHeight="510" WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
  <!-- Colours, fonts, sizes and radii come from pc/Theme.cs (Theme.Install puts them in the application
       resources before this loads). These styles are copied to the application resources at startup,
@@ -213,7 +213,7 @@
    <DockPanel LastChildFill="False">
     <StackPanel Orientation="Horizontal">
      <Path Fill="{DynamicResource Ink}" Data="M0,1 L29,1 L24,8 L5,8 Z M7,11 L23,11 L18,18 L12,18 Z M13,21 L18,21 L15.5,25 Z" VerticalAlignment="Center"/>
-     <TextBlock Text="Jump Master" Margin="{DynamicResource Before}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+     <TextBlock Text="Skyfall" Margin="{DynamicResource Before}" VerticalAlignment="Center" FontWeight="SemiBold"/>
     </StackPanel>
     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
      <Button Name="PlaybookButton" Content="Playbooks" Foreground="{DynamicResource InkSoft}" Visibility="Collapsed" Margin="{DynamicResource After}"/>
@@ -239,7 +239,7 @@
    </DockPanel>
    <!-- During Live: the last thing heard, in quotation marks and the muted colour, then the last
         reply. No label column and no rule: everything starts at the heading's left edge, and the
-        names "You" and "Jump Master" are the accessible names (App.cs ShowHome). The last reply
+        names "You" and "Skyfall" are the accessible names (App.cs ShowHome). The last reply
         shows only when replies are not spoken. -->
    <StackPanel Grid.Row="1" Name="Said" Margin="{DynamicResource SaidGap}" Visibility="Collapsed">
     <TextBlock Name="SaidYou" FontSize="{DynamicResource SizeLarge}" Foreground="{DynamicResource InkSoft}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxHeight="{DynamicResource TranscriptMax}" Margin="{DynamicResource TranscriptGap}">

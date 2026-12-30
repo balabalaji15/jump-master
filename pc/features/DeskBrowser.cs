@@ -284,7 +284,7 @@ static class DeskRules {
 }
 
 // One headless browser with a profile of its own. Windows closes it, and every process
-// it started, when Jump Master exits for any reason: the browser is held in a job object
+// it started, when Skyfall exits for any reason: the browser is held in a job object
 // whose only handle is ours.
 class DeskBrowser {
     public string Profile, Endpoint;
@@ -362,7 +362,7 @@ class DeskBrowser {
         }
     }
     // Let go of the job without ending it by name: what Windows does to our handles when
-    // Jump Master exits. Only the self-test calls this, to see that the browser then closes.
+    // Skyfall exits. Only the self-test calls this, to see that the browser then closes.
     public void Abandon(){
         if(job!=IntPtr.Zero){CloseHandle(job);job=IntPtr.Zero;}
     }
@@ -704,7 +704,7 @@ class DeskLink {
         var frame=Part(Part(tree,"frameTree")??new Dictionary<string,object>(),"frame");
         string id=frame==null?null:Word(frame,"id");
         if(id==null)throw new InvalidOperationException("The desk has no page open.");
-        var world=await Call("Page.createIsolatedWorld",Args("frameId",id,"worldName","jump-master-desk"),true);
+        var world=await Call("Page.createIsolatedWorld",Args("frameId",id,"worldName","skyfall-desk"),true);
         var got=await Call("Runtime.evaluate",Args("expression",expression,"contextId",world["executionContextId"],"returnByValue",true),true);
         var result=Part(got,"result");
         object v;

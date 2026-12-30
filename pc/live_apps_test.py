@@ -1148,7 +1148,7 @@ PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>%(title)s</title>
 <style>body{font:16px sans-serif;margin:24px} li{height:44px} input{font-size:16px}</style></head>
 <body>
-<h1>Jump Master test page</h1>
+<h1>Skyfall test page</h1>
 <p id="status">Status: waiting</p>
 <p><label for="name">Your name</label> <input id="name" type="text"></p>
 <p><input id="agree" type="checkbox" aria-label="I agree"> <span id="agreetext">I agree</span></p>
@@ -1460,7 +1460,7 @@ def notepad_front(text):
 
 def case_notepad(case, temp):
     before = pids("notepad.exe")
-    words = "Jump Master live test 7"
+    words = "Skyfall live test 7"
     try:
         opened = case.act("open", ['open "Notepad"'])
         front = case.seen("in_front", notepad_front, opened, timeout=25)

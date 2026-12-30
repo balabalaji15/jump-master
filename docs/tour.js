@@ -7,14 +7,14 @@ if (movie) {
   const tabs = movie.querySelectorAll('[data-clip]');
   const clips = {
     reel: {
-      src: 'assets/jump-master-demo.mp4',
-      vtt: 'assets/jump-master-demo.vtt',
-      note: 'A tour made from screenshots of Jump Master 0.5.13.'
+      src: 'assets/skyfall-demo.mp4',
+      vtt: 'assets/skyfall-demo.vtt',
+      note: 'A tour made from screenshots of Skyfall 0.5.13.'
     },
     raw: {
       src: 'assets/voice-office.mp4',
       vtt: 'assets/voice-office.vtt',
-      note: 'Four commands in Excel and Word, recorded on Windows with generated speech in Jump Master 0.5.6.'
+      note: 'Four commands in Excel and Word, recorded on Windows with generated speech in Skyfall 0.5.6.'
     }
   };
 

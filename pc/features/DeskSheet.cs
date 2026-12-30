@@ -397,11 +397,11 @@ static partial class DeskFiles {   // also SlideFile.cs
     public static void SaveWorkbook(string path,string task,DeskSheet.Table table,DateTime when){
         var rows=table.Flat();
         var about=new List<string[]>{
-            new[]{"Task",task??""},new[]{"Made",when.ToString("yyyy-MM-dd HH:mm")},new[]{"By",table.FromFile?"Jump Master":"Jump Master desks"},
+            new[]{"Task",task??""},new[]{"Made",when.ToString("yyyy-MM-dd HH:mm")},new[]{"By",table.FromFile?"Skyfall":"Skyfall desks"},
             new[]{"Rows",table.FromFile?table.Rows.Count.ToString():table.Rows.Count+" ("+table.Rows.Count(r=>r.Finished)+" finished)"},
             new[]{"Note",table.FromFile?table.LocalOrigin+". Values are stored as text.":Caution}};
         if(table.CombinedFrom!=null){
-            about[2][1]="Jump Master: "+table.CombinedFrom+" and browser research";
+            about[2][1]="Skyfall: "+table.CombinedFrom+" and browser research";
             about[3][1]=table.Rows.Count.ToString();
             about[4][1]="Values are stored as text and compared as written. "+Caution;
             about.Add(new[]{"Review",table.Compared==0?DeskSheet.Table.NothingCompared:table.Review.Count==0?"No compared figures differ.":table.Review.Count+(table.Review.Count==1?" figure differs":" figures differ")+". Both are kept."});
@@ -416,7 +416,7 @@ static partial class DeskFiles {   // also SlideFile.cs
     // A table read from one screen, header first (pc/features/ScreenTable.cs). Its numbers are numbers.
     // values: for each cell under the header the number it is, as "-$1204.50", or "" (freefall_pc/features/view_table.py).
     public static void SaveTable(string path,string task,string from,IList<string[]> rows,IEnumerable<string> notes,DateTime when,string[] sums=null,IList<string[]> values=null){
-        var about=new List<string[]>{new[]{"Task",task??""},new[]{"Made",when.ToString("yyyy-MM-dd HH:mm")},new[]{"From",from??""},new[]{"By","Jump Master"}};
+        var about=new List<string[]>{new[]{"Task",task??""},new[]{"Made",when.ToString("yyyy-MM-dd HH:mm")},new[]{"From",from??""},new[]{"By","Skyfall"}};
         about.AddRange(notes.Select((line,i)=>new[]{i==0?"Note":"",line}));
         SaveBook(path,"Table",rows,about,true,-1,null,sums,values);
     }
@@ -508,7 +508,7 @@ static partial class DeskFiles {   // also SlideFile.cs
             Box(4,"Note",Edge,5650000,wide,700000,Para(table.CombinedFrom!=null?"Combined from "+Short(table.CombinedFrom,60)+" and browser research on "+when.ToString("yyyy-MM-dd")+". "+
                 (table.Compared==0?DeskSheet.Table.NothingCompared:table.Review.Count==0?"No compared figures differ.":table.Review.Count+(table.Review.Count==1?" figure differs":" figures differ")+" and both are shown for review."):
                 table.FromFile?table.LocalOrigin+" · "+when.ToString("yyyy-MM-dd"):
-                "Researched by Jump Master desks on "+when.ToString("yyyy-MM-dd")+". "+Caution,12,false,Soft))));
+                "Researched by Skyfall desks on "+when.ToString("yyyy-MM-dd")+". "+Caution,12,false,Soft))));
         // The comparison: the item and up to TableColumns facts on a slide, TableRows rows on a slide.
         var groups=new List<int[]>();
         if(table.Columns.Length==0)groups.Add(new int[0]);

@@ -20,7 +20,7 @@ def _demo_script(frame: Frame | None = None) -> str:
         'say "This is a demo. I show my steps, but click and type nothing."\n'
         f"move {x} {y}\n"
         f"click {x} {y}\n"
-        'type "hello from Jump Master"\n'
+        'type "hello from Skyfall"\n'
         'done "the demo is over, nothing was clicked or typed"\n'
     )
 

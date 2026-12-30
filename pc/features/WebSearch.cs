@@ -234,7 +234,7 @@ partial class Desktop {
                     said=String.Join("\n",FindAll<TextBlock>(page).Where(t=>t.IsVisible).Select(t=>t.Text??""));
                     PressButton("Don\u2019t start")(page);
                 });
-                DeskExpect(asked && said.Contains("Jump Master will") && !said.Contains("searches") && !webOnScreen && !Busy && Prompt.Text==WebCheckSentence,"the task cannot be done on screen instead: "+said);
+                DeskExpect(asked && said.Contains("Skyfall will") && !said.Contains("searches") && !webOnScreen && !Busy && Prompt.Text==WebCheckSentence,"the task cannot be done on screen instead: "+said);
             }
 
             // The custom instructions of the yes go along, not what is saved while a search waits.

@@ -254,7 +254,7 @@ class BrainConfig:
     # lines are refused here with feedback. Needs draw on.
     draw_marks: bool = False
     # What the prompt calls the assistant (Config.assistant_name).
-    assistant_name: str = "Jump Master"
+    assistant_name: str = "Skyfall"
     # The Freefall app client runs the lines: it can `open "Name"` (prompt.py).
     app_client: bool = False
     # Background mode: input goes to one app's pid, so global shortcuts

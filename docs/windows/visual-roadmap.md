@@ -1,4 +1,4 @@
-# Jump Master for Windows
+# Skyfall for Windows
 
 ## Your computer can work while you do.
 
@@ -8,7 +8,7 @@ Keep the name, app icon and download identity. Change the story from a list of v
 
 1. Establish the baseline. Record the published build, its signing status, the site's download paths and what the current Live session sends when an app exposes controls. Preserve the faster control list path by default.
 2. Start with sight. Let people switch on changed pictures for a Gemini Live session. Ask again before sharing. Compare color as well as brightness, even during silence. Keep control IDs available. Test a chart with unchanged controls, a same-brightness change, a static screen, a resize and a pause.
-3. Check the result. Find where Jump Master can mistake an attempted action or a matching fragment for success. Fix that path and test the counterexample alongside a true match.
+3. Check the result. Find where Skyfall can mistake an attempted action or a matching fragment for success. Fix that path and test the counterexample alongside a true match.
 4. Shorten review. Put the work that needs a human decision within reach in Desks. Keep all results available, preserve their order and leave the choice to export with the user.
 5. Cut a Windows preview. Run desktop checks and the Windows build. Check the packaged app, version, release notes, installer, portable ZIP and SHA-256 file. Publish as a preview until signing and release checks qualify it for general availability.
 6. Redesign the first screen. One sentence, one primary download and a real look at the product. Follow with a short example of each capability. Show costs, Windows requirements, permissions and build status before installation. Distinguish earlier footage from today's features.
@@ -35,7 +35,7 @@ For each of four JPEG sizes from 1280 × 720 to 3840 × 2160, we generated five 
 | 8 pixel light | 20 | 10 | 20 |
 | Static or single-pixel noise | 40 | 0 | 0 |
 
-The prototype is [a separate change](https://github.com/nadkilani/jump-master/pull/288). An in-progress sharing hold prevented a frame from going out in both scripted runs. These trials do not measure what a person would see in a real app, how well Gemini answers, or whether a downstream action succeeds.
+The prototype is [a separate change](https://github.com/balabalaji15/skyfall/pull/288). An in-progress sharing hold prevented a frame from going out in both scripted runs. These trials do not measure what a person would see in a real app, how well Gemini answers, or whether a downstream action succeeds.
 
 ## Resources for the next decision
 

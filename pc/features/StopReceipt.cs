@@ -94,7 +94,7 @@ partial class Desktop {
             speechPending || workspaceOpen || stopSummary==null || String.IsNullOrEmpty(stopRequest))return;
         if(i<0 || i>=identities.Count || identities[i]!=stopIdentity){ForgetStop();return;}
         if(!String.IsNullOrEmpty(Prompt.Text)){
-            Add("Jump Master","Finish or clear your draft before restoring this request.");return;
+            Add("Skyfall","Finish or clear your draft before restoring this request.");return;
         }
         SetMode(0);
         Prompt.Text=stopRequest;stopRequest=null;RenderStop();

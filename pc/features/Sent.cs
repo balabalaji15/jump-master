@@ -56,7 +56,7 @@ partial class Desktop {
     // ---- the window
     static string SentCount(int n,string one){return n+" "+one+(n==1?"":"s");}
     static string SentRole(string role){
-        return role=="system"?"What Jump Master tells the model":role=="assistant"?"What the model had answered":"Your request and the screen as text";
+        return role=="system"?"What Skyfall tells the model":role=="assistant"?"What the model had answered":"Your request and the screen as text";
     }
     void OpenSent(){
         if(sentWindow!=null){

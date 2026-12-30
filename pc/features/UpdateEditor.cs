@@ -398,7 +398,7 @@ partial class Desktop {
             status.Text="Saving workbook, slides and email draft.";
 
             var snapshot=Current();
-            string parent=owner.deskOutFolder??JumpMasterDocuments();
+            string parent=owner.deskOutFolder??SkyfallDocuments();
             string topic=title;
             try{
                 var output=snapshot;

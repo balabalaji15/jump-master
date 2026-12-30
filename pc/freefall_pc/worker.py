@@ -20,7 +20,7 @@ from .control import ControlChannel, LineReader
 from .events import log, report
 from .request import CLOUD, configure, control_script
 
-# The runtime folder's parent: JumpMaster.exe and freefall-windows.exe live there.
+# The runtime folder's parent: Skyfall.exe and freefall-windows.exe live there.
 ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Tests only: the native client to start instead of ROOT/freefall-windows.exe.

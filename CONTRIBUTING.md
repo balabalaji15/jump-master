@@ -10,9 +10,9 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/python -m pytest
 ```
 
-### Jump Master (Windows desktop app in `pc/`)
+### Skyfall (Windows desktop app in `pc/`)
 
-Jump Master is the Windows 11 x64 WPF app under `pc/`, backed by the Python worker (`pc/freefall_pc/`) and the native Rust client (`clients/windows/`).
+Skyfall is the Windows 11 x64 WPF app under `pc/`, backed by the Python worker (`pc/freefall_pc/`) and the native Rust client (`clients/windows/`).
 
 You can verify changes to `pc/` on **Linux or macOS** without a Windows machine:
 

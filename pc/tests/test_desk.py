@@ -529,7 +529,7 @@ def test_an_answer_in_named_parts_reaches_the_app_whole(bridge, browser):
 
 
 def test_a_desk_works_while_another_agent_acts_on_the_screen(bridge, browser, monkeypatch):
-    """Three desks at once: two were refused with "Another Jump Master agent is
+    """Three desks at once: two were refused with "Another Skyfall agent is
     acting on this computer" (0.5.11), each worker's brain taking the one lock."""
     from freefall.safety import acting
     if os.name == "posix":  # the harness gives its workers this home folder

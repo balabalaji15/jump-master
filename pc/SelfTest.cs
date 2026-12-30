@@ -11,7 +11,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-// JumpMaster.exe --check: drives the app with the offline demo, asserts what it
+// Skyfall.exe --check: drives the app with the offline demo, asserts what it
 // does and how it looks, and writes <look>-<palette>-<state>.png snapshots and
 // check.log in the working folder. pc/verify.ps1 runs it on the Windows runner.
 partial class Desktop {
@@ -104,7 +104,7 @@ partial class Desktop {
             if(!ConsentSentence("Notepad",false,false,"OpenAI").Contains("It will not click or type") ||
                !ConsentSentence("Notepad",true,true,"Google Gemini").Contains("hears and sees goes to Google Gemini") ||
                !ConsentSentence("Notepad",true,false,null).Contains("Nothing it sees leaves this PC"))
-                throw new Exception("The first-time dialog does not say what Jump Master does and who receives it");
+                throw new Exception("The first-time dialog does not say what Skyfall does and who receives it");
         }
         Button accept;
         string consent=ConsentSentence("Notepad",Acting(2),false,ServiceWords(1));

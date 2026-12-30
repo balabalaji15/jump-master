@@ -318,7 +318,7 @@ partial class Desktop {
             replaying=false;expectedStep=null;expectedIdentity=null;PlaybookCaption();
             if(!closing){
                 if(!paused){SetMode(original,false);Apps();}
-                Add(count==steps.Length?"Jump Master":"Issue",(coach?"You confirmed ":preview?"Rehearsal found ":"Windows acknowledged ")+count+
+                Add(count==steps.Length?"Skyfall":"Issue",(coach?"You confirmed ":preview?"Rehearsal found ":"Windows acknowledged ")+count+
                     " of "+steps.Length+" steps."+(count<steps.Length?" Stopped before continuing. Check the latest step.":""));
             }
         }

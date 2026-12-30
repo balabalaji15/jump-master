@@ -33,7 +33,7 @@ partial class Desktop {
         if(liveUsedLast!=now || reviewing){liveUsedLast=now;LiveUsed(true);return;}
         int rest=LiveRules.Rest(liveRestClock()-liveUsed,liveRestClock()-livePerson);
         if(rest==1 && !liveRestTold){liveRestTold=true;SaidReply.Text=LiveRules.RestSoon;ShowHome();UpdateFloat();}
-        if(rest==2){EndLiveVoice();Add("Jump Master",LiveRules.RestDone);}
+        if(rest==2){EndLiveVoice();Add("Skyfall",LiveRules.RestDone);}
     }
 
     async Task Check_LiveRest(){

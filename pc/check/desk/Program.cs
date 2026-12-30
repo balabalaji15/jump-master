@@ -350,7 +350,7 @@ static class Program {
         }finally{DeskLink.AnswerMs=had;holder.Close();}
     }
     static async Task Browser(string exe,string extra){
-        string folder=Path.Combine(Path.GetTempPath(),"jump-master-desk-check");
+        string folder=Path.Combine(Path.GetTempPath(),"skyfall-desk-check");
         var clock=Stopwatch.StartNew();
         // No page here reaches another computer: the check services' frames are named and never loaded.
         var browser=await DeskBrowser.Start(exe,folder,120,(extra+" \"--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost\" --no-proxy-server").Trim());
@@ -735,7 +735,7 @@ static class Program {
             DeskFiles.SaveWorkbook(edited,task,cited,when);
             using(var file=System.IO.Packaging.Package.Open(edited,FileMode.Open,FileAccess.Read))
             using(var about=new StreamReader(file.GetPart(new Uri("/xl/worksheets/sheet2.xml",UriKind.Relative)).GetStream()))
-                Expect(about.ReadToEnd().Contains("Jump Master desks, 1 row edited by hand<"),"the workbook does not say a row was edited by hand");
+                Expect(about.ReadToEnd().Contains("Skyfall desks, 1 row edited by hand<"),"the workbook does not say a row was edited by hand");
             // A table read from the screen (features/ScreenTable.cs): what can be read one way only is a number.
             string sign;
             foreach(var n in new[]{"189=189","1,204.50=1204.5","$189=189","\u20ac2,000=2000","-3=-3","0.75=0.75","0=0","-$50.00=-50"})

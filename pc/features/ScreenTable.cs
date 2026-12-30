@@ -173,7 +173,7 @@ partial class Desktop {
     string TableSave(string task,string from,List<string[]> rows,List<string> notes,TextBlock said,string folder,List<string[]> values=null){
         string path;
         try{
-            folder=folder??JumpMasterDocuments();Directory.CreateDirectory(folder);
+            folder=folder??SkyfallDocuments();Directory.CreateDirectory(folder);
             var when=DateTime.Now;
             path=DeskFiles.NewPath(folder,DeskFiles.FileName(task,when,".xlsx"));
             DeskFiles.SaveTable(path,task,from,rows,notes,when,null,values);

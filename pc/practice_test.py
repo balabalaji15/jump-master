@@ -17,7 +17,7 @@ async def check():
     hooks.load_features()
     review = sys.modules["freefall_pc.features.review"]
     child = await asyncio.create_subprocess_exec(
-        str(worker.ROOT / "JumpMasterPractice.exe"), "--check",
+        str(worker.ROOT / "SkyfallPractice.exe"), "--check",
         stdout=asyncio.subprocess.PIPE, creationflags=subprocess.CREATE_NO_WINDOW,
     )
     original = events.report
@@ -43,7 +43,7 @@ async def check():
             )
         finally:
             ctypes.windll.kernel32.CloseHandle(ctypes.c_void_p(handle))
-        req = dict(approved=True, vendor="controls", model="controls", app="JumpMasterPractice", desktop=True,
+        req = dict(approved=True, vendor="controls", model="controls", app="SkyfallPractice", desktop=True,
                    identity=f"{child.pid}-{times[0]}")
         for mode, task, approval in [
             ("guide", "Show me Add star", None),

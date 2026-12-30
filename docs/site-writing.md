@@ -1,4 +1,4 @@
-# Writing and designing the Jump Master site
+# Writing and designing the Skyfall site
 
 The site should read like a finished product from a company that cares about detail. The model is Apple's product pages: light, centred, one idea per section, large type, real pictures of the product, and short plain sentences.
 

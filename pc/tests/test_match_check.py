@@ -208,7 +208,7 @@ def test_a_change_during_the_wait_is_told_what_comes(ask, monkeypatch):
 
     ask(FakeProvider(script=TOLD, first_token_s=30), during=change)
     assert told == {
-        "before": "Jump Master is about to ask you about a step. Answer that first.",
+        "before": "Skyfall is about to ask you about a step. Answer that first.",
         "after": "Answer the review first.",
     }
     assert review._unseen == set()

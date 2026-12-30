@@ -537,7 +537,7 @@ FOCUS_REPORT_LAG_S = 0.2
 # client's next focus report before it asks (Brain._with_fresh_focus).
 FOCUS_WAIT_S = 3.0
 # How long a line the person was asked about waits for the app it was asked in to
-# be in front again (Jump Master's own window may be there for a moment).
+# be in front again (Skyfall's own window may be there for a moment).
 FRONT_WAIT_S = 2.0
 # A dialog a key opened (F12, Ctrl+P) is taken to have the focus in a report
 # that came this long after the key; the client's last one comes at 1.2 s.

@@ -12,7 +12,7 @@ using Microsoft.Win32;
 
 partial class Desktop {
     static class SharedSteps {
-        const string Header="Jump Master playbook 1";
+        const string Header="Skyfall playbook 1";
         public const int Limit=16384;
         static readonly Encoding Utf8=new UTF8Encoding(false,true);
         static bool Clean(string value,int max){

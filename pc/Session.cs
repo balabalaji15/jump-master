@@ -168,7 +168,7 @@ partial class Desktop {
         w.Loaded+=delegate{
             if(takesFocus)no.Focus();
             fit();w.UpdateLayout();   // the line has its room before the window has its place
-            // Beside the app, or beside Jump Master's own window when it cannot be (pc/features/ReviewFallback.cs).
+            // Beside the app, or beside Skyfall's own window when it cannot be (pc/features/ReviewFallback.cs).
             PlaceReview(w,region,why,scope);
         };
         w.PreviewKeyDown+=(s,e)=>{

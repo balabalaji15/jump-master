@@ -1,6 +1,6 @@
 # Can a small model on the person's own PC learn their work?
 
-A scratch experiment, not product code. It asks one question before anyone builds a training feature: once Jump Master
+A scratch experiment, not product code. It asks one question before anyone builds a training feature: once Skyfall
 keeps readable **skills** learned from finished tasks, does **training** a small model on those same tasks add enough
 to be worth it?
 

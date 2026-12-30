@@ -194,9 +194,9 @@ VALUE_CHARS = 140
 RECIPIENT_CHARS = 36  # the least a recipient is shortened to, so that its domain still shows
 DESK_CHARS = 600  # the most a desk's tile shows (pc/features/DeskBrowser.cs ReviewChars)
 UNREAD = "The fields could not be read in time."
-PARTIAL = "There may be more fields than Jump Master could read."
+PARTIAL = "There may be more fields than Skyfall could read."
 AGAIN = "You approved a step of this name with the same fields before in this task. Check that it is not done twice."
-NO_RECIPIENT = "Jump Master could not read who this goes to. Check that in the app."
+NO_RECIPIENT = "Skyfall could not read who this goes to. Check that in the app."
 # A step that sends: a control named so, or the send shortcut of a mail or chat app.
 SENDS = re.compile(r'\((?:button|menu ?item|link) "\W*(?:re-?)?(?:send|envoyer|enviar|senden|invia|verzenden|versturen)\b|'
                    r"\b(?:ctrl|control|cmd|command)\s?\+\s?(?:enter|return)\b|\b(?:alt|option)\s?\+\s?s\b", re.I)
@@ -369,7 +369,7 @@ def unread_recipient(elements, summary):
 
 def _region(frame):
     """The app's screen region for placing the review beside it, or None (then the UI
-    shows the review by Jump Master's own window): only frames of display 1 are in
+    shows the review by Skyfall's own window): only frames of display 1 are in
     desktop pixels."""
     if not isinstance(frame, dict) or frame.get("display", 1) != 1:
         return None
@@ -469,9 +469,9 @@ async def review(ctx, event):
         step = " ".join(str(data.get("summary") or "A step").split())[:120]
         if unreadable:
             if live:
-                ctx.emit("declined", step + " (Jump Master could not read the app to show it for review)")
+                ctx.emit("declined", step + " (Skyfall could not read the app to show it for review)")
             else:
-                ctx.emit("error", "Jump Master could not read the app to show this step for review, so the step was declined.")
+                ctx.emit("error", "Skyfall could not read the app to show this step for review, so the step was declined.")
         elif not approved:
             if live:
                 ctx.emit("declined", step + " (declined, or the review ran out of time)")

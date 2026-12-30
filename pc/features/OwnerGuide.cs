@@ -97,7 +97,7 @@ partial class Desktop {
             cfg.GuideHidden=false;cfg.LiveKey="";cfg.LiveTried=false;
             cfg.PersonaPreset="";cfg.PersonaLength="";cfg.PersonaHumor="";cfg.PersonaTraits="";
             cfg.SkillClarify=cfg.SkillOutline=cfg.SkillCheckBack=cfg.SkillRecap=cfg.SkillTeach=false;
-            Restore();await Settle();
+            Restore();await Settle();RefreshGuide();
             if(!guideCard.IsVisible || guideText.Text!="Next: add a Live voice key in Settings.")
                 throw new Exception("The startup guide did not name the Live key step: "+guideText.Text);
             if(!guideGo.IsVisible)throw new Exception("The startup guide did not offer to open the setting");

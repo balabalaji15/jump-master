@@ -39,7 +39,7 @@ footer p{margin:0;font-size:.9rem}button:disabled{opacity:.55;cursor:default}pro
 section:focus-within{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 html{scroll-padding-bottom:10rem}
 </style>
-<main><small>Jump Master / Offline review</small><h1>");
+<main><small>Skyfall / Offline review</small><h1>");
         html.Append(WebUtility.HtmlEncode(topic)).Append("</h1><p>Choose a response or leave a comment. Save your feedback before closing this page. Your PC stays unchanged.</p>");
         for(int i=0;i<rows.Length;i++){
             var t=tiles[i];

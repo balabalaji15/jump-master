@@ -55,7 +55,7 @@ static class ExampleRules {
         int at=(int)(day.Date.Ticks/TimeSpan.TicksPerDay%fit.Count);
         return new[]{fit[at].Words,fit.Count>1?fit[(at+1)%fit.Count].Words:All.First(a=>a.Sites.Contains(AskSite.Other) && a.Words!=fit[at].Words).Words};
     }
-    static readonly Regex Help=new Regex(@"\A(?:help(?: me)?|(?:so |ok(?:ay)?,? )?what (?:can|could) (?:you do(?: for me)?|i (?:ask|type|say|do with (?:you|this app|jump master))(?: you)?(?: (?:for|to do))?)|what (?:do you do|are you able to do)|what should i (?:ask|type|say)(?: you)?|(?:show me|tell me) what (?:you can do|i can ask)|(?:show me|give me) (?:some )?examples)[?.!]*\z",
+    static readonly Regex Help=new Regex(@"\A(?:help(?: me)?|(?:so |ok(?:ay)?,? )?what (?:can|could) (?:you do(?: for me)?|i (?:ask|type|say|do with (?:you|this app|skyfall))(?: you)?(?: (?:for|to do))?)|what (?:do you do|are you able to do)|what should i (?:ask|type|say)(?: you)?|(?:show me|tell me) what (?:you can do|i can ask)|(?:show me|give me) (?:some )?examples)[?.!]*\z",
         RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
     public static bool Asked(string text){return Help.IsMatch((text??"").Trim());}
 }

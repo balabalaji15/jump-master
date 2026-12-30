@@ -8,9 +8,9 @@ param([switch]$Fixture,[switch]$Voice,[string]$Look='',[ValidatePattern("^[a-zA-
 $ErrorActionPreference='Stop'
 Set-Location (Join-Path $PSScriptRoot "..")
 $outDir=if($Channel -eq "main"){"$PWD\dist"}else{"$PWD\dist\$Channel"}
-# Runs JumpMaster.exe --check with $dir as the working folder: snapshots and check.log land there.
+# Runs Skyfall.exe --check with $dir as the working folder: snapshots and check.log land there.
 function Test-App($dir,$what){
-    $exe=@(Get-ChildItem $dir -Recurse -Filter JumpMaster.exe)
+    $exe=@(Get-ChildItem $dir -Recurse -Filter Skyfall.exe)
     if($exe.Count -ne 1){throw "Missing $what executable"}
     $process=Start-Process -FilePath $exe[0].FullName -WorkingDirectory $dir -ArgumentList '--check' -WindowStyle Hidden -PassThru
     # Five minutes: with FREEFALL_DESK_E2E the self-test also runs two scripted tasks on desks (features/Desks.cs).
@@ -23,7 +23,7 @@ if($Look){
     $test="$PWD\.tools\verify-$([guid]::NewGuid().ToString('N').Substring(0,6))"
     New-Item -Path $test -ItemType Directory | Out-Null
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [IO.Compression.ZipFile]::ExtractToDirectory("$outDir\JumpMaster-Portable-x64.zip","$test\$Look")
+    [IO.Compression.ZipFile]::ExtractToDirectory("$outDir\Skyfall-Portable-x64.zip","$test\$Look")
     $env:FREEFALL_PC_LOOK=$Look
     try { Test-App "$test\$Look" "look $Look" } finally { Remove-Item Env:FREEFALL_PC_LOOK -ErrorAction SilentlyContinue }
     return
@@ -34,8 +34,8 @@ if(Test-Path .tools/cargo/bin/cargo.exe) {
 }
 cargo test --locked --manifest-path clients/Cargo.toml -p freefall-windows -p freefall-client-core --lib
 if ($LASTEXITCODE) {throw 'Rust tests failed'}
-$env:PC_STAGE="$outDir\JumpMaster"
-$runtime="$outDir\JumpMaster\runtime\python.exe"
+$env:PC_STAGE="$outDir\Skyfall"
+$runtime="$outDir\Skyfall\runtime\python.exe"
 & $runtime -I -B pc/tests/test_policy.py
 if ($LASTEXITCODE) {throw 'Policy tests failed'}
 if ($Fixture) {
@@ -74,7 +74,7 @@ if($Fixture) {
     try {
         & $runtime -I -B -u $practiceTest
         if($LASTEXITCODE){throw 'Practice control test failed'}
-        $launcher=Start-Process "$env:PC_STAGE\JumpMaster.exe" -ArgumentList '--check --practice-test' -WorkingDirectory $test -WindowStyle Hidden -PassThru
+        $launcher=Start-Process "$env:PC_STAGE\Skyfall.exe" -ArgumentList '--check --practice-test' -WorkingDirectory $test -WindowStyle Hidden -PassThru
         if(!$launcher.WaitForExit(90000)){$launcher.Kill();throw 'Practice launcher timed out'}
         if($launcher.ExitCode){throw "Practice launcher failed. Check $test\check.log"}
     } finally { Pop-Location }
@@ -84,8 +84,8 @@ foreach ($line in (Get-Content "$outDir\SHA256SUMS.txt")) {
     if ((Get-FileHash -LiteralPath "$outDir\$name").Hash -ne $digest){throw "Wrong checksum for $name"}
 }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[IO.Compression.ZipFile]::ExtractToDirectory("$outDir\JumpMaster-Portable-x64.zip","$test\portable")
-$msi="$outDir\JumpMaster-Setup-x64.msi"
+[IO.Compression.ZipFile]::ExtractToDirectory("$outDir\Skyfall-Portable-x64.zip","$test\portable")
+$msi="$outDir\Skyfall-Setup-x64.msi"
 $pkg=New-Object -ComObject WindowsInstaller.Installer
 $db=$pkg.OpenDatabase($msi,0)
 $version=(Get-Content pc/VERSION -Raw).Trim()
@@ -95,23 +95,23 @@ if ($product.Fetch().StringData(1) -ne $version){throw "Expected MSI version $ve
 $product.Close()
 $query=$db.OpenView('SELECT `Target` FROM `Shortcut` WHERE `Directory_`=''ProgramMenuFolder''')
 $query.Execute()
-if ($query.Fetch().StringData(1) -ne '[INSTALLDIR]JumpMaster.exe'){throw 'Missing shortcut'}
+if ($query.Fetch().StringData(1) -ne '[INSTALLDIR]Skyfall.exe'){throw 'Missing shortcut'}
 $query.Close()
 # Administrative extraction, without product registration.
 $p=Start-Process msiexec.exe -ArgumentList "/a ""$msi"" /qn TARGETDIR=""$test\admin"" /L*v ""$test\extract.log""" -WindowStyle Hidden -PassThru -Wait
 if($p.ExitCode){throw "MSI extraction failed ($($p.ExitCode)) in $test"}
 foreach ($flavor in 'admin','portable'){
-    $exe=@(Get-ChildItem "$test\$flavor" -Recurse -Filter JumpMaster.exe)
+    $exe=@(Get-ChildItem "$test\$flavor" -Recurse -Filter Skyfall.exe)
     if($exe.Count -ne 1){throw "Missing $flavor executable"}
     & (Join-Path $exe[0].DirectoryName 'runtime\python.exe') -I -B pc/precompile.py --check
     if($LASTEXITCODE){throw "Invalid $flavor worker bytecode"}
     $info=$exe[0].VersionInfo
-    if($info.ProductName -ne "Jump Master" -or $info.FileDescription -ne "Jump Master" -or
+    if($info.ProductName -ne "Skyfall" -or $info.FileDescription -ne "Skyfall" -or
        $info.FileVersion -ne "$version.0" -or $info.ProductVersion -ne $version){
         throw "Wrong $flavor desktop metadata for version $version"
     }
     Test-App "$test\$flavor" $flavor
-    if(!(Test-Path -LiteralPath (Join-Path $exe[0].DirectoryName 'JumpMasterPractice.exe'))){throw "Missing $flavor practice window"}
+    if(!(Test-Path -LiteralPath (Join-Path $exe[0].DirectoryName 'SkyfallPractice.exe'))){throw "Missing $flavor practice window"}
     if($Voice){
         foreach($case in '--check-voice','--check-live','--check-session'){
             $voiceProcess=Start-Process -FilePath $exe[0].FullName -WorkingDirectory "$test\$flavor" -ArgumentList $case -WindowStyle Hidden -PassThru

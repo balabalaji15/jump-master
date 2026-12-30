@@ -54,7 +54,7 @@ partial class Desktop {
                 if(!bills && TidyRules.Project(root)){problem="Your "+ask.Place+" folder holds a project, whose files need their names. Nothing was renamed.";return null;}
                 return NameRules.Find(ask,root,bills?(Func<string,bool>)ReceiptRules.Likely:null);
             });
-        }catch(UnauthorizedAccessException){problem="Windows does not let Jump Master read your "+ask.Place+" folder.";}
+        }catch(UnauthorizedAccessException){problem="Windows does not let Skyfall read your "+ask.Place+" folder.";}
         catch(Exception){problem="Your "+ask.Place+" folder could not be read.";}
         finally{nameListing=false;}
         if(closing || NamesHeld())return;
@@ -213,7 +213,7 @@ partial class Desktop {
         }
         NamesCount();
         nameSaid.Text=NameRules.Done(plan,Math.Abs(plan.Files.Count(f=>f.Moved!=null)-before),undo)+
-            (problem==null?"":" It stopped early: "+problem)+(undo || plan.Files.All(f=>f.Moved==null)?"":" Undo works until you quit Jump Master.");
+            (problem==null?"":" It stopped early: "+problem)+(undo || plan.Files.All(f=>f.Moved==null)?"":" Undo works until you quit Skyfall.");
     }
 
     // ---- self-test: a folder of its own, and the worker's words as they come

@@ -17,7 +17,7 @@ def test_the_demo_dry_run_end_to_end(bridge):
     assert w.finish() == 0
     assert w.kinds()[-1] == "done"
     assert w.texts("reply") == ["This is a demo. I show my steps, but click and type nothing."]
-    assert w.texts("step") == ["move 640 360", "click 640 360", 'type "hello from Jump Master"']
+    assert w.texts("step") == ["move 640 360", "click 640 360", 'type "hello from Skyfall"']
     assert w.texts("summary") == ["the demo is over, nothing was clicked or typed"]
     assert "error" not in w.kinds()
     # The fake client planned every command and ran none.

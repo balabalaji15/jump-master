@@ -7,7 +7,7 @@ using System.Web.Script.Serialization;
 // A plain, versioned data envelope. Never resolve types or accept arbitrary
 // objects, paths, commands, scripts, new permissions or scheduling directives.
 static class RecipeFormat {
-    const string Header="Jump Master text recipe 1";
+    const string Header="Skyfall text recipe 1";
     const int Limit=512*1024;
     static readonly System.Text.UTF8Encoding Utf8=new System.Text.UTF8Encoding(false,true);
     static JavaScriptSerializer Codec(){return new JavaScriptSerializer{MaxJsonLength=Limit,RecursionLimit=6};}

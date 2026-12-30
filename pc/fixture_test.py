@@ -13,7 +13,7 @@ from threading import Thread
 from unittest.mock import patch
 
 sys.path.insert(
-    0, str((root := Path(__file__).resolve().parents[1]) / "dist" / os.getenv("PC_STAGE", "JumpMaster") / "runtime")
+    0, str((root := Path(__file__).resolve().parents[1]) / "dist" / os.getenv("PC_STAGE", "Skyfall") / "runtime")
 )
 import bridge
 from freefall_pc import events, hooks

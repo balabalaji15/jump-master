@@ -159,7 +159,7 @@ partial class Desktop {
             var table=UpdateCombine.Combine(local,name,research);
             if(version!=updateReviewVersion || startedIn!=epoch || view!=deskWindow || !UpdateReviewAllowed())return;
             if(!ReviewCombined(table,view) || closing || sessionLocked || startedIn!=epoch || view!=deskWindow)return;
-            string parent=deskOutFolder??JumpMasterDocuments();
+            string parent=deskOutFolder??SkyfallDocuments();
             string folder=await Task.Run(delegate{return UpdateFiles.Save(parent,name,table);});
             if(closing || sessionLocked || startedIn!=epoch)return;
             RememberUpdate(name,local,null,research);
@@ -205,7 +205,7 @@ partial class Desktop {
             stack.Children.Add(new ScrollViewer{Content=list,MaxHeight=Theme.DialogWidth*0.6,Margin=Theme.Above,
                 VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
         }
-        stack.Children.Add(Ui.Note("Saves a workbook, slides and an email draft in your documents, in the Jump Master folder. Nothing is sent. Figures are compared as written, so \u201c$12\u201d and \u201c12 USD\u201d show as different."));
+        stack.Children.Add(Ui.Note("Saves a workbook, slides and an email draft in your documents, in the Skyfall folder. Nothing is sent. Figures are compared as written, so \u201c$12\u201d and \u201c12 USD\u201d show as different."));
         var buttons=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right,Margin=Theme.ActionsRow};
         var cancel=Ui.Secondary("Cancel","Don't save the combined update",delegate{dialog.DialogResult=false;});
         cancel.IsCancel=true;cancel.Margin=Theme.After;

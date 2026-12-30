@@ -20,8 +20,8 @@ PROPER = {
     "Excel", "Word", "PowerPoint", "Outlook",
     # Days and two cities in the sample text the workspace and Due this week self-checks search
     "Tuesday", "Thursday", "Friday", "Austin", "Portland",
-    # The product, Jump Master, and the platform
-    "Jump", "Master", "PC", "Windows",
+    # The product, Skyfall, and the platform
+    "Skyfall", "PC", "Windows",
     # File formats offered in save dialogs
     "Markdown",
     # Model services (Names in App.cs) and the model the approval example names
@@ -182,7 +182,7 @@ def test_the_lint_catches_what_it_should():
     assert sentence_case_problems("Open Companion") == ["Companion"]
     assert sentence_case_problems("Share and act in notepad") == []
     assert sentence_case_problems("Press Esc twice or use Stop.") == []
-    assert prose("Start Live") and prose("Stop") and not prose("JumpMaster.exe") and not prose("-I -B bridge.py") and not prose("WScript.Shell")
+    assert prose("Start Live") and prose("Stop") and not prose("Skyfall.exe") and not prose("-I -B bridge.py") and not prose("WScript.Shell")
     assert not prose(r"Software\Microsoft\Windows") and not prose("{op}")
     assert BANNED.search("A smart assistant") and not BANNED.search("smartphone")
     assert csharp_literals('x="a \\"b\\"";// "c"\nc=\'"\';y=@"d""e";') == ['a "b"', 'd"e']

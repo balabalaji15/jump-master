@@ -15,11 +15,11 @@ using System.Windows.Controls;
 using Path = System.IO.Path;
 using Forms = System.Windows.Forms;
 
-// Full access: one place in Settings to give Jump Master everything it can use.
+// Full access: one place in Settings to give Skyfall everything it can use.
 // 1 Run as administrator, without a Windows prompt at every start: a scheduled task of this
 //   account with highest privileges starts the app; a normal start hands over to it (Main calls
 //   FullAccessStart first). 2 Windows permission prompts on the normal desktop, where an elevated
-//   Jump Master can see them (the review still asks the person first). 3 The microphone consent.
+//   Skyfall can see them (the review still asks the person first). 3 The microphone consent.
 //   4 Keep the PC awake while a task runs. 5 Start with Windows in the tray (the core shortcut).
 // The pure rules are in FullAccessRules.cs and run on any OS (pc/check/fullaccess).
 static class FullAccessNative {
@@ -108,11 +108,11 @@ partial class Desktop {
         try{
             if(SetupNative.SelfElevated()!=false)return false;
             if(HandOver(args))return true;
-        }catch(Exception e){accessStartNote="Jump Master could not start as administrator: "+e.Message;}
+        }catch(Exception e){accessStartNote="Skyfall could not start as administrator: "+e.Message;}
         // A normal start. An elevated copy of this account would refuse it its single instance objects.
         try{
             if(ElevatedCopyRunning()){
-                MessageBox.Show("Jump Master is already running as administrator. Open it from the system tray.","Jump Master");
+                MessageBox.Show("Skyfall is already running as administrator. Open it from the system tray.","Skyfall");
                 return true;
             }
         }catch(Exception){}
@@ -130,8 +130,8 @@ partial class Desktop {
             int done=ElevateHelper(exe,new[]{new KeyValuePair<string,string>("register",sid)});
             if(done!=0){
                 accessStartNote=done==ElevationCancelled?
-                    "Jump Master moved to a new folder, so run as administrator needs one Windows prompt again. Answer yes next time, or turn it off below.":
-                    "Jump Master moved to a new folder and could not set up run as administrator again (error "+done+").";
+                    "Skyfall moved to a new folder, so run as administrator needs one Windows prompt again. Answer yes next time, or turn it off below.":
+                    "Skyfall moved to a new folder and could not set up run as administrator again (error "+done+").";
                 return false;
             }
             WriteAccess("admin",exe);
@@ -141,11 +141,11 @@ partial class Desktop {
         string output;
         int ran=Schtasks(FullAccessRules.RunArgs(FullAccessRules.TaskName(sid,args.Contains(FullAccessRules.TrayArg))),out output);
         if(ran==0)return true;
-        accessStartNote="The task scheduler did not start Jump Master as administrator (error "+ran+"), so it started without administrator rights.";
+        accessStartNote="The task scheduler did not start Skyfall as administrator (error "+ran+"), so it started without administrator rights.";
         return false;
     }
 
-    // An elevated Jump Master of this account is running and this one is not: Windows will not
+    // An elevated Skyfall of this account is running and this one is not: Windows will not
     // let this process open its single instance objects.
     static bool ElevatedCopyRunning(){
         try{using(Mutex.OpenExisting(InstanceName("Instance"),MutexRights.Synchronize)){}}
@@ -164,7 +164,7 @@ partial class Desktop {
             try{
                 if(a.Key=="register"){
                     foreach(bool tray in new[]{false,true}){
-                        string xml=Path.Combine(Path.GetTempPath(),"jump-master-task-"+Guid.NewGuid().ToString("N")+".xml");
+                        string xml=Path.Combine(Path.GetTempPath(),"skyfall-task-"+Guid.NewGuid().ToString("N")+".xml");
                         File.WriteAllText(xml,FullAccessRules.TaskXml(ExePath,a.Value,tray),Encoding.Unicode);
                         try{
                             string output;
@@ -274,9 +274,9 @@ partial class Desktop {
             accessAdmin=Ui.Toggle("Run as administrator");
             accessAdmin.Click+=delegate{AdminClicked();};
             accessAdminNote=Ui.Note("");
-            accessPrompts=Ui.Toggle("Show Windows permission prompts where Jump Master can see them");
+            accessPrompts=Ui.Toggle("Show Windows permission prompts where Skyfall can see them");
             accessPrompts.Click+=delegate{PromptsClicked();};
-            accessPromptsNote=Ui.Note("This changes the whole PC: permission prompts appear on the normal desktop instead of a separate dimmed screen. Jump Master still asks you before it answers one.");
+            accessPromptsNote=Ui.Note("This changes the whole PC: permission prompts appear on the normal desktop instead of a separate dimmed screen. Skyfall still asks you before it answers one.");
             accessMic=Ui.Toggle("Let desktop apps use the microphone");
             accessMic.Click+=delegate{MicClicked();};
             accessMicNote=Ui.Note("");
@@ -333,10 +333,10 @@ partial class Desktop {
         bool elevated=SelfElevated, on=state.ContainsKey("admin");
         accessAdmin.IsChecked=on;
         string now=elevated?"Running as administrator.":"Not elevated.";
-        if(on && !elevated)now+=" "+(accessStartNote??"Restart Jump Master to run as administrator.");
-        else if(!on && elevated)now+=" Jump Master starts without administrator rights from the next start.";
-        else if(on)now+=" Jump Master starts this way without a Windows prompt.";
-        else now+=" Windows ignores clicks and typing from Jump Master in apps that run as administrator, and Esc twice is not heard there.";
+        if(on && !elevated)now+=" "+(accessStartNote??"Restart Skyfall to run as administrator.");
+        else if(!on && elevated)now+=" Skyfall starts without administrator rights from the next start.";
+        else if(on)now+=" Skyfall starts this way without a Windows prompt.";
+        else now+=" Windows ignores clicks and typing from Skyfall in apps that run as administrator, and Esc twice is not heard there.";
         accessAdminNote.Text=now;
         int? prompt=null;
         try{prompt=new SecureDesktopValue().Read();}catch(Exception){}
@@ -377,7 +377,7 @@ partial class Desktop {
         if(code!=0)return AccessResult.No("The task scheduler could not set up the start (error "+code+").");
         WriteAccess("admin",ExePath);
         accessStartNote=null;
-        return AccessResult.Ok(SelfElevated?"Jump Master runs as administrator now and at every start.":"Jump Master restarts as administrator now.");
+        return AccessResult.Ok(SelfElevated?"Skyfall runs as administrator now and at every start.":"Skyfall restarts as administrator now.");
     }
     async Task<AccessResult> AdminOff(){
         if(testing)return AccessResult.No("Not in the self-test.");
@@ -394,7 +394,7 @@ partial class Desktop {
         }
         WriteAccess("admin",null);
         accessStartNote=null;
-        return AccessResult.Ok(SelfElevated?"Jump Master starts without administrator rights from the next start.":"");
+        return AccessResult.Ok(SelfElevated?"Skyfall starts without administrator rights from the next start.":"");
     }
 
     async void PromptsClicked(){
@@ -410,11 +410,11 @@ partial class Desktop {
     async Task<AccessResult> Prompts(bool on){
         if(testing)return AccessResult.No("Not in the self-test.");
         if(!on && !new RememberedFile(SecureMemoryFile).Has)
-            return AccessResult.No("Windows was set this way before Jump Master changed anything. Change it in Windows, under user account control settings.");
+            return AccessResult.No("Windows was set this way before Skyfall changed anything. Change it in Windows, under user account control settings.");
         int code=await Elevate(new[]{new KeyValuePair<string,string>(on?"secure-on":"secure-off",SecureMemoryFile)});
         if(code==ElevationCancelled)return AccessResult.Ask("Answer yes in the Windows prompt to change this.");
         if(code!=0)return AccessResult.No("Windows did not take the change (error "+code+").");
-        return AccessResult.Ok(on?(SelfElevated || AccessOn("admin")?"Permission prompts show on the normal desktop.":"Permission prompts show on the normal desktop. Jump Master can answer them once it runs as administrator."):
+        return AccessResult.Ok(on?(SelfElevated || AccessOn("admin")?"Permission prompts show on the normal desktop.":"Permission prompts show on the normal desktop. Skyfall can answer them once it runs as administrator."):
             "Windows permission prompts are back the way they were.");
     }
 
@@ -448,7 +448,7 @@ partial class Desktop {
             link.Arguments=FullAccessRules.TrayArg;link.WorkingDirectory=Root;link.Save();
         }else if(File.Exists(LoginLink))File.Delete(LoginLink);
         if(Startup!=null)Startup.IsChecked=on;
-        return AccessResult.Ok(on?"Jump Master starts in the system tray when you sign in.":"");
+        return AccessResult.Ok(on?"Skyfall starts in the system tray when you sign in.":"");
     }
 
     // "Turn everything on": 1 to 5 in order, each reported. When 1 needs a restart, the report
@@ -503,7 +503,7 @@ partial class Desktop {
             bool first;
             unique=new Mutex(true,InstanceName("Instance"),out first);
             if(File.Exists(AccessReportFile))File.Delete(AccessReportFile);
-            ShowReport(accessReport.Text+"\nThe task scheduler did not restart Jump Master (error "+code+"). Close it and open it again to run as administrator.");
+            ShowReport(accessReport.Text+"\nThe task scheduler did not restart Skyfall (error "+code+"). Close it and open it again to run as administrator.");
         }catch(Exception e){ShowReport(accessReport.Text+"\n"+e.Message);}
     }
 
@@ -532,8 +532,8 @@ partial class Desktop {
         // Stay awake: Windows takes the request and the release.
         if(!FullAccessNative.Awake(true) || !FullAccessNative.Awake(false))throw new Exception("Stay awake was refused");
         // The task definition is what schtasks reads back.
-        var parsed=FullAccessRules.ParseTask(FullAccessRules.TaskXml(@"C:\Program Files\Jump Master\JumpMaster.exe","S-1-5-21-1",true));
-        if(!parsed.Exists || !parsed.Enabled || parsed.Command!=@"C:\Program Files\Jump Master\JumpMaster.exe" || parsed.Arguments!="--tray")
+        var parsed=FullAccessRules.ParseTask(FullAccessRules.TaskXml(@"C:\Program Files\Skyfall\Skyfall.exe","S-1-5-21-1",true));
+        if(!parsed.Exists || !parsed.Enabled || parsed.Command!=@"C:\Program Files\Skyfall\Skyfall.exe" || parsed.Arguments!="--tray")
             throw new Exception("The task definition does not read back");
     }
 }

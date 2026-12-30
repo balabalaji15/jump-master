@@ -14,7 +14,7 @@ using System.Windows.Controls;
 
 // Test log: off by default (Settings, "Keep a test log"). While it is on, the app writes a file
 // with no prompt each time a task ends (finished, failed or stopped), a Live session ends and a
-// desks run ends, to Documents\Jump Master\Test log, and one line per event to events.jsonl
+// desks run ends, to Documents\Skyfall\Test log, and one line per event to events.jsonl
 // there. The owner uses the app on their own PC, packs the folder into one zip and sends it.
 // Nothing is uploaded and no network call is made.
 //
@@ -43,7 +43,7 @@ partial class Desktop {
     readonly List<Tuple<DateTime,string>> testLogErrors=new List<Tuple<DateTime,string>>();
     Dictionary<string,object> testLogReport;   // the task's task_report line, if it sent one
 
-    string TestLogFolder(){return testLogFolder??Path.Combine(JumpMasterDocuments(),"Test log");}
+    string TestLogFolder(){return testLogFolder??Path.Combine(SkyfallDocuments(),"Test log");}
 
     void Init_TestLog(){
         AddSettingsSection("Test log",330,delegate{
@@ -57,7 +57,7 @@ partial class Desktop {
             var log=new StackPanel();
             log.Children.Add(testLogFacts);log.Children.Add(buttons);
             return Ui.Rows(testLogToggle,
-                Ui.Note(@"Writes each task, Live session and desks run in full to Documents\Jump Master\Test log on this PC, leaving out screenshots, audio, password fields and likely keys. Nothing is uploaded."),
+                Ui.Note(@"Writes each task, Live session and desks run in full to Documents\Skyfall\Test log on this PC, leaving out screenshots, audio, password fields and likely keys. Nothing is uploaded."),
                 log);
         },p=>{testLogToggle.IsChecked=p.TestLog;ShowTestLogFacts();},p=>{p.TestLog=testLogToggle.IsChecked==true;},null);
         // A quiet line in the home screen's footer while it is on, so it is never forgotten.
@@ -129,7 +129,7 @@ partial class Desktop {
             var now=DateTime.Now;
             string service=deskVendor>=0 && deskVendor<Names.Length?Names[deskVendor]:"unknown";
             var s=new StringBuilder();
-            s.Append("Jump Master desks record\n");
+            s.Append("Skyfall desks record\n");
             s.Append("Ended: "+now.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture)+"\n");
             s.Append("Task: "+deskTopic+"\n");
             s.Append("Mode: Background (each desk in a browser of its own)\n");
@@ -168,7 +168,7 @@ partial class Desktop {
     // tell whether a step typed into a password field.
     string TestLogKnown(RunPlan plan,TaskResult r){
         var s=new StringBuilder();
-        s.Append("Jump Master "+(plan.Live?"Live session":"task")+" record\n");
+        s.Append("Skyfall "+(plan.Live?"Live session":"task")+" record\n");
         s.Append("The worker sent no report for this "+(plan.Live?"session":"task")+", so this is what the app saw.\n");
         s.Append("Started: "+testLogStarted.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture)+"\n");
         if(!plan.Live)s.Append("Task: "+(plan.Task??"")+"\n");
@@ -274,7 +274,7 @@ partial class Desktop {
     }
 
     // ---- pack and delete
-    // One zip of the folder's files, next to the folder: Documents\Jump Master\Jump Master test log <when>.zip.
+    // One zip of the folder's files, next to the folder: Documents\Skyfall\Skyfall test log <when>.zip.
     // Null when there is nothing to pack. Waits for the writes in progress.
     async Task<string> PackTestLog(){
         try{await testLogWriting;}catch(Exception){}
@@ -283,7 +283,7 @@ partial class Desktop {
             var files=Directory.Exists(folder)?Directory.GetFiles(folder):new string[0];
             if(files.Length==0)return null;
             string zip=DeskFiles.NewPath(Path.GetDirectoryName(folder),
-                "Jump Master test log "+DateTime.Now.ToString("yyyy-MM-dd HH.mm.ss",CultureInfo.InvariantCulture)+".zip");
+                "Skyfall test log "+DateTime.Now.ToString("yyyy-MM-dd HH.mm.ss",CultureInfo.InvariantCulture)+".zip");
             using(var package=Package.Open(zip,FileMode.CreateNew)){
                 foreach(var f in files.OrderBy(x=>x,StringComparer.Ordinal)){
                     var part=package.CreatePart(PackUriHelper.CreatePartUri(new Uri(Path.GetFileName(f),UriKind.Relative)),
@@ -344,7 +344,7 @@ partial class Desktop {
     // folder; a write that fails only says so on the status line.
     async Task Check_TestLog(){
         Action<bool,string> expect=(ok,what)=>{if(!ok)throw new Exception("Test log: "+what);};
-        string root=Path.Combine(Path.GetTempPath(),"jump-master-test-log-check");
+        string root=Path.Combine(Path.GetTempPath(),"skyfall-test-log-check");
         string savedFolder=testLogFolder;bool savedOn=cfg.TestLog;var savedConfirm=testLogConfirm;
         var savedDesks=desks.ToList();var savedCols=deskCols;string savedTopic=deskTopic;
         const string password="SENTINEL-pw-40417";
@@ -382,7 +382,7 @@ partial class Desktop {
             string text=File.ReadAllText(tasks[0],Encoding.UTF8);
             // The report in full: the task, the typed text, the mode, the model, the versions.
             foreach(var want in new[]{"Task: Sign in to the demo","Outcome: done","Mode: Dry run","Model service: fake","Model: demo",
-                "hello from ","Steps (","Problems (","Jump Master: ","Windows build: ","Windows version: "})
+                "hello from ","Steps (","Problems (","Skyfall: ","Windows build: ","Windows version: "})
                 expect(text.Contains(want),"the task's file lacks \""+want+"\"");
             expect(!text.Contains(password),"the task's file holds the password typed in the request");
             var lines=File.ReadAllLines(events,Encoding.UTF8);
@@ -422,7 +422,7 @@ partial class Desktop {
             // A Live session (a stand-in report), with a key and a password said aloud.
             TestLogStart(new RunPlan{Live=true,Mode=2,Vendor=3});
             Dispatch(new Dictionary<string,object>{{"kind","task_report"},{"report","Live report\n"},{"detailed",
-                "Jump Master task report\nOutcome: ended\nMode: Background\nModel service: gemini\nModel: gemini-live-check\n\n"+
+                "Skyfall task report\nOutcome: ended\nMode: Background\nModel service: gemini\nModel: gemini-live-check\n\n"+
                 "Live requests (1)\nHeard to click: 0.8 s (heard to decided 0.6 s, clicked 0.2 s)\n\n"+
                 "Live session, in order (seconds from the start of Live)\n"+
                 "Heard: use the key "+key+"\nHeard: my password: "+password+"\n\nSteps (1)\n1. click #8 | ok\n\nProblems (0)\nnone\n"},
@@ -431,7 +431,7 @@ partial class Desktop {
             var live=Directory.GetFiles(testLogFolder,"*_live*.txt");
             expect(live.Length==1,"a Live session wrote "+live.Length+" files");
             text=File.ReadAllText(live[0],Encoding.UTF8);
-            foreach(var want in new[]{"Heard to click: 0.8 s","Model: gemini-live-check","1. click #8 | ok","Jump Master: ","Windows version: "})
+            foreach(var want in new[]{"Heard to click: 0.8 s","Model: gemini-live-check","1. click #8 | ok","Skyfall: ","Windows version: "})
                 expect(text.Contains(want),"the Live session's file lacks \""+want+"\"");
             expect(!text.Contains(key) && !text.Contains(password),"the Live session's file holds a key or a password");
             lines=File.ReadAllLines(events,Encoding.UTF8);
@@ -462,7 +462,7 @@ partial class Desktop {
             var files=Directory.GetFiles(testLogFolder);
             expect(files.Length==5,"the folder holds "+files.Length+" files, want 4 entries and events.jsonl");
             string zip=await PackTestLog();
-            expect(zip!=null && File.Exists(zip) && Path.GetDirectoryName(zip)==root && Path.GetFileName(zip).StartsWith("Jump Master test log "),
+            expect(zip!=null && File.Exists(zip) && Path.GetDirectoryName(zip)==root && Path.GetFileName(zip).StartsWith("Skyfall test log "),
                 "Pack test log made no zip beside the folder: "+zip);
             using(var package=Package.Open(zip,FileMode.Open,FileAccess.Read)){
                 expect(package.GetParts().Count()==files.Length,"the zip holds "+package.GetParts().Count()+" files");

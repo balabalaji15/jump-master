@@ -5,15 +5,15 @@ using System.Windows;
 using System.Windows.Controls;
 using Path = System.IO.Path;
 
-// The practice window (pull request 59): JumpMasterPractice.exe (pc/Practice.cs and
+// The practice window (pull request 59): SkyfallPractice.exe (pc/Practice.cs and
 // pc/Practice.xaml) is a separate sample app that only counts stars. In Local commands
 // the home screen's fact line has "Open practice window": it starts the sample, selects
 // it, picks Guide and puts "Show me Add star" in the task field. Nothing starts on its
 // own, and a draft the person typed is never replaced. pc/practice_test.py drives the
-// sample with Local commands; `JumpMaster.exe --check --practice-test` drives this
+// sample with Local commands; `Skyfall.exe --check --practice-test` drives this
 // launcher (pc/verify.ps1 -Fixture).
 partial class Desktop {
-    const string PracticeExe="JumpMasterPractice.exe";
+    const string PracticeExe="SkyfallPractice.exe";
     Button practiceButton;
     Process practiceWindow;
     bool openingPractice, practiceOnly;
@@ -39,7 +39,7 @@ partial class Desktop {
     bool ConfirmLocalPractice(){
         return MessageBox.Show(win,
             "Switch to Local commands and open a sample window?\n\n"+
-            "Jump Master will save Local commands and Guide as your defaults. No key or network is needed. "+
+            "Skyfall will save Local commands and Guide as your defaults. No key or network is needed. "+
             "The sample counts stars. You decide when to run the task.",
             "Open practice window",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
     }
@@ -102,7 +102,7 @@ partial class Desktop {
             Add("Practice","Start with Guide. The practice window only counts stars. Bring it into view to see the pointer.");
             Prompt.Focus();
         }catch(Exception){
-            Add("Practice","Could not open the practice window. Check that "+PracticeExe+" is beside JumpMaster.exe and try again.");
+            Add("Practice","Could not open the practice window. Check that "+PracticeExe+" is beside Skyfall.exe and try again.");
         }finally{openingPractice=false;}
     }
 
@@ -145,7 +145,7 @@ partial class Desktop {
         }finally{cfg.Vendor=savedVendor;Back();}
     }
 
-    // ---- JumpMaster.exe --check --practice-test (pc/verify.ps1 -Fixture): starts the real
+    // ---- Skyfall.exe --check --practice-test (pc/verify.ps1 -Fixture): starts the real
     // sample beside the app, and a second copy of it that must never be chosen.
     async Task CheckPractice(){
         cfg.Vendor=0;Back();
@@ -163,7 +163,7 @@ partial class Desktop {
                     if(cfg.Vendor!=7 || practiceWindow==null || Scope.SelectedIndex<1 || mode!=1 || Prompt.Text!="Show me Add star" ||
                        !identities[Scope.SelectedIndex].StartsWith(practiceWindow.Id+"-") || Busy)
                         throw new Exception("Wrong practice target, task or mode.");
-                    if((AppMenu.Content as string)!="Jump Master practice")throw new Exception("The practice window is named "+AppMenu.Content);
+                    if((AppMenu.Content as string)!="Skyfall practice")throw new Exception("The practice window is named "+AppMenu.Content);
                     win.Width=win.MinWidth;await Settle();
                     // At minimum width the status must still fit beside or below the target.
                     var label=new TextBlock{Text=Status.Text,FontFamily=Status.FontFamily,FontSize=Status.FontSize};

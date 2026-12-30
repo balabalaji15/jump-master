@@ -553,7 +553,7 @@ def test_drive_needs_no_scope_and_background_needs_one():
     (dict(live="gemini-live"), "Live model"),
     (dict(live_key=None), "key for Live"),
     (dict(live=None, task="t"), "Live key was sent"),
-    (dict(desktop=False), "Jump Master app"),
+    (dict(desktop=False), "Skyfall app"),
 ])
 def test_a_live_request_that_cannot_run_is_refused(fields, words):
     with pytest.raises(ValueError, match=words):

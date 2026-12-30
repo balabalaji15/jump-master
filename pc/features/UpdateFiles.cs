@@ -54,7 +54,7 @@ static class UpdateFiles {
         if(table.FromFile)
             mail.AppendLine("Here's a summary of the "+table.Rows.Count+(table.Rows.Count==1?" row":" rows")+" in the table.");
         else
-            mail.AppendLine("Jump Master finished "+finished.Count+" of "+table.Rows.Count+
+            mail.AppendLine("Skyfall finished "+finished.Count+" of "+table.Rows.Count+
                 (table.Rows.Count==1?" item.":" items."));
         mail.AppendLine();
         foreach(var row in finished.Take(4)){
@@ -84,7 +84,7 @@ static class UpdateFiles {
     static string CombinedDraft(string topic,DeskSheet.Table table){
         var mail=new StringBuilder();
         mail.AppendLine("Subject: "+Line(topic,96)).AppendLine().AppendLine("Hi,").AppendLine();
-        mail.AppendLine("This update combines "+Line(table.CombinedFrom)+" with finished Jump Master browser research: "+
+        mail.AppendLine("This update combines "+Line(table.CombinedFrom)+" with finished Skyfall browser research: "+
             table.Rows.Count+(table.Rows.Count==1?" item.":" items."));
         mail.AppendLine();
         if(table.Review.Count==0){

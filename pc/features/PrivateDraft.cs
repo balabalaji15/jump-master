@@ -75,7 +75,7 @@ partial class Desktop {
             restrict=Ui.Toggle("Limit desktop tasks to the offline demo and Local commands");
             check.Checked+=delegate{restrict.IsEnabled=true;};
             check.Unchecked+=delegate{restrict.IsEnabled=false;};
-            return Ui.Rows(check,restrict,Ui.Note("Off by default. When on, Jump Master looks at what you typed or said on this PC and stops a request that looks like it holds a password or key. Press Ctrl + Shift + H in the task field to review a copy with likely keys and emails hidden. This checks text only. Screen images can still contain secrets."));
+            return Ui.Rows(check,restrict,Ui.Note("Off by default. When on, Skyfall looks at what you typed or said on this PC and stops a request that looks like it holds a password or key. Press Ctrl + Shift + H in the task field to review a copy with likely keys and emails hidden. This checks text only. Screen images can still contain secrets."));
         },p=>{check.IsChecked=p.DraftCheck;restrict.IsChecked=p.LocalTasksOnly;restrict.IsEnabled=p.DraftCheck;},
         p=>{p.DraftCheck=check.IsChecked==true;p.LocalTasksOnly=restrict.IsChecked==true;},null);
         AddRunCheck(PrivateTask);

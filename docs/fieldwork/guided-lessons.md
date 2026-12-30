@@ -1,6 +1,6 @@
 # Guided lessons
 
-Choose Guide me in a saved playbook. Jump Master points with Guide and waits while you operate the application. Show again finds the target afresh. Move the lesson window as needed. Finish records your confirmation in the activity, without claiming independent verification. Missing or ambiguous matches end the lesson.
+Choose Guide me in a saved playbook. Skyfall points with Guide and waits while you operate the application. Show again finds the target afresh. Move the lesson window as needed. Finish records your confirmation in the activity, without claiming independent verification. Missing or ambiguous matches end the lesson.
 
 ## What shaped the design
 

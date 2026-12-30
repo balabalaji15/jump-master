@@ -34,7 +34,7 @@ partial class Desktop {
 
     const int RoutineMaxName=80;   // no count limit: routines.dat holds what the serializer can (about 2 MB)
     static readonly string RoutinesFile=Path.Combine(Folder,"routines.dat");
-    static readonly string RoutinesWhere="Saved on this PC in your "+(DesktopPreview?"JumpMasterDesktopPreview":"FreefallPC")+" app data folder (routines.dat), encrypted for your Windows account.";
+    static readonly string RoutinesWhere="Saved on this PC in your "+(DesktopPreview?"SkyfallDesktopPreview":"FreefallPC")+" app data folder (routines.dat), encrypted for your Windows account.";
 
     List<RoutineEntry> routineList=new List<RoutineEntry>();
     List<RoutineEntry> routinePending;     // the settings page's copy until Save settings
@@ -108,7 +108,7 @@ partial class Desktop {
             // Only the task the run check matched: a declined or refused run leaves routineRun set.
             if(!RoutineRuns(plan))return null;
             int n=routineRun.Steps.Length;
-            return "Routine "+routineRun.Name+": "+(n==1?"1 saved step":n+" saved steps")+". Jump Master checks each control again before it acts and stops at the first one that changed.";
+            return "Routine "+routineRun.Name+": "+(n==1?"1 saved step":n+" saved steps")+". Skyfall checks each control again before it acts and stops at the first one that changed.";
         });
 
         AddSettingsSection("Routines",660,delegate{

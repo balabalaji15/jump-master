@@ -42,11 +42,11 @@ static class Program {
 
     static void Quoting(){
         Same(FullAccessRules.Quote("plain"),"plain","no quotes when none are needed");
-        Same(FullAccessRules.Quote(@"C:\Program Files\Jump Master\JumpMaster.exe"),"\"C:\\Program Files\\Jump Master\\JumpMaster.exe\"","a path with spaces");
+        Same(FullAccessRules.Quote(@"C:\Program Files\Skyfall\Skyfall.exe"),"\"C:\\Program Files\\Skyfall\\Skyfall.exe\"","a path with spaces");
         Same(FullAccessRules.Quote(@"C:\A B\"),"\"C:\\A B\\\\\"","a trailing backslash is doubled before the closing quote");
         Same(FullAccessRules.Quote(""),"\"\"","an empty argument");
         Same(FullAccessRules.Quote("say \"hi\""),"\"say \\\"hi\\\"\"","inner quotes");
-        foreach(var s in new[]{"plain",@"C:\Program Files\x.exe",@"C:\A B\",@"\\server\share\a b\",@"a\\""b",""," ","tab\there",@"C:\Users\Zoë Ann\AppData\Local\Temp\jump-master-task-1.xml","S-1-5-21-1-2-3-1001",@"Jump Master\Start S-1"}){
+        foreach(var s in new[]{"plain",@"C:\Program Files\x.exe",@"C:\A B\",@"\\server\share\a b\",@"a\\""b",""," ","tab\there",@"C:\Users\Zoë Ann\AppData\Local\Temp\skyfall-task-1.xml","S-1-5-21-1-2-3-1001",@"Skyfall\Start S-1"}){
             var back=Split("x "+FullAccessRules.Quote(s));
             Expect(back.Count==2 && back[1]==s,"round trip of <"+s+">: "+String.Join("|",back));
         }
@@ -54,14 +54,14 @@ static class Program {
 
     static void CommandLines(){
         string sid="S-1-5-21-111-222-333-1001";
-        Same(FullAccessRules.TaskName(sid,false),@"Jump Master\Start S-1-5-21-111-222-333-1001","task name");
-        Same(FullAccessRules.TaskName(sid,true),@"Jump Master\Start in tray S-1-5-21-111-222-333-1001","tray task name");
+        Same(FullAccessRules.TaskName(sid,false),@"Skyfall\Start S-1-5-21-111-222-333-1001","task name");
+        Same(FullAccessRules.TaskName(sid,true),@"Skyfall\Start in tray S-1-5-21-111-222-333-1001","tray task name");
         string name=FullAccessRules.TaskName(sid,false);
-        string xml=@"C:\Users\Ann Lee\AppData\Local\Temp\jump-master-task-ab.xml";
-        Same(FullAccessRules.CreateArgs(name,xml),"/Create /TN \"Jump Master\\Start S-1-5-21-111-222-333-1001\" /XML \"C:\\Users\\Ann Lee\\AppData\\Local\\Temp\\jump-master-task-ab.xml\" /F","install");
-        Same(FullAccessRules.DeleteArgs(name),"/Delete /TN \"Jump Master\\Start S-1-5-21-111-222-333-1001\" /F","remove");
-        Same(FullAccessRules.RunArgs(name),"/Run /TN \"Jump Master\\Start S-1-5-21-111-222-333-1001\"","run");
-        Same(FullAccessRules.QueryArgs(FullAccessRules.TaskName(sid,true)),"/Query /TN \"Jump Master\\Start in tray S-1-5-21-111-222-333-1001\" /XML","query");
+        string xml=@"C:\Users\Ann Lee\AppData\Local\Temp\skyfall-task-ab.xml";
+        Same(FullAccessRules.CreateArgs(name,xml),"/Create /TN \"Skyfall\\Start S-1-5-21-111-222-333-1001\" /XML \"C:\\Users\\Ann Lee\\AppData\\Local\\Temp\\skyfall-task-ab.xml\" /F","install");
+        Same(FullAccessRules.DeleteArgs(name),"/Delete /TN \"Skyfall\\Start S-1-5-21-111-222-333-1001\" /F","remove");
+        Same(FullAccessRules.RunArgs(name),"/Run /TN \"Skyfall\\Start S-1-5-21-111-222-333-1001\"","run");
+        Same(FullAccessRules.QueryArgs(FullAccessRules.TaskName(sid,true)),"/Query /TN \"Skyfall\\Start in tray S-1-5-21-111-222-333-1001\" /XML","query");
         var parts=Split(FullAccessRules.CreateArgs(name,xml));
         Expect(parts.SequenceEqual(new[]{"/Create","/TN",name,"/XML",xml,"/F"}),"install reads back as six arguments: "+String.Join("|",parts));
         // The helper's command line: actions and values, paths with spaces intact.
@@ -79,12 +79,12 @@ static class Program {
 
     static void Definition(){
         string sid="S-1-5-21-1-2-3-1001";
-        string exe=@"C:\Users\Ann & Lee\AppData\Local\Jump Master\JumpMaster.exe";
+        string exe=@"C:\Users\Ann & Lee\AppData\Local\Skyfall\Skyfall.exe";
         string open=FullAccessRules.TaskXml(exe,sid,false), tray=FullAccessRules.TaskXml(exe,sid,true);
         foreach(var want in new[]{"<UserId>"+sid+"</UserId>","<RunLevel>HighestAvailable</RunLevel>","<LogonType>InteractiveToken</LogonType>",
                 "<MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>","<ExecutionTimeLimit>PT0S</ExecutionTimeLimit>","<Priority>4</Priority>",
                 "<DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>","<StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>",
-                "Ann &amp; Lee","<WorkingDirectory>C:\\Users\\Ann &amp; Lee\\AppData\\Local\\Jump Master</WorkingDirectory>"})
+                "Ann &amp; Lee","<WorkingDirectory>C:\\Users\\Ann &amp; Lee\\AppData\\Local\\Skyfall</WorkingDirectory>"})
             Expect(open.Contains(want),"task definition has "+want);
         Expect(!open.Contains("<Arguments>") && tray.Contains("<Arguments>--tray</Arguments>"),"only the tray task starts in the tray");
         Expect(!open.Contains("Trigger"),"the task runs on demand only");
@@ -107,7 +107,7 @@ static class Program {
         var upper=FullAccessRules.ParseTask(head+"<Settings>\r\n    <Enabled> False </Enabled>\r\n</Settings></Task>");
         Expect(upper.Exists && !upper.Enabled,"Enabled is read in any case and spacing");
 
-        string exe=@"C:\Users\Ann\AppData\Local\Jump Master\JumpMaster.exe", note;
+        string exe=@"C:\Users\Ann\AppData\Local\Skyfall\Skyfall.exe", note;
         var good=new AdminTask{Exists=true,Enabled=true,Command=exe};
         Expect(FullAccessRules.Plan(exe,exe,true,good,out note)==StartPlan.RunTask && note==null,"set up: hand over to the task");
         Expect(FullAccessRules.Plan(exe,exe.ToUpperInvariant(),true,good,out note)==StartPlan.RunTask,"paths compare without case");
@@ -117,7 +117,7 @@ static class Program {
         string old=@"C:\Users\Ann\AppData\Local\Freefall PC 0.4\FreefallPC.exe";
         Expect(FullAccessRules.Plan(exe,old,false,good,out note)==StartPlan.Repair,"the copy moved: register this one again");
         Expect(FullAccessRules.Plan(exe,old,true,good,out note)==StartPlan.Normal && note.Contains(@"C:\Users\Ann\AppData\Local\Freefall PC 0.4"),"another copy is set up: normal start, names it");
-        Expect(FullAccessRules.Plan(@"D:\Portable\Jump Master\JumpMaster.exe",exe,true,good,out note)==StartPlan.Normal,"a portable copy next to the installed one starts normally");
+        Expect(FullAccessRules.Plan(@"D:\Portable\Skyfall\Skyfall.exe",exe,true,good,out note)==StartPlan.Normal,"a portable copy next to the installed one starts normally");
         Expect(FullAccessRules.CanElevate(true,1) && FullAccessRules.CanElevate(false,3) && !FullAccessRules.CanElevate(false,1) && !FullAccessRules.CanElevate(false,0),"who can run as administrator");
         Expect(FullAccessRules.MicrophoneAllowed(null,null,null),"no consent values: allowed");
         Expect(FullAccessRules.MicrophoneAllowed("Allow","Allow","Allow"),"all allowed");
@@ -153,7 +153,7 @@ static class Program {
         FullAccessRules.SecureDesktopOn(store,memory);
         FullAccessRules.SecureDesktopOff(store,memory);
         Expect(store.Value==1 && memory.Text==null,"off restores 1");
-        // Already 0 before Jump Master: off leaves it 0.
+        // Already 0 before Skyfall: off leaves it 0.
         store=new FakeStore{Value=0};memory=new FakeMemory();
         FullAccessRules.SecureDesktopOn(store,memory);
         FullAccessRules.SecureDesktopOff(store,memory);

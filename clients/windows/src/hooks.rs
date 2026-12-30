@@ -118,7 +118,7 @@ pub fn scoped_keyboard(wparam: u32, vk: u32, extra: usize, t: f64, in_scope: boo
     Some(e)
 }
 
-/// Keys pressed while a window of the Jump Master app (`--ui-pid`) is in
+/// Keys pressed while a window of the Skyfall app (`--ui-pid`) is in
 /// front, or (Background) another app than the bound one: only Esc goes on,
 /// marked so that it counts toward Esc twice and is never a takeover.
 pub fn keyboard_for(wparam: u32, vk: u32, extra: usize, t: f64, in_scope: bool, on_ui: bool) -> Option<UserEvent> {
@@ -126,7 +126,7 @@ pub fn keyboard_for(wparam: u32, vk: u32, extra: usize, t: f64, in_scope: bool, 
 }
 
 /// Whether a mouse event goes to the session. Never one over a window of
-/// the Jump Master app (its Stop button, a review): that is the person
+/// the Skyfall app (its Stop button, a review): that is the person
 /// using the app, not taking over. A scoped monitor (Background) passes
 /// presses and scrolls over the bound app only; moving over it is not
 /// working in it.

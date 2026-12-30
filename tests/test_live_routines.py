@@ -548,5 +548,5 @@ def test_every_reason_reads_as_a_sentence_to_the_person():
         "a step before it was not allowed",
         "you did not allow it",
         "you stopped it",
-        "Jump Master is busy with something else",
+        "Skyfall is busy with something else",
     ]

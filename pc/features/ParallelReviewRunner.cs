@@ -352,19 +352,19 @@ public static class ParallelReviewRunner {
     public static ProcessStartInfo BuildStartInfo(string root, out string problem) {
         problem = null;
         if (String.IsNullOrWhiteSpace(root)) {
-            problem = "The bundled comparison runtime is missing. Reinstall Jump Master and try again.";
+            problem = "The bundled comparison runtime is missing. Reinstall Skyfall and try again.";
             return null;
         }
         string fullRoot;
         try { fullRoot = Path.GetFullPath(root); }
         catch (Exception) {
-            problem = "The bundled comparison runtime is missing. Reinstall Jump Master and try again.";
+            problem = "The bundled comparison runtime is missing. Reinstall Skyfall and try again.";
             return null;
         }
         string runtimeDir = Path.Combine(fullRoot, "runtime");
         string pythonExe = Path.Combine(runtimeDir, Path.DirectorySeparatorChar == '\\' ? "python.exe" : "python3");
         if (!Directory.Exists(runtimeDir) || !File.Exists(pythonExe)) {
-            problem = "The bundled comparison runtime is missing. Reinstall Jump Master and try again.";
+            problem = "The bundled comparison runtime is missing. Reinstall Skyfall and try again.";
             return null;
         }
         var start = new ProcessStartInfo(pythonExe, ModuleArguments) {
@@ -384,7 +384,7 @@ public static class ParallelReviewRunner {
     }
 
     // ---- Exact reflection entry point for Codex integration verification on synthetic data:
-    // Type:   ParallelReviewRunner (global namespace in JumpMaster.exe)
+    // Type:   ParallelReviewRunner (global namespace in Skyfall.exe)
     // Method: RunReal(string root, string workflow, string leftPath, string rightPath, int timeoutMs)
     // Returns: ParallelReviewResult (public fields: Ok, Review, Error, Parallel, Verified, Cancelled, TimedOut, ExitCode)
     public static ParallelReviewResult RunReal(string root, string workflow, string leftPath, string rightPath, int timeoutMs) {
@@ -423,7 +423,7 @@ public static class ParallelReviewRunner {
             IntPtr job = IntPtr.Zero;
             try {
                 process = Process.Start(start);
-                if (process == null) return Fail("Could not start the comparison process. Reinstall Jump Master and try again.", -1);
+                if (process == null) return Fail("Could not start the comparison process. Reinstall Skyfall and try again.", -1);
                 job = TryAttachJob(process);
 
                 var overflowed = new int[1];

@@ -1,4 +1,4 @@
-"""Local conversation memory: save what the person and Jump Master say, and
+"""Local conversation memory: save what the person and Skyfall say, and
 show the newest saved exchanges back to the model as style examples.
 
 Every non-demo task saves what the person asked, the typed Live lines, Live

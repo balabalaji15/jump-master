@@ -1,13 +1,13 @@
 """Run the real-PC scorecard on this Windows PC.
 
 Each run opens a real app (Notepad, File Explorer or Microsoft Edge) on fresh test
-content, starts the packaged Jump Master worker with Live bound to that app, speaks the
+content, starts the packaged Skyfall worker with Live bound to that app, speaks the
 task's request, and watches the PC until the task's check passes or time runs out. The
 request is spoken by Windows' own speech synthesizer (System.Speech), sent at real-time
 pace as the app sends a microphone; where no voice is installed it is typed instead, and
 the results say which.
 
-    python -I -B benchmarks/realpc/run.py --stage dist/JumpMaster --runs 3 --out scorecard-out
+    python -I -B benchmarks/realpc/run.py --stage dist/Skyfall --runs 3 --out scorecard-out
 
 It needs a Gemini key in REALPC_GEMINI_KEY (or GEMINI_API_KEY). Each run is a short paid
 Live session. It only touches what it creates: a folder under the temp directory, the
@@ -592,7 +592,7 @@ def self_check(task, pages, clips):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Run the real-PC scorecard on this Windows PC.")
-    ap.add_argument("--stage", type=Path, default=Path("dist/JumpMaster"), help="the unpacked app (has runtime/)")
+    ap.add_argument("--stage", type=Path, default=Path("dist/Skyfall"), help="the unpacked app (has runtime/)")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--tasks", default="", help="comma-separated ids; default all")
     ap.add_argument("--out", type=Path, default=Path("scorecard-out"))

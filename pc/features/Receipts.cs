@@ -28,7 +28,7 @@ partial class Desktop {
         var rows=ReceiptRows();
         string path;
         try{
-            folder=folder??JumpMasterDocuments();Directory.CreateDirectory(folder);
+            folder=folder??SkyfallDocuments();Directory.CreateDirectory(folder);
             var when=DateTime.Now;
             path=DeskFiles.NewPath(folder,"Receipts "+when.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)+".xlsx");
             DeskFiles.SaveTable(path,"Receipts from your "+Path.GetFileName(namePlan.Root)+" folder","",ReceiptRules.Table(rows),ReceiptRules.Notes(rows,nameEnd,nameAsked.Count(r=>r.Bill==null),namePlan.More),when,ReceiptRules.Currencies(rows));

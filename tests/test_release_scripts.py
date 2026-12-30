@@ -25,19 +25,19 @@ def test_every_exe_the_build_makes_is_signed():
     ui = (ROOT / "pc" / "ui.ps1").read_text(encoding="utf-8")
     made = set(re.findall(r'(?:/out:\$stage\\|\$output=")([\w-]+\.exe)', ui))
     made |= set(re.findall(r"Copy-Item \S*?([\w-]+\.exe) \$base", ENGINE))
-    made -= {"JumpMasterPreview.exe", "JumpMasterDesktopPreview.exe"}  # preview builds, never released
+    made -= {"SkyfallPreview.exe", "SkyfallDesktopPreview.exe"}  # preview builds, never released
     signed = re.search(r"\$binaries=@\((.*)\)", RELEASE).group(1)
     assert len(made) >= 3 and made == set(re.findall(r"'([^']+)'", signed))
 
 
 @needs_pwsh
 def test_the_release_checks_every_exe_but_the_bundled_pythons(tmp_path):
-    for name in ("Jump Master/JumpMaster.exe", "Jump Master/new.exe", "Jump Master/runtime/python.exe", "a.dll"):
+    for name in ("Skyfall/Skyfall.exe", "Skyfall/new.exe", "Skyfall/runtime/python.exe", "a.dll"):
         (tmp_path / "msi" / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / "msi" / name).write_bytes(b"")
     function = re.search(r"(?ms)^function Get-OwnExe.*?^}", RELEASE).group(0)
     done = pwsh(f"{function}\nGet-OwnExe '{tmp_path / 'msi'}' | ForEach-Object Name", tmp_path)
-    assert sorted(done.stdout.split()) == ["JumpMaster.exe", "new.exe"], done.stderr
+    assert sorted(done.stdout.split()) == ["Skyfall.exe", "new.exe"], done.stderr
 
 
 @needs_pwsh

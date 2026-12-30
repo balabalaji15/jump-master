@@ -79,8 +79,8 @@ sealed class TimeQuestion {
     }
     static string Stamp(DateTimeOffset t){return t.UtcDateTime.ToString("yyyyMMdd'T'HHmmss'Z'",CultureInfo.InvariantCulture);}
     public string Draft(int index){
-        return String.Join("\r\n",new[]{"BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jump Master//meeting draft//EN","BEGIN:VEVENT",
-            "UID:"+Guid.NewGuid().ToString("N")+"@jump-master.local","DTSTAMP:"+Stamp(DateTimeOffset.UtcNow),
+        return String.Join("\r\n",new[]{"BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Skyfall//meeting draft//EN","BEGIN:VEVENT",
+            "UID:"+Guid.NewGuid().ToString("N")+"@skyfall.local","DTSTAMP:"+Stamp(DateTimeOffset.UtcNow),
             "DTSTART:"+Stamp(Start(index)),"DTEND:"+Stamp(Start(index).AddMinutes(30)),
             "SUMMARY:meeting","STATUS:TENTATIVE","END:VEVENT","END:VCALENDAR",""});
     }

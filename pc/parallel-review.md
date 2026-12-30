@@ -1,6 +1,6 @@
 # Compare files on Windows
 
-Open the Jump Master tray menu and choose **Compare files**. Pick either **Revisions (before and after .txt)** or **Exports (ledger and summary .csv)**, select two local files on this PC, and choose **Compare files**.
+Open the Skyfall tray menu and choose **Compare files**. Pick either **Revisions (before and after .txt)** or **Exports (ledger and summary .csv)**, select two local files on this PC, and choose **Compare files**.
 
 Choosing **Compare files** authorizes reading only those two selected files on this PC. Nothing is written, saved, or sent off the machine, and results are shown as plain text only (never executed as commands). A verified result shows a single summary line (`Compared on this PC · <left> · <right>`). Press **Stop**, press **Esc**, close the window, or lock Windows to cancel an in-flight comparison. Selecting a new file or switching workflows clears previous results immediately. On an exports amount mismatch (or other comparison problem), both selected files stay selected with contextual guidance so you can fix or swap a file and compare again.
 
@@ -63,7 +63,7 @@ The worker has 5 seconds. The window waits up to 60.
 
 ## Codex integration: invoking the real runner via reflection
 
-The compiled `JumpMaster.exe` exposes the unchanged public static reflection entry point that always invokes the real bundled `runtime\python.exe` process (never bypassed by the UI offline seam):
+The compiled `Skyfall.exe` exposes the unchanged public static reflection entry point that always invokes the real bundled `runtime\python.exe` process (never bypassed by the UI offline seam):
 
 - **Type:** `ParallelReviewRunner` (global namespace)
 - **Method:** `public static ParallelReviewResult RunReal(string root, string workflow, string leftPath, string rightPath, int timeoutMs)`
@@ -81,7 +81,7 @@ The compiled `JumpMaster.exe` exposes the unchanged public static reflection ent
 Example PowerShell demonstration against a staged Windows build with disposable files (verifies the real runner, edits a disposable file, and confirms `ParallelReviewFileStamp` detects the edit and atomic replacement without touching sibling files):
 
 ```powershell
-$stage = Resolve-Path ".\dist\JumpMaster"
+$stage = Resolve-Path ".\dist\Skyfall"
 $tmp = Join-Path $env:TEMP ("jm-demo-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 $left = Join-Path $tmp "before.txt"
@@ -89,7 +89,7 @@ $right = Join-Path $tmp "after.txt"
 [IO.File]::WriteAllText($left, "Budget: 1200`nOwner: Sam`n", (New-Object Text.UTF8Encoding($false)))
 [IO.File]::WriteAllText($right, "Budget: 1450`nOwner: Sam`n", (New-Object Text.UTF8Encoding($false)))
 
-$asm = [System.Reflection.Assembly]::LoadFrom("$stage\JumpMaster.exe")
+$asm = [System.Reflection.Assembly]::LoadFrom("$stage\Skyfall.exe")
 $runner = $asm.GetType("ParallelReviewRunner", $true)
 $stampType = $asm.GetType("ParallelReviewFileStamp", $true)
 $runReal = $runner.GetMethod("RunReal", [Type[]]@([string], [string], [string], [string], [int]))
@@ -109,7 +109,7 @@ Remove-Item -Recurse -Force $tmp
 
 ## Offline self-test seam
 
-`Desktop.Check_ParallelReview` (`pc/features/ParallelReview.cs`) runs during `JumpMaster.exe --check` without requiring `freefall.parallel_review` to be staged yet by swapping the internal `Desktop.parallelReviewExecutor` delegate in a `try`/`finally` block. It verifies tray registration, single-filled-button layout, path privacy, strict response validation, missing-runtime failure via `ParallelReviewRunner.RunReal`, a single `Compared on this PC` success line, immunity to unrelated sibling file edits, immediate invalidation on disposable file edits, atomic replacements (`File.Replace`), renames, deletes, and edits during comparison (without losing selection or auto-rerunning), pausing when the window deactivates and catching edits on reactivation, stale callback race immunity, preserved selection with relevant guidance on exports amount mismatch, and stopping observation plus cancellation on selection change, Stop, session lock, and window close.
+`Desktop.Check_ParallelReview` (`pc/features/ParallelReview.cs`) runs during `Skyfall.exe --check` without requiring `freefall.parallel_review` to be staged yet by swapping the internal `Desktop.parallelReviewExecutor` delegate in a `try`/`finally` block. It verifies tray registration, single-filled-button layout, path privacy, strict response validation, missing-runtime failure via `ParallelReviewRunner.RunReal`, a single `Compared on this PC` success line, immunity to unrelated sibling file edits, immediate invalidation on disposable file edits, atomic replacements (`File.Replace`), renames, deletes, and edits during comparison (without losing selection or auto-rerunning), pausing when the window deactivates and catching edits on reactivation, stale callback race immunity, preserved selection with relevant guidance on exports amount mismatch, and stopping observation plus cancellation on selection change, Stop, session lock, and window close.
 
 `Desktop.Check_ParallelReviewRuntime` (`pc/features/ParallelReviewRuntimeCheck.cs`) uses no stand-in: `RunReal` and the window both compare temporary files with the packaged worker. It fails when `runtime\python.exe` is missing.
 
@@ -119,4 +119,4 @@ Remove-Item -Recurse -Force $tmp
 - **Observation scope:** metadata checks target only the two selected paths while the window is active, never enumerate or watch parent directories, and never read file contents. An in-place overwrite with the exact same byte size within a single Windows system clock tick (~15 ms) without replacing the file relies on the OS advancing `LastWriteTime` or `ChangeTime`.
 - **Input constraints:** only two distinct, canonical, local `.txt` (revisions) or `.csv` (exports) files are accepted; network shares, relative paths, alternate data streams, directories, symlinks, junctions and online-only files are rejected. Both `ParallelReviewFileStamp.IsLink` and the worker read the reparse tag: a name-surrogate tag or a tag that cannot be read is a link, and a cloud tag is not.
 - **No silent success:** malformed JSON, missing/false `parallel` or `verified` flags, nonzero exit codes, missing `runtime\python.exe`, timeouts, or replies over 256 KiB always fail closed with a brief actionable error. Raw errors, tracebacks, and stderr are never rendered.
-- **Verification scope:** C# 5 compilation (`net48` reference assemblies), token/word checks, and Linux metadata-monitor/process-contract tests run offline on Linux; live WPF rendering, tray interaction, `OpenFileDialog`, NTFS `FileIndex`/`ChangeTime`, Windows Job Objects, `SessionSwitch`, and `JumpMaster.exe --check` require a Windows runner.
+- **Verification scope:** C# 5 compilation (`net48` reference assemblies), token/word checks, and Linux metadata-monitor/process-contract tests run offline on Linux; live WPF rendering, tray interaction, `OpenFileDialog`, NTFS `FileIndex`/`ChangeTime`, Windows Job Objects, `SessionSwitch`, and `Skyfall.exe --check` require a Windows runner.

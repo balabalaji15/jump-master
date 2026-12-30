@@ -83,7 +83,7 @@ sealed class CalendarFeed {
     // What the list leaves out or cannot show, or "".
     public string Gaps(){
         var said=new List<string>();
-        if(RepeatsUnread>0)said.Add((RepeatsUnread==1?"1 item repeats":RepeatsUnread+" items repeat")+" in a way Jump Master does not read, so only the first date can show.");
+        if(RepeatsUnread>0)said.Add((RepeatsUnread==1?"1 item repeats":RepeatsUnread+" items repeat")+" in a way Skyfall does not read, so only the first date can show.");
         if(DatesUnread>0)said.Add((DatesUnread==1?"1 item is":DatesUnread+" items are")+" left out because the date could not be read.");
         return String.Join(" ",said);
     }

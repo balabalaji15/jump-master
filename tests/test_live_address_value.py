@@ -61,7 +61,7 @@ def test_off_a_text_line_that_repeats_the_address_is_not_listed(monkeypatch):
     bar = el("combobox", "Search with Google or enter address", address)
     again = dict(el("text", address), y=90)
     cut = dict(el("text", address[:40]), y=130)
-    page = dict(el("text", "Jump Master test page"), y=200)
+    page = dict(el("text", "Skyfall test page"), y=200)
     link = dict(el("link", "Jump to the end"), y=240)
     monkeypatch.setattr(resolve, "LIST_ADDRESS_VALUE", True)
     shown, _ = ScreenList().build([bar, again, cut, page, link])
@@ -69,4 +69,4 @@ def test_off_a_text_line_that_repeats_the_address_is_not_listed(monkeypatch):
     monkeypatch.setattr(resolve, "LIST_ADDRESS_VALUE", False)
     text, entries = ScreenList().build([bar, again, cut, page, link])
     assert "file:///" not in text and len(entries) == 3
-    assert 'text "Jump Master test page"' in text and 'link "Jump to the end"' in text
+    assert 'text "Skyfall test page"' in text and 'link "Jump to the end"' in text

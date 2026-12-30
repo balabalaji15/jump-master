@@ -1,6 +1,6 @@
-"""Jump Master release: the signed update manifest and the release folder (issue 35).
+"""Skyfall release: the signed update manifest and the release folder (issue 35).
 
-pc/release.ps1 runs this on Windows after it has signed JumpMaster.exe,
+pc/release.ps1 runs this on Windows after it has signed Skyfall.exe,
 freefall-windows.exe and the MSI with signtool and verified them. The steps
 that need no Windows API are here so they are tested on any OS
 (pc/tests/test_updates.py). See pc/RELEASING.md.
@@ -46,9 +46,9 @@ release_files = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(release_files)
 
 MSI = updates.INSTALLER
-ZIP = "JumpMaster-Portable-x64.zip"
+ZIP = "Skyfall-Portable-x64.zip"
 SUMS = "SHA256SUMS.txt"
-STAGED = ("JumpMaster.exe", "freefall-windows.exe")  # in dist/JumpMaster, and inside the MSI and the zip
+STAGED = ("Skyfall.exe", "freefall-windows.exe")  # in dist/Skyfall, and inside the MSI and the zip
 RELEASE = frozenset({MSI, ZIP, SUMS, update.MANIFEST_NAME, update.SIGNATURE_NAME})
 
 
@@ -164,7 +164,7 @@ def finish(dist: Path, version: str, key_file: Path, out: Path, publisher: str |
     key = load_private_key(key_file)
     if public_raw(key) not in pinned:
         raise ReleaseError("This signing key is not pinned in src/freefall/update_keys.json.")
-    unsigned = [n for n in STAGED if not pe_signed(dist / "JumpMaster" / n)]
+    unsigned = [n for n in STAGED if not pe_signed(dist / "Skyfall" / n)]
     msi = dist / MSI
     if not msi.is_file() or not msi_signed(msi):
         unsigned.append(MSI)

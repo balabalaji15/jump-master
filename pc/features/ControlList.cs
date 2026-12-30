@@ -183,7 +183,7 @@ partial class Desktop {
            workspaceOpen || replacing || (cfg.Vendor!=7 && !cfg.LocalGuide) || listIdentity==null || listingControls ||
            index<0 || identities[index]!=listIdentity || !listedControls.Exists(c=>c.Key==label))return false;
         if(!String.IsNullOrEmpty(Prompt.Text)){
-            Add("Jump Master","Finish or clear your draft before choosing a control.");
+            Add("Skyfall","Finish or clear your draft before choosing a control.");
             return false;
         }
         ClearControlList();

@@ -158,7 +158,7 @@ partial class Desktop {
     string SlidesSave(string folder=null){
         string path;
         try{
-            folder=folder??JumpMasterDocuments();Directory.CreateDirectory(folder);
+            folder=folder??SkyfallDocuments();Directory.CreateDirectory(folder);
             path=DeskFiles.NewPath(folder,SlideRules.FileName(slideTitle.Text,DateTime.Now,slidePaper));
             if(slidePaper)DeskFiles.SavePaper(path,slideTitle.Text.Trim(),slideUnder.Text.Trim(),slideItems.Where(s=>s.Take),DeskFiles.OnLetter(System.Globalization.RegionInfo.CurrentRegion.TwoLetterISORegionName));
             else DeskFiles.SaveOutline(path,slideTitle.Text.Trim(),slideUnder.Text.Trim(),slideItems.Where(s=>s.Take));

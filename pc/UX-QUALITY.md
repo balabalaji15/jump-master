@@ -1,12 +1,12 @@
 # How we review the Windows experience
 
-Before someone presses a button, they should know what will happen, which app Jump Master can see, and how to stop. After a mistake, they should still have their work.
+Before someone presses a button, they should know what will happen, which app Skyfall can see, and how to stop. After a mistake, they should still have their work.
 
-The links below point to Apple's design guidance. The tests are ours, using Windows conventions and the [Jump Master design brief](DESIGN.md). Some steps need the development preview.
+The links below point to Apple's design guidance. The tests are ours, using Windows conventions and the [Skyfall design brief](DESIGN.md). Some steps need the development preview.
 
 ## Ten things to try
 
-| Principle | What to try in Jump Master | What a good result looks like |
+| Principle | What to try in Skyfall | What a good result looks like |
 | --- | --- | --- |
 | [Learn by doing](https://developer.apple.com/design/human-interface-guidelines/onboarding) | Start with no keys. Ask a new user what Run demo does, then let them try it. | They can predict that the example is simulated. No real app changes and no provider is contacted. |
 | [Name the action](https://developer.apple.com/videos/play/wwdc2022/10037/) | Switch to Local commands without a Live key. Read the primary action and both examples. | Set up Live leads to setup. Each example works in the selected mode. A suggestion fills the draft and waits. |
@@ -23,8 +23,8 @@ The links below point to Apple's design guidance. The tests are ours, using Wind
 
 Use an isolated preview profile and disposable sample windows. Keep real credentials and personal files out of screen captures. Record the build, Windows version, display scale, theme and input method.
 
-1. Run `JumpMasterDesktopPreview.exe --check` from a writable test folder. Check the exit code and the last line of `check.log`. Look at the light and dark screenshots. The automated checks cover specific cases, including filtering, validation, motion and undo.
-2. Run `JumpMasterDesktopPreview.exe --check --practice-test` separately. It opens two copies of the sample app. Verify exit code zero and inspect `practice-launcher.png` for the selected target.
+1. Run `SkyfallDesktopPreview.exe --check` from a writable test folder. Check the exit code and the last line of `check.log`. Look at the light and dark screenshots. The automated checks cover specific cases, including filtering, validation, motion and undo.
+2. Run `SkyfallDesktopPreview.exe --check --practice-test` separately. It opens two copies of the sample app. Verify exit code zero and inspect `practice-launcher.png` for the selected target.
 3. Try the table with a person who has never used the build. Ask them to describe the next action before they press it. Write down the first label they misread, where they lose their place, and whether they can recover without coaching.
 4. Repeat at 100%, 150% and 200% scaling. Move the window between differently scaled displays. Check a physical wheel and touchpad, Narrator, and animation effects off. Record any combinations you skipped.
 

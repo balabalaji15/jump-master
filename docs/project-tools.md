@@ -1,6 +1,6 @@
 # Project history
 
-Open **Workspace → Project history → New snapshot**. Choose a folder on a local disk. Jump Master walks its subfolders once. It includes local TXT, MD, CSV, DOCX, PPTX and XLSX files, up to 150 files and 32 MB per version. It skips hidden, system, linked and offline entries. Close documents that are locked before taking a snapshot.
+Open **Workspace → Project history → New snapshot**. Choose a folder on a local disk. Skyfall walks its subfolders once. It includes local TXT, MD, CSV, DOCX, PPTX and XLSX files, up to 150 files and 32 MB per version. It skips hidden, system, linked and offline entries. Close documents that are locked before taking a snapshot.
 
 **Compare with folder** checks the current files against a saved version. **Recover copy** writes a fresh folder in the location you choose. A partial export can remain if you stop. Files in the restored folder are ordinary unencrypted copies. No original file is replaced.
 
@@ -16,7 +16,7 @@ The in-memory search reads saved content only. Excel values can be raw numbers o
 
 **Check Excel** scans visible worksheet rows in XLSX files in the selected snapshot. It reports stored Excel errors, broken references, repeated rows, interrupted formula patterns and simple vertical SUM ranges that omit the preceding numeric cell. Some flags may be intentional. Direct dependents are examples from simple same-sheet formulas.
 
-Use the filename, sheet and cell address to inspect the original. Jump Master does not write to Excel or recalculate formulas. Save a fresh snapshot after making corrections. Only the first 500 findings are collected and the report shows up to 80.
+Use the filename, sheet and cell address to inspect the original. Skyfall does not write to Excel or recalculate formulas. Save a fresh snapshot after making corrections. Only the first 500 findings are collected and the report shows up to 80.
 
 ## Build a briefing
 

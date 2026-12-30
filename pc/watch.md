@@ -5,7 +5,7 @@ Excel workbook or UTF-8 CSV file. If the export hasn't started, enter the exact
 file name with its extension in an existing folder. Keep the review window open
 while you work in other apps.
 
-Jump Master reads that path every two seconds. It waits for two matching reads,
+Skyfall reads that path every two seconds. It waits for two matching reads,
 reviews the file, then checks the bytes again. The first readable version becomes
 the baseline. A sound marks each new review. The window shows up to 25 changes
 since the last review, including changes after another app replaces the file.
@@ -24,7 +24,7 @@ to disk or sent to a model.
 
 Choose **Stop watching** or press Esc in the review window. Watching also stops
 after 15 minutes, on a scope change, when you save settings, start a task, lock
-the PC or close Jump Master.
+the PC or close Skyfall.
 
 # Watch for a button
 

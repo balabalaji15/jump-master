@@ -123,7 +123,7 @@ static class Program {
         for(int i=1;i<=3;i++)r.Start("r-"+i,1);
         Expect(r.Warning()==null,"no warning with 2 of 5 left: "+r.Warning());
         r.Start("r-4",1);
-        Expect(r.Warning()=="Jump Master pauses after 1 more model request.",r.Warning()??"null");
+        Expect(r.Warning()=="Skyfall pauses after 1 more model request.",r.Warning()??"null");
         Expect(r.Check()==null,"not paused with 1 left");
         r.Start("r-5",1);
         Expect(r.Check()=="requests" && r.Budget()["requests"].Equals(0),"paused at the limit");
@@ -141,7 +141,7 @@ static class Program {
         t.ActiveSeconds=50;
         Expect(t.Warning()==null,"no warning at 50 s of 2 minutes");
         t.ActiveSeconds=61;
-        Expect(t.Warning()=="Jump Master pauses in 0:59 of use.",t.Warning()??"null");
+        Expect(t.Warning()=="Skyfall pauses in 0:59 of use.",t.Warning()??"null");
         Expect(t.Budget()["seconds"].Equals(59.0) && t.Budget()["requests"]==null,"seconds left in the budget");
         t.ActiveSeconds=120;
         Expect(t.Check()=="time" && t.PauseText()=="Paused at your limit of 2 minutes in use.",t.PauseText());
@@ -156,7 +156,7 @@ static class Program {
         c.Live("c-live",1000,200,5,0.30m);
         Expect(c.Warning()==null && c.Check()==null,"no warning at $0.30 of $0.50");
         c.Live("c-live",2000,400,10,0.42m);
-        Expect(c.Warning()=="Jump Master pauses after $0.08 USD more.",c.Warning()??"null");
+        Expect(c.Warning()=="Skyfall pauses after $0.08 USD more.",c.Warning()??"null");
         Expect(c.Check()==null,"not paused with $0.08 left");
         c.Live("c-live",3000,600,15,0.50m);
         Expect(c.Check()=="cost" && c.Budget()["usd"].Equals(0.0),"paused at spend limit");

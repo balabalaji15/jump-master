@@ -48,7 +48,7 @@ partial class Desktop {
                Busy || reviewing || live || liveStarting || paused || replacing || recording ||
                speech!=null || speechPending || workspaceOpen)return;
             if(!String.IsNullOrWhiteSpace(Prompt.Text)){
-                Add("Jump Master","Finish or clear your draft before inspecting the result.");
+                Add("Skyfall","Finish or clear your draft before inspecting the result.");
                 return;
             }
             if(!GuideAlive(inspectIdentity)){

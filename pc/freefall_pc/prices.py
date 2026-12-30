@@ -1,6 +1,6 @@
 """What a model request costs, estimated from the counts the model service reported.
 
-The standard paid prices of the models Jump Master suggests (pc/features/Models.cs), in USD per million tokens,
+The standard paid prices of the models Skyfall suggests (pc/features/Models.cs), in USD per million tokens,
 as each service's own page gave them on 2026-12-23:
 
   https://aistudio.google.com/docs/pricing

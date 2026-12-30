@@ -16,13 +16,13 @@ Please report privately to the maintainers (open a private security advisory on 
 - **No keys on disk (CLI).** In the CLI, keys are read from environment variables at call time. Logs record variable names, never values. Provider error messages are reduced to the error text.
 - **Pinned dependencies.** Exact versions in `pyproject.toml`.
 
-## Windows (Jump Master) security model
+## Windows (Skyfall) security model
 
 - **Encrypted local storage (DPAPI).** Saved API keys, settings (`%LOCALAPPDATA%\FreefallPC\settings.dat`), routines (`routines.dat`), and Workspace notes (`workspace.dat`) are encrypted with Windows user data protection (`ProtectedData`, `DataProtectionScope.CurrentUser`). A task report is written only when you choose **Save report**.
 - **Password masking and frame holds.** The Rust Windows client finds password fields with UI Automation and blacks them out in every captured frame before it is encoded. When it cannot tell whether the focused element is a password field, or that field has no bounds, it holds the frame instead of sending it. Password fields are found only where an app marks them.
 - **Single-use desktop review.** Sending, deleting, paying and passwords ask first. Each review has a fresh random challenge, used once and answered only over the app's own stdin pipe, and expires after 45 seconds. Approved steps are bound to the reviewed screen state (`reviewed_seq`) and rejected (`stale_target`) if the window, fields, or process change before execution.
 - **Authenticated loopback MCP gateway.** Off by default. Listens only on `127.0.0.1` with a fresh 43-character random token per connection, compared in constant time. Five wrong tokens end the connection. An MCP task runs through the same path as a typed task: the sharing approval, the safety gate and the review of sensitive steps.
-- **Full access trade-offs.** Normal installs run per user without administrator rights and cannot act inside apps that run as administrator. Settings, **Full access**, **Run as administrator** lets Jump Master act in those apps. Turn it on only when you need that.
+- **Full access trade-offs.** Normal installs run per user without administrator rights and cannot act inside apps that run as administrator. Settings, **Full access**, **Run as administrator** lets Skyfall act in those apps. Turn it on only when you need that.
 
 ## What you should know
 

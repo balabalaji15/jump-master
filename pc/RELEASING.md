@@ -1,6 +1,6 @@
-# Releasing Jump Master
+# Releasing Skyfall
 
-A release is four signed files (JumpMaster.exe, freefall-windows.exe, JumpMasterPractice.exe,
+A release is four signed files (Skyfall.exe, freefall-windows.exe, SkyfallPractice.exe,
 the MSI), the portable zip, SHA256SUMS.txt, and an update manifest signed with the update key. The
 ordinary build (`pc/package.ps1`, the Windows CI) stays unsigned. Only `pc/release.ps1`
 signs, and it stops with no release if any .exe of ours in the MSI or the zip is unsigned
@@ -67,9 +67,9 @@ For one developer publishing an open-source app. Prices and terms read on 22 Dec
    valid, timestamped and from this certificate, checks that the copies inside the MSI
    and the zip are the signed ones, then signs `freefall-update.json` with the update key
    and checks it against the keys pinned in `update_keys.json`.
-4. Create the GitHub release `v0.5.0` in nadkilani/jump-master (not a draft, not a
+4. Create the GitHub release `v0.5.0` in balabalaji15/skyfall (not a draft, not a
    prerelease) and upload every file in `dist\release`, unchanged:
-   `JumpMaster-Setup-x64.msi`, `JumpMaster-Portable-x64.zip`, `SHA256SUMS.txt`,
+   `Skyfall-Setup-x64.msi`, `Skyfall-Portable-x64.zip`, `SHA256SUMS.txt`,
    `freefall-update.json`, `freefall-update.json.sig`.
 5. From another PC, run `signtool verify /pa` on the downloaded MSI and on the three
    executables in the portable zip, and check SHA256SUMS.txt.
@@ -81,23 +81,23 @@ only in its version, and uninstalls it (`pc/msi_check.ps1`). That runner is not 
 Windows 11 machine and does not run the app, so do this by hand for each release, in a
 fresh Windows 11 virtual machine or Windows Sandbox, as a standard (not administrator) user:
 
-1. Download the previous release's MSI and install it. For the first Jump Master
+1. Download the previous release's MSI and install it. For the first Skyfall
    release that is Freefall PC 0.4.0 (`FreefallPC-Setup-x64.msi` from
-   nadkilani/freefall-pc); after installing Jump Master over it, also check that
+   nadkilani/freefall-pc); after installing Skyfall over it, also check that
    `%LOCALAPPDATA%\Freefall PC` and the `Freefall PC` Start menu entry are gone, that
-   Apps lists only Jump Master, and that "Start in the system tray when I sign in" is
+   Apps lists only Skyfall, and that "Start in the system tray when I sign in" is
    on again only after you turn it on (the old sign-in shortcut goes with the old app). No SmartScreen warning for a
    signed release once the certificate has reputation; the publisher shows as yours.
-2. Start Jump Master from the Start menu. In Settings, enter a model and key, change a
+2. Start Skyfall from the Start menu. In Settings, enter a model and key, change a
    setting, turn on "Start in the system tray when I sign in" and save.
 3. Install the new MSI over it (or use Install in Settings once the previous release
    trusts the update key). Windows Installer shows its own window. After it finishes,
-   start Jump Master: the settings and key from step 2 are still there, Settings shows the
-   new version, and Apps in Windows Settings lists Jump Master once.
-4. Sign out and in: Jump Master starts in the tray.
-5. Uninstall from Apps in Windows Settings. Check that `%LOCALAPPDATA%\Jump Master` is
+   start Skyfall: the settings and key from step 2 are still there, Settings shows the
+   new version, and Apps in Windows Settings lists Skyfall once.
+4. Sign out and in: Skyfall starts in the tray.
+5. Uninstall from Apps in Windows Settings. Check that `%LOCALAPPDATA%\Skyfall` is
    gone, the Start menu entry is gone, and the sign-in shortcut
-   (`shell:startup\Jump Master.lnk`) is gone. `%LOCALAPPDATA%\FreefallPC` (settings) is
+   (`shell:startup\Skyfall.lnk`) is gone. `%LOCALAPPDATA%\FreefallPC` (settings) is
    kept on purpose, under its old name, so settings and keys survive the rename;
    remove it by hand to forget everything.
 6. With updates set up: on the old version, Check for updates offers the new version;

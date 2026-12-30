@@ -5,7 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 
-// Apps Jump Master never shares (#17). The native client blacks out password
+// Apps Skyfall never shares (#17). The native client blacks out password
 // fields before a frame is encoded, but only fields an app marks as password
 // fields through UI Automation. For apps that hold secrets anywhere else
 // (password managers, authenticators, banking apps), this list hides their
@@ -16,7 +16,7 @@ using System.Windows.Controls;
 // They are never sent to the model. The worker checks the same
 // (pc/freefall_pc/features/frame_mask.py).
 //
-// Websites Jump Master never shares are a list of their own, empty at first. A
+// Websites Skyfall never shares are a list of their own, empty at first. A
 // page cannot be blacked out as a window can (its tab, its address and what
 // scrolls), so while a browser that would be shown has one of them open the
 // client sends nothing at all and does nothing (--exclude-site, `exclude_sites`).
@@ -85,15 +85,15 @@ partial class Desktop {
     }
 
     void Init_HiddenApps(){
-        AddSettingsSection("Apps and websites Jump Master never shares",320,delegate{
-            hiddenText=Ui.TextArea("Apps Jump Master never shares",HiddenCommandChars);
+        AddSettingsSection("Apps and websites Skyfall never shares",320,delegate{
+            hiddenText=Ui.TextArea("Apps Skyfall never shares",HiddenCommandChars);
             var s=new StackPanel();
             s.Children.Add(Ui.Field("Program names, one per line",hiddenText,Ui.Note(
-                "When Jump Master shares your primary screen, the windows of these apps are blacked out, and none of them can be the shared app. "+
-                "Jump Master also hides password fields, but only where an app marks them as password fields. It cannot recognise a password or other secret anywhere else, so add any app that shows one.")));
-            hiddenSites=Ui.TextArea("Websites Jump Master never shares",HiddenSitesChars);
+                "When Skyfall shares your primary screen, the windows of these apps are blacked out, and none of them can be the shared app. "+
+                "Skyfall also hides password fields, but only where an app marks them as password fields. It cannot recognise a password or other secret anywhere else, so add any app that shows one.")));
+            hiddenSites=Ui.TextArea("Websites Skyfall never shares",HiddenSitesChars);
             s.Children.Add(Ui.Field("Websites, one per line, such as bank.example",hiddenSites,Ui.Note(
-                "While a browser window on the shared screen has one of these open, or a page of it, Jump Master sends no picture and no text and does nothing. It goes on when you leave the website; a task that waits 30 seconds for that stops. "+
+                "While a browser window on the shared screen has one of these open, or a page of it, Skyfall sends no picture and no text and does nothing. It goes on when you leave the website; a task that waits 30 seconds for that stops. "+
                 "This covers Edge, Chrome and the other well-known browsers, not desks, which use a browser of their own. The title of a tab or window can still be seen on the taskbar or in the row of tabs, and so can the small pictures Windows shows there.")));
             return s;
         },delegate(Profile p){
@@ -113,10 +113,10 @@ partial class Desktop {
             if(sites.Length>0)request["exclude_sites"]=sites;
         });
         AddRunCheck(delegate(RunPlan plan){
-            return IsHidden(plan.App)?"This app is on your list of apps Jump Master never shares. Remove it in Settings to share it.":null;
+            return IsHidden(plan.App)?"This app is on your list of apps Skyfall never shares. Remove it in Settings to share it.":null;
         });
         AddApprovalLine(delegate(RunPlan plan){
-            string fields="Password fields are blacked out only where the app marks them as password fields. Jump Master cannot recognise other secrets on screen.";
+            string fields="Password fields are blacked out only where the app marks them as password fields. Skyfall cannot recognise other secrets on screen.";
             int n=(cfg.HiddenApps??new string[0]).Length, w=(cfg.HiddenSites??new string[0]).Length;
             if(w>0)fields+=w==1?" Nothing is sent while a browser shows the website on your hidden list.":" Nothing is sent while a browser shows one of the "+w+" websites on your hidden list.";
             if(!String.IsNullOrEmpty(plan.App) || n==0)return fields;

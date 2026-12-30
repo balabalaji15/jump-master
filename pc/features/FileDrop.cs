@@ -62,7 +62,7 @@ partial class Desktop {
     }
     void DropShow(string[] files){
         string problem=DropRefused()??DropRules.Problem(files)??CheckProblem(files[0]);
-        if(problem!=null){Add("Issue",problem);if(Prefs.IsVisible)MessageBox.Show(win,problem,"Jump Master");return;}
+        if(problem!=null){Add("Issue",problem);if(Prefs.IsVisible)MessageBox.Show(win,problem,"Skyfall");return;}
         if(dropWindow!=null)dropWindow.Close();
         string file=files[0],name=Path.GetFileName(file),draft=Prompt.Text.Trim();
         int index=Scope.SelectedIndex,named=cfg.Vendor;string at=AddressFor(named);

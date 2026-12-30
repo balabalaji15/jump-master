@@ -119,7 +119,7 @@ partial class Desktop {
     // What the home screen and the companion bar show during Live: the state word, the
     // last thing heard, and a level meter from the microphone (the same chunks BargeIn hears).
     string liveWord="Listening", liveHeard="";
-    bool liveShowReply;                       // true when the newest Live turn was Jump Master's reply
+    bool liveShowReply;                       // true when the newest Live turn was Skyfall's reply
     double livePeak;                          // the loudest chunk since the meter last drew
     readonly double[] liveLevels=new double[5];
     DateTime liveStepAt=DateTime.MinValue;    // the last step or pointer move: "Working"
@@ -493,7 +493,7 @@ partial class Desktop {
         string words=((string)text).Trim();
         bool user=(role as string)=="user";
         // During Live the home screen shows the last thing heard and the last reply
-        // (You, Jump Master); the activity rows are the steps.
+        // (You, Skyfall); the activity rows are the steps.
         if(liveOn){
             if(user)SetHeard(words);else{SaidReply.Text=words;liveShowReply=true;}
             if(!user || !Flag(data,"final"))response=words;
@@ -501,7 +501,7 @@ partial class Desktop {
             ShowHome();UpdateFloat();
             return;
         }
-        if(Flag(data,"final"))Add(user?"You":"Jump Master",words);
+        if(Flag(data,"final"))Add(user?"You":"Skyfall",words);
         else{response=words;UpdateFloat();}
     }
     void SetHeard(string words){liveHeard=words;liveShowReply=false;SaidYou.Text=Quoted(words);}
@@ -859,7 +859,7 @@ partial class Desktop {
         return keys;
     }
 
-    // ---- self-test (JumpMaster.exe --check): no microphone, speaker or worker needed
+    // ---- self-test (Skyfall.exe --check): no microphone, speaker or worker needed
     void UpdateTurnChoice(){
         if(liveProviderBox==null || liveSemanticBox==null)return;   // the two sections are built one after the other
         bool supported=liveProviderBox.SelectedIndex==2;

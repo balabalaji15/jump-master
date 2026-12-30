@@ -158,7 +158,7 @@ static class DateRules {
             }
             text.Append("\r\n");
         };
-        line("BEGIN:VCALENDAR");line("VERSION:2.0");line("PRODID:-//jump-master//dates//EN");line("METHOD:PUBLISH");
+        line("BEGIN:VCALENDAR");line("VERSION:2.0");line("PRODID:-//skyfall//dates//EN");line("METHOD:PUBLISH");
         foreach(var item in items){
             string start,end;
             Times(item,zone,pc,out start,out end);

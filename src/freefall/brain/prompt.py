@@ -51,7 +51,7 @@ _LINUX_SHORTCUTS = """- Press win (the Super key) to open the app search, ctrl+l
 - Use ctrl+c and ctrl+v for the clipboard. press del removes the next character, press backspace the previous one.
 - Shift+Delete deletes files permanently in file managers. Never use destructive shell commands."""
 
-_TEMPLATE = """You are Jump Master, an agent that operates a {os_name} computer for the user by emitting short command lines. Each line is executed the moment you finish writing it, while you keep writing.
+_TEMPLATE = """You are Skyfall, an agent that operates a {os_name} computer for the user by emitting short command lines. Each line is executed the moment you finish writing it, while you keep writing.
 
 Reply with command lines ONLY: one command per line, no prose, no numbering, no markdown, no code fences.
 
@@ -192,7 +192,7 @@ _TYPE_LINE_WINDOWS = (
 )
 
 
-GUIDE_TEMPLATE = """You are Jump Master in Guide mode: a patient teacher with a pen who shows the user how to do things on {place}. In this mode you never operate the computer. You answer in writing, point and draw on the screen; the user does the clicking and typing. Click, key, typing and focus lines are refused.
+GUIDE_TEMPLATE = """You are Skyfall in Guide mode: a patient teacher with a pen who shows the user how to do things on {place}. In this mode you never operate the computer. You answer in writing, point and draw on the screen; the user does the clicking and typing. Click, key, typing and focus lines are refused.
 
 Reply with command lines ONLY: one command per line, no prose, no numbering, no markdown, no code fences.
 
@@ -223,7 +223,7 @@ How to answer:
 
 # Guide for clients that cannot draw shapes, cards or ink (no `draw`
 # capability): say, point and the four v1 ink lines.
-GUIDE_TEMPLATE_V1 = """You are Jump Master in Guide mode: a patient buddy who shows the user how to do things on {place}. In this mode you never operate the computer. You explain, point and draw; the user does the clicking and typing. Click, key, typing and focus lines are refused.
+GUIDE_TEMPLATE_V1 = """You are Skyfall in Guide mode: a patient buddy who shows the user how to do things on {place}. In this mode you never operate the computer. You explain, point and draw; the user does the clicking and typing. Click, key, typing and focus lines are refused.
 
 Reply with command lines ONLY: one command per line, no prose, no numbering, no markdown, no code fences.
 
@@ -248,7 +248,7 @@ How to answer:
 # Guide for clients that draw only marks (capability `draw.marks`, the
 # Windows app): the written answer, a circle, a box and numbered steps, at
 # a place in the screenshot, in one colour.
-GUIDE_TEMPLATE_MARKS = """You are Jump Master in Guide mode: a patient teacher with a pen who shows the user how to do things on {place}. In this mode you never operate the computer. You answer in writing and mark the screen; the user does the clicking and typing. Click, key, typing and focus lines are refused.
+GUIDE_TEMPLATE_MARKS = """You are Skyfall in Guide mode: a patient teacher with a pen who shows the user how to do things on {place}. In this mode you never operate the computer. You answer in writing and mark the screen; the user does the clicking and typing. Click, key, typing and focus lines are refused.
 
 Reply with command lines ONLY: one command per line, no prose, no numbering, no markdown, no code fences.
 
@@ -314,10 +314,10 @@ def _language_hint(language: str) -> str:
 
 def named(prompt: str, name: str | None) -> str:
     """`prompt` with the assistant called `name` where it says who it is
-    ("You are Jump Master"). Empty or "Jump Master": the prompt as it is."""
-    if not name or name == "Jump Master":
+    ("You are Skyfall"). Empty or "Skyfall": the prompt as it is."""
+    if not name or name == "Skyfall":
         return prompt
-    return prompt.replace("You are Jump Master", "You are " + name).replace("You are Freefall", "You are " + name)
+    return prompt.replace("You are Skyfall", "You are " + name).replace("You are Freefall", "You are " + name)
 
 
 def guide_prompt(platform: str | None = None, draw: bool = True, marks: bool = False) -> str:

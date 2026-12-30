@@ -196,7 +196,7 @@ static class Program {
         Expect(f.Items.Count(i=>i.Start.Day==19)==0,"a day taken out");
         // Any other rule: the first date only, and it is said when a later one could be missing.
         f=Read(Now,Event("DTSTART:20270113T150000Z","RRULE:FREQ=DAILY",row));
-        Same(List(f,Now)+" "+f.Gaps(),"Event tomorrow at 10:00 Lecture 1 item repeats in a way Jump Master does not read, so only the first date can show.","a daily rule");
+        Same(List(f,Now)+" "+f.Gaps(),"Event tomorrow at 10:00 Lecture 1 item repeats in a way Skyfall does not read, so only the first date can show.","a daily rule");
         f=Read(Now,Event("DTSTART:20260113T150000Z","RRULE:FREQ=DAILY;UNTIL=20260601T000000Z",row),Event("DTSTART:20270601T150000Z","RRULE:FREQ=MONTHLY",row));
         Expect(f.Items.Count==0 && f.Gaps()=="","rules that ended or have not begun say nothing: "+f.Gaps());
         foreach(string rule in new[]{"FREQ=WEEKLY;BYDAY=1TU","FREQ=WEEKLY;INTERVAL=0","FREQ=WEEKLY;COUNT=-1","FREQ=WEEKLY;BYMONTH=1","FREQ=WEEKLY;UNTIL=never","nonsense",";;=;"})

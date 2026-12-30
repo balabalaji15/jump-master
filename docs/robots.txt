@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nadkilani.github.io/jump-master/sitemap.xml
+Sitemap: https://balabalaji15.github.io/skyfall/sitemap.xml

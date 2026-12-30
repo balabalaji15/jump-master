@@ -37,7 +37,7 @@ partial class Desktop {
         try{file=given??(checkPick!=null?checkPick(task):CheckPick(task,title));}
         finally{reviewing=false;}
         string problem=file==null?null:CheckProblem(file);
-        if(file==null)Add("Jump Master","No file was chosen, so "+nothing+". If you meant something else, ask in other words.");
+        if(file==null)Add("Skyfall","No file was chosen, so "+nothing+". If you meant something else, ask in other words.");
         else if(problem!=null)Add("Issue",problem);
         else if(Busy || Scope.SelectedIndex!=index || index>=identities.Count || (index<0?"":identities[index])!=app || Prompt.Text.Trim()!=task)Add("Issue","The chosen app or your words changed meanwhile. Ask again.");
         else return file;
@@ -51,7 +51,7 @@ partial class Desktop {
             if(info.Length>100L*1024*1024)return "That file is larger than 100 MB. Choose a smaller one, or save the pages you need as a new PDF.";
             return null;
         }catch(IOException){return "That file could not be read. Choose another one.";}
-        catch(UnauthorizedAccessException){return "Windows does not let Jump Master read that file. Choose another one.";}
+        catch(UnauthorizedAccessException){return "Windows does not let Skyfall read that file. Choose another one.";}
     }
     // Choosing the file is what allows it to be sent, so the person always does it, also when the words name one.
     string CheckPick(string task,string title){

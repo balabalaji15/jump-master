@@ -64,7 +64,7 @@ def test_instance_names_match_app():
 
 
 def test_no_refusal_when_elevated():
-    """An elevated Jump Master is ready for administrator apps; a normal one points to Full access."""
+    """An elevated Skyfall is ready for administrator apps; a normal one points to Full access."""
     setup = (PC / "features" / "SetupCheck.cs").read_text(encoding="utf-8")
     assert "which it never needs" not in setup
     assert "turn on run as administrator in settings, under full access" in setup.lower()

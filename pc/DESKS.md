@@ -19,7 +19,7 @@ it says "1 desk, up to 10 minutes."
 While the desks work the boxes fold away: the table fills at the top and each desk is a
 live tile under it. When they end the window says how it went ("All 3 desks finished"),
 keeps the table in view, and its one filled button is **Open spreadsheet**. That saves
-the table in `Documents\Jump Master` under a name that says when and what, and opens it
+the table in `Documents\Skyfall` under a name that says when and what, and opens it
 with whatever the PC opens workbooks with. With no app for the file, its folder opens
 with the file selected. **Create update** is beside it. Everything else is one press
 away under **More**: **Open presentation** (the same table as slides), **Copy results**,
@@ -28,7 +28,7 @@ the boxes back, and **Clear list**.
 
 ## What a desk is
 
-A desk is one task. Jump Master starts Microsoft Edge (Chrome if Edge is missing) with no
+A desk is one task. Skyfall starts Microsoft Edge (Chrome if Edge is missing) with no
 window and a new, empty profile folder, and starts a worker for that task alone. The
 worker's native client is bound to that browser instead of an app: its frames are the
 desk's page, its element table is the page's controls, and its clicks and keys go to the
@@ -110,7 +110,7 @@ boxes for you to read and change. No desk starts from a plan by itself.
   sites do not allow automated tools and may block them, whoever passes the check. The time a
   desk waits is not counted, and none is added; with under 5 seconds left it ends and says so.
   After 5 minutes with nobody there it ends, says which site asked and reports nothing. An
-  answer the model gives while the check stands is not taken. Jump Master never clicks or
+  answer the model gives while the check stands is not taken. Skyfall never clicks or
   answers a check, never sends it to anyone, and never makes the browser look like another one.
 - **No input reaches a check.** Before each move, press, key, scroll or text a model sends, the
   desk's client looks at the page as it is right then, and sends nothing to a check for a person,
@@ -132,7 +132,7 @@ boxes for you to read and change. No desk starts from a plan by itself.
   to its question once, unless another desk waits in front of you.
 - A desk that did not finish has **Run again** beside its name in the table, and on its tile.
 - **Create update** turns finished research into an Excel workbook, PowerPoint slides
-  and an email draft. It opens the new folder under Documents → Jump Master.
+  and an email draft. It opens the new folder under Documents → Skyfall.
   Read and edit Draft.txt before copying it into your mail app. Nothing is sent.
 - With **ChatGPT plan** selected, choose **Create update from a file or
   notes** then **From notes**.
@@ -153,10 +153,10 @@ boxes for you to read and change. No desk starts from a plan by itself.
   For a project update, try Project, Owner, Progress and Next step. This path works
   without a model key. The workbook keeps the values as text.
 - Select a table with headings in Excel. Type **Create an update from Excel**
-  in Jump Master, then choose **Use Excel selection**. You can also paste cells
+  in Skyfall, then choose **Use Excel selection**. You can also paste cells
   into the box. Review the displayed values and choose **Create update**.
   Your open workbook stays unchanged.
-- Type **Create an update from a file** in the task box, or say **Jump Master,
+- Type **Create an update from a file** in the task box, or say **Skyfall,
   create an update from a file** with Hands Free on. You choose the file.
   **Create an update from my research** opens Desks for review before you save.
 - **Edit my last update** reopens the table from this chat. Change a figure and
@@ -170,12 +170,12 @@ boxes for you to read and change. No desk starts from a plan by itself.
   most recent save in Desks. For example, Website progress went from 85% to 92%.
 - When research finishes, choose **More** then **Combine**. Use the last table from Excel
   or choose a local file. Match item names and column headings across sources.
-  Review differences before saving. If you edit a figure later, Jump Master
+  Review differences before saving. If you edit a figure later, Skyfall
   checks it against the same research again and saves a fresh set of files.
 - **Open spreadsheet** saves the table as a workbook (.xlsx: header frozen, filters on,
   a second sheet that says what the task was and when) and opens it. **Open
   presentation**, under **More**, saves it as slides (.pptx: a title, the comparison as tables, then one
-  slide for each row with its source). Both files are written by Jump Master itself, so
+  slide for each row with its source). Both files are written by Skyfall itself, so
   the PC needs no Office to make them. They hold no formulas, macros or pictures. A source
   that is a plain web address is a link in the spreadsheet. Nothing is overwritten: a name that is taken gets a number. **Copy
   results**, also under **More**, puts the table on the clipboard.
@@ -221,7 +221,7 @@ model is missing. The companion does not offer it.
 
 - **A check may refuse a desk whoever passes it.** Take over sends your pointer to the page as
   one: it moves, presses for as long as you press, and drags, also inside a frame of another
-  site. But a desk's browser has no window and says so to any site that looks, and Jump Master
+  site. But a desk's browser has no window and says so to any site that looks, and Skyfall
   does not hide that. Such a site is for your own browser. To open the desk's own page in a
   window, its browser would have to close and start again on the same profile, which loses the
   page as it stands and any cookie kept only until the browser closes. That is not built.

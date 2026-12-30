@@ -22,14 +22,14 @@ The sample recorded the expected outcomes across 20 rounds of five tasks on one 
 | Add star | 1,302 ms | 493 ms | 521 ms |
 | Approved sample send | 1,567 ms | 737 ms | 796 ms |
 
-Try the flow in the [desktop preview build](https://github.com/nadkilani/jump-master/pull/96) with [the practice launcher](https://github.com/nadkilani/jump-master/pull/91) and [one-step review](https://github.com/nadkilani/jump-master/pull/93) included. Choose **Try real controls**, accept Local commands, and run **Show me Add star**. The count should stay at zero until you choose **Review step** and **Allow once**.
+Try the flow in the [desktop preview build](https://github.com/balabalaji15/skyfall/pull/96) with [the practice launcher](https://github.com/balabalaji15/skyfall/pull/91) and [one-step review](https://github.com/balabalaji15/skyfall/pull/93) included. Choose **Try real controls**, accept Local commands, and run **Show me Add star**. The count should stay at zero until you choose **Review step** and **Allow once**.
 
 ## Reproduce the measurements
 
 Build the Windows package first. From the repository root on an unlocked interactive Windows desktop, run
 
 ```powershell
-python pc/bench_practice.py dist/JumpMaster --rounds 20 --compare
+python pc/bench_practice.py dist/Skyfall --rounds 20 --compare
 ```
 
 Each round uses a separate packaged Python worker per request. All target the same disposable sample by process ID and start time. The sample records every button event. The test checks Guide, Add star, decline Send, approve Send once and Reset. It never approves a request for a user-selected app. Declining must leave the sample unchanged.

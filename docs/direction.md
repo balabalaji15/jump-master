@@ -1,10 +1,10 @@
 # What we build next (December 2026)
 
-Jump Master already does a lot. Most of it sits behind a window or a word that a new person does not know. The next weeks go to one aim:
+Skyfall already does a lot. Most of it sits behind a window or a word that a new person does not know. The next weeks go to one aim:
 
 > **One sentence in, a finished result out**, for the things a person does every week: mail, course work, travel, restaurants, documents.
 
-## What Jump Master is
+## What Skyfall is
 
 A Windows assistant that works on your own PC, in the open, with the model you choose. It shows what it will do, asks before anything that sends, pays, books or deletes, and keeps your data with you. What we add has to fit that.
 

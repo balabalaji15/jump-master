@@ -21,8 +21,8 @@ if (Test-Path ".tools\cargo\bin\cargo.exe") {
 $env:CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$PWD=freefall"+[char]31+"-Ctarget-feature=+crt-static"
 cargo build --locked --release --manifest-path clients/Cargo.toml -p freefall-windows --bin freefall-windows
 if ($LASTEXITCODE) { throw 'Rust build failed' }
-New-Item -Force -ItemType Directory -Path .tools,dist/JumpMaster | Out-Null
-$base="$PWD\dist\JumpMaster"
+New-Item -Force -ItemType Directory -Path .tools,dist/Skyfall | Out-Null
+$base="$PWD\dist\Skyfall"
 $runtime="$base\runtime"
 Copy-Item clients/target/release/freefall-windows.exe $base -Force
 Copy-Item LICENSE "$base\LICENSE.txt" -Force
@@ -32,7 +32,7 @@ if (!(Test-Path $archive)) {
 }
 if ((Get-FileHash $archive).Hash -ne $pythonHash) {throw 'Python archive checksum mismatch'}
 if (Test-Path $runtime) {
-    if ((Resolve-Path -LiteralPath $runtime).Path -ne "$PWD\dist\JumpMaster\runtime") {throw 'Unexpected runtime path'}
+    if ((Resolve-Path -LiteralPath $runtime).Path -ne "$PWD\dist\Skyfall\runtime") {throw 'Unexpected runtime path'}
     Remove-Item -Recurse -Force -LiteralPath $runtime
 }
 Expand-Archive $archive $runtime

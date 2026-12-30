@@ -16,7 +16,7 @@ using System.Windows.Interop;
 // "Add this flight to my calendar": the dates one app shows now, for the person's own calendar. It is the task of a table
 // from the screen (ScreenTable.cs) with another question (freefall_pc/dates.py). Each date is shown with what does not
 // fit, and the person sends it to Google Calendar, as a filled-in form they save there, or to the calendar app of this
-// PC, as one file. Nothing is added by Jump Master. The words and the formats are in DateRules.cs.
+// PC, as one file. Nothing is added by Skyfall. The words and the formats are in DateRules.cs.
 partial class Desktop {
     bool tableDates;              // the last such task was about dates
     List<DateItem> dateItems=new List<DateItem>();
@@ -146,7 +146,7 @@ partial class Desktop {
     string DatesSave(string folder=null,bool google=false){
         string path;
         try{
-            folder=folder??JumpMasterDocuments();Directory.CreateDirectory(folder);
+            folder=folder??SkyfallDocuments();Directory.CreateDirectory(folder);
             path=DeskFiles.NewPath(folder,DeskFiles.FileName("Dates for your calendar",DateTime.Now,".ics"));
             File.WriteAllText(path,DateRules.File(dateItems.Where(d=>d.Take),DateZone,TimeZoneInfo.Local,CultureInfo.CurrentCulture,DateTime.UtcNow,()=>Guid.NewGuid().ToString("N")),new UTF8Encoding(false));
         }catch(IOException e){dateSaid.Text="The calendar file was not saved. "+e.Message;return null;}

@@ -1,4 +1,4 @@
-"""Time fresh offline workers. Pass one or more folders containing JumpMaster.exe."""
+"""Time fresh offline workers. Pass one or more folders containing Skyfall.exe."""
 import argparse
 import json
 import os

@@ -46,7 +46,7 @@ partial class Desktop {
             minutes.Margin=Theme.NoteGap;
             s.Children.Add(minutes);
             var usd=Ui.Field("Most estimated spend per session (USD)",usageUsdBox,
-                Ui.Note("Jump Master pauses at a limit and asks you before going on. What a request costs is known when it has ended, so the one that reaches the spend limit is the last. A spend limit counts only models whose price is known. Leave empty for no limit. A session starts again when you clear the activity."));
+                Ui.Note("Skyfall pauses at a limit and asks you before going on. What a request costs is known when it has ended, so the one that reaches the spend limit is the last. A spend limit counts only models whose price is known. Leave empty for no limit. A session starts again when you clear the activity."));
             usd.Margin=Theme.NoteGap;
             s.Children.Add(usd);
             return s;
@@ -84,7 +84,7 @@ partial class Desktop {
             if(usage.RequestLimit>0)left.Add(UsageMeter.Count(usage.RequestsLeft,"model request","model requests"));
             if(usage.MinuteLimit>0)left.Add(UsageMeter.Clock(usage.SecondsLeft)+" in use");
             if(usage.UsdLimit>0m)left.Add(UsageMeter.FormatUsdLimit(usage.UsdLeft)+" USD estimated");
-            return "Your usage limit leaves "+String.Join(" and ",left)+" in this session. Jump Master pauses when that is used up.";
+            return "Your usage limit leaves "+String.Join(" and ",left)+" in this session. Skyfall pauses when that is used up.";
         });
         On("usage",e=>{
             object call;e.Data.TryGetValue("call",out call);

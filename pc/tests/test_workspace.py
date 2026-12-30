@@ -237,7 +237,7 @@ def test_legacy_recipe_source_placeholders_remain_literal_after_reopen_and_expor
             String.Join(" ",Enumerable.Range(1,9).Select(i=>"{{input:v"+i+"}}"))};
         using(var store=new Notebook(folder)){
             for(int i=0;i<originals.Length;i++){
-                var text="[\"Jump Master text recipe 1\",\"Old "+i+"\",[[\"replace\",\""+
+                var text="[\"Skyfall text recipe 1\",\"Old "+i+"\",[[\"replace\",\""+
                     originals[i]+"\",\"Owner {{input:new}}\"]]]";
                 var old=RecipeFormat.Parse(text);
                 Expect(RecipeFormat.Export(old)==text);

@@ -1,8 +1,8 @@
-# Builds a signed Jump Master release (issue 35). Read pc/RELEASING.md first.
+# Builds a signed Skyfall release (issue 35). Read pc/RELEASING.md first.
 #
 #   ./pc/release.ps1 -Version 0.4.1 -UpdateKey D:\keys\freefall-update.pem -Thumbprint <40 hex>
 #
-# Signs JumpMaster.exe, freefall-windows.exe and JumpMasterPractice.exe before they are
+# Signs Skyfall.exe, freefall-windows.exe and SkyfallPractice.exe before they are
 # packaged, signs the MSI, verifies every signature with signtool and
 # Get-AuthenticodeSignature, checks that the copies inside the MSI and the portable zip are the signed ones, then signs
 # the update manifest with the Ed25519 key and writes dist\release. It stops, with no
@@ -34,7 +34,7 @@ $signtool=Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\sign
 if(!$signtool){throw 'signtool.exe not found: install the Windows SDK signing tools'}
 
 function Sign([string]$file){
-    & $signtool.FullName sign /sha1 $Thumbprint /fd SHA256 /tr $TimestampUrl /td SHA256 /d 'Jump Master' $file
+    & $signtool.FullName sign /sha1 $Thumbprint /fd SHA256 /tr $TimestampUrl /td SHA256 /d 'Skyfall' $file
     if($LASTEXITCODE){throw "Signing failed: $file"}
 }
 function Verify([string]$file){
@@ -54,11 +54,11 @@ function Get-OwnExe([string]$root){
 if(Test-Path -LiteralPath dist\release){Remove-Item -LiteralPath dist\release -Recurse -Force}
 ./pc/engine.ps1
 ./pc/ui.ps1
-$stage="$PWD\dist\JumpMaster"
-$binaries=@('JumpMaster.exe','freefall-windows.exe','JumpMasterPractice.exe')
+$stage="$PWD\dist\Skyfall"
+$binaries=@('Skyfall.exe','freefall-windows.exe','SkyfallPractice.exe')
 foreach($n in $binaries){ Sign "$stage\$n"; Verify "$stage\$n" }
 ./pc/package.ps1
-$msi="$PWD\dist\JumpMaster-Setup-x64.msi"
+$msi="$PWD\dist\Skyfall-Setup-x64.msi"
 Sign $msi
 Verify $msi
 
@@ -69,7 +69,7 @@ New-Item -ItemType Directory -Path $check | Out-Null
 $p=Start-Process msiexec.exe -ArgumentList "/a ""$msi"" /qn TARGETDIR=""$check\msi"" /L*v ""$check\extract.log""" -WindowStyle Hidden -PassThru -Wait
 if($p.ExitCode){throw "MSI extraction failed ($($p.ExitCode))"}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[IO.Compression.ZipFile]::ExtractToDirectory("$PWD\dist\JumpMaster-Portable-x64.zip","$check\zip")
+[IO.Compression.ZipFile]::ExtractToDirectory("$PWD\dist\Skyfall-Portable-x64.zip","$check\zip")
 foreach($where in 'msi','zip'){
     # Every .exe of ours, not only the list: one that nobody added to $binaries fails here.
     foreach($f in Get-OwnExe "$check\$where"){ Verify $f.FullName }
@@ -85,7 +85,7 @@ if(!$Publisher){$Publisher=$cert.GetNameInfo([Security.Cryptography.X509Certific
 # The packaged runtime has the brain and cryptography; nothing else is installed for this.
 & "$stage\runtime\python.exe" -I -B scripts/ci/pc_release.py finish --dist dist --version $Version --key-file $keyPath --out dist\release --publisher $Publisher
 if($LASTEXITCODE){throw 'Release refused'}
-Verify "$PWD\dist\release\JumpMaster-Setup-x64.msi"
+Verify "$PWD\dist\release\Skyfall-Setup-x64.msi"
 & "$stage\runtime\python.exe" -I -B scripts/ci/pc_release.py check dist\release
 if($LASTEXITCODE){throw 'Release refused'}
 Get-Content dist\release\SHA256SUMS.txt

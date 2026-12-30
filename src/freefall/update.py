@@ -45,9 +45,9 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import urljoin, urlsplit
 
-# The public repo the releases come from: Jump Master's own releases. A constant,
+# The public repo the releases come from: Skyfall's own releases. A constant,
 # never a setting (issue 35).
-FEED_REPO = "nadkilani/jump-master"
+FEED_REPO = "balabalaji15/skyfall"
 USER_AGENT = "Freefall-update-check"
 TIMEOUT = 10.0  # seconds per connect and per read
 MANIFEST_NAME = "freefall-update.json"

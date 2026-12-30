@@ -1,4 +1,4 @@
-# Jump Master · a team on one PC
+# Skyfall · a team on one PC
 
 This is the delivery plan. A row describes a proposed change until its code is merged, packaged and verified. Keep this work separate from the older installer rename. Start on Windows 11 x64 and preserve the current account's settings and routines.
 

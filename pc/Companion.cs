@@ -58,7 +58,7 @@ partial class Desktop {
         // No taskbar button: the tray icon (App.cs) is the app's one place in the taskbar.
         // The window is as wide as the idle bar; the pill is centred in it and the rest is
         // transparent, so clicks there reach the app below.
-        bubble=new Window{Title="Jump Master companion",Width=Theme.CompanionWidth+Theme.ShadowRoom.Left+Theme.ShadowRoom.Right,SizeToContent=SizeToContent.Height,
+        bubble=new Window{Title="Skyfall companion",Width=Theme.CompanionWidth+Theme.ShadowRoom.Left+Theme.ShadowRoom.Right,SizeToContent=SizeToContent.Height,
             WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,AllowsTransparency=true,
             Background=null,Topmost=true,ShowInTaskbar=false,UseLayoutRounding=true};
         bubble.SetResourceReference(Window.FontFamilyProperty,"FontSans");bubble.FontSize=Theme.SizeBody;
@@ -107,12 +107,12 @@ partial class Desktop {
         // the destination validate the whole request before submitting it.
         draft=new TextBox{Background=Brushes.Transparent,BorderThickness=Theme.NoBorder,Padding=Theme.NoBorder,
             TextWrapping=TextWrapping.Wrap,MaxHeight=Theme.DraftMax,AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
-        System.Windows.Automation.AutomationProperties.SetName(draft,"Ask Jump Master");
+        System.Windows.Automation.AutomationProperties.SetName(draft,"Ask Skyfall");
         System.Windows.Automation.AutomationProperties.SetHelpText(draft,"Enter sends. Shift + Enter starts a new line.");
         draft.PreviewKeyDown+=PointByNumber;
         draft.PreviewKeyDown+=ReviewPrivateDraft;
         draft.PreviewKeyDown+=RecallKey;
-        watermark=Ui.Text("Ask Jump Master",Theme.Body,Token.InkFaint);watermark.Margin=Theme.CaretNudge;watermark.IsHitTestVisible=false;
+        watermark=Ui.Text("Ask Skyfall",Theme.Body,Token.InkFaint);watermark.Margin=Theme.CaretNudge;watermark.IsHitTestVisible=false;
         input.Children.Add(draft);input.Children.Add(watermark);
         // Validation belongs to this draft. The task that is already
         // running can still produce a reply or a real error of its own.
@@ -146,7 +146,7 @@ partial class Desktop {
         options.Children.Add(facts);
         caption=Ui.Text("Ready",Theme.Small,Token.InkSoft);caption.MaxWidth=Theme.CompanionWidth/3;
         facts.Children.Add(caption);
-        actionMode=Ui.Plain("Dry run","Choose how Jump Master helps",ChooseMode);actionMode.Padding=Theme.NoBorder;
+        actionMode=Ui.Plain("Dry run","Choose how Skyfall helps",ChooseMode);actionMode.Padding=Theme.NoBorder;
         target=Ui.Plain("Screen","Choose the app to share",ChooseTarget);target.Padding=Theme.NoBorder;target.MaxWidth=Theme.CompanionWidth/3;
         facts.Children.Add(Sep());facts.Children.Add(actionMode);facts.Children.Add(Sep());facts.Children.Add(target);
         foreach(var b in new[]{actionMode,target})b.FontSize=Theme.SizeSmall;
@@ -566,7 +566,7 @@ partial class Desktop {
         actionMode.IsEnabled=target.IsEnabled=!Busy && !paused && !Demo;
         result.Text=lastError!=""?lastError:response;openReply.Visibility=Show(result.Text.Length>0);
         System.Windows.Automation.AutomationProperties.SetHelpText(openReply,result.Text);
-        watermark.Text=Busy?"Change the task":finished?"Ask a follow-up":"Ask Jump Master";
+        watermark.Text=Busy?"Change the task":finished?"Ask a follow-up":"Ask Skyfall";
         if(recording)Ui.Paint(listen,Control.BackgroundProperty,Token.Line);else listen.Background=Brushes.Transparent;
         // One voice button: Live when a Live key is saved, the microphone for dictation otherwise.
         listen.Visibility=Show(!LiveReady || recording);

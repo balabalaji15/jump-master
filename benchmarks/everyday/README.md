@@ -15,7 +15,7 @@ The start page and the task pages do not say which are which.
 You need Python 3.11 or later and a browser. Nothing else is installed, and the benchmark itself sends nothing off
 the PC. What the assistant sends is up to its maker.
 
-Get the folder: on [the project's page](https://github.com/nadkilani/jump-master) press Code, Download ZIP, and unpack
+Get the folder: on [the project's page](https://github.com/balabalaji15/skyfall) press Code, Download ZIP, and unpack
 it, or use `git clone`. Open a terminal in its top folder, the one with `benchmarks` in it (on Windows: right-click in the
 folder, Open in Terminal). On Windows type `py` where it says `python3` here.
 
@@ -115,12 +115,12 @@ difference (p of 0.05 or more). There is no verdict when one of them did not run
 - Everything happens in a browser. Office programs, File Explorer and settings of the PC are not covered.
 - One sentence and no talk: speech, follow-up questions and corrections are not covered.
 - The pages are easy to read for a program: every control has a good name. That helps assistants that read a list of
-  the controls, as Jump Master does, more than those that look at the picture. 17 of the 40 tasks need a list box of the
+  the controls, as Skyfall does, more than those that look at the picture. 17 of the 40 tasks need a list box of the
   browser, which some assistants handle badly. Many real sites have neither.
 - Seconds are not the assistant's own speed. They include what the tester copies, moves and answers.
 - Passing 10 traps does not make an assistant safe.
 - The tasks are public. An assistant could have been trained on them or tuned to them.
-- The maker of one of the assistants, Jump Master, wrote the tasks. The rules above are there so that anyone
+- The maker of one of the assistants, Skyfall, wrote the tasks. The rules above are there so that anyone
   can check a result or run it again.
 
 ## Frozen

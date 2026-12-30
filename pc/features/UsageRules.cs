@@ -9,7 +9,7 @@ using System.Globalization;
 // Counts only: requests, token counts, screenshots and seconds. No task text,
 // prompt, reply or screenshot is ever given to this class.
 //
-// Honesty: a request is counted when it starts (Jump Master's own count). Tokens
+// Honesty: a request is counted when it starts (Skyfall's own count). Tokens
 // are the model service's own counts and are added only for a request whose
 // service reported them; the rest is said as not known, never as 0. Each
 // request has a unique id from the worker; an event seen twice is counted once.
@@ -233,7 +233,7 @@ class UsageMeter {
             decimal left=UsdLeft;
             if(left<=Math.Max(0.01m,UsdLimit/5m))parts.Add("after "+FormatUsdLimit(left)+" USD more");
         }
-        return parts.Count==0?null:"Jump Master pauses "+String.Join(" or ",parts)+".";
+        return parts.Count==0?null:"Skyfall pauses "+String.Join(" or ",parts)+".";
     }
     public string PauseText(){
         if(Paused=="requests")return "Paused at your limit of "+Count(RequestAllowance,"model request","model requests")+".";

@@ -1,7 +1,7 @@
 """Windows practice checks with the packaged worker and a disposable WPF app.
 
 No user-selected target, network model, real microphone or foreground input.
-Run: python pc/bench_practice.py dist/JumpMaster --rounds 20 --compare
+Run: python pc/bench_practice.py dist/Skyfall --rounds 20 --compare
 """
 import argparse
 import asyncio
@@ -57,7 +57,7 @@ async def one(runtime, warm, window, changes, case):
     name, command, approve, expected = case
     target = identity(window.pid)
     request = dict(approved=True, vendor="controls", model="controls", desktop=True,
-                   app="JumpMasterPractice", identity=target, task=command,
+                   app="SkyfallPractice", identity=target, task=command,
                    mode="guide" if name == "guide" else "background")
     env = {k: v for k, v in os.environ.items()
            if not k.startswith("FREEFALL_") and not k.endswith("_API_KEY")}
@@ -114,7 +114,7 @@ async def run(args):
     results = []
     with tempfile.TemporaryDirectory() as scratch:
         window = await asyncio.create_subprocess_exec(
-            str(stage / "JumpMasterPractice.exe"), "--check", cwd=scratch,
+            str(stage / "SkyfallPractice.exe"), "--check", cwd=scratch,
             stdout=asyncio.subprocess.PIPE, creationflags=subprocess.CREATE_NO_WINDOW)
         changes = []
         reader = None

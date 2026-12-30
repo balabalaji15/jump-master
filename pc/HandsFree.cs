@@ -79,7 +79,7 @@ partial class Desktop {
             bool on=Busy || stream!=null;
             Ui.Paint(liveDot,System.Windows.Shapes.Shape.FillProperty,on?Token.Signal:Token.InkFaint);
             Ui.Paint(caption,TextBlock.ForegroundProperty,on?Token.Signal:Token.InkSoft);
-            watermark.Text=Ui.Facts("Say “Jump Master” before each request",Current);
+            watermark.Text=Ui.Facts("Say “Skyfall” before each request",Current);
             listen.IsEnabled=false;
         }else{
             if(disconnected && !Busy && !recording && !paused)Caption("Disconnected");
@@ -92,12 +92,12 @@ partial class Desktop {
         if(Scope.SelectedIndex<0){Add("Voice","Choose what to share before starting hands-free.");return;}
         if(cfg.Vendor<5 && String.IsNullOrWhiteSpace(cfg.Keys[cfg.Vendor])){Add("Voice","Add the model key in Settings first.");return;}
         string id=identities[Scope.SelectedIndex];
-        string details="Windows recognizes speech locally. While you speak, Jump Master can look up control names locally in the selected window. No audio is sent to the provider. Say “Jump Master” first. "+
+        string details="Windows recognizes speech locally. While you speak, Skyfall can look up control names locally in the selected window. No audio is sent to the provider. Say “Skyfall” first. "+
             "Until you end the session, "+Current+" ("+cfg.Models[cfg.Vendor]+") will receive each accepted request, what you share ("+
             Scope.SelectedItem.ToString().Replace("   ·   "," · ")+" now), recent conversation and any saved instructions. "+
             (cfg.Vendor==7?"Local commands stay on this PC.":"Provider usage charges may apply.")+
             " Requests run in the mode chosen in the companion."+
-            (LiveReady?" Saying “Jump Master” starts live voice with "+LiveName+" instead.":"")+
+            (LiveReady?" Saying “Skyfall” starts live voice with "+LiveName+" instead.":"")+
             " Mute stops the microphone. End stops the session.";
         string also;
         try{also=LiveAlsoSent((string)Scope.SelectedItem,id);}catch(Exception e){Add("Voice",e.Message);return;}
@@ -144,7 +144,7 @@ partial class Desktop {
         // unrelated conversation can still match without a wake phrase.
         engine.LoadGrammar(new DictationGrammar());
         var addressed=new GrammarBuilder { Culture=engine.RecognizerInfo.Culture };
-        addressed.Append("Jump Master");
+        addressed.Append("Skyfall");
         addressed.AppendDictation();
         engine.LoadGrammar(new Grammar(addressed));
     }
@@ -185,12 +185,12 @@ partial class Desktop {
         using(var meter=new Playback())meter.Active();
         int missed=0, falseStarts=0;
         var clips=new[]{
-            Tuple.Create("Jump Master scroll down.",false,true),
-            Tuple.Create("Jump Master scroll up.",false,true),
+            Tuple.Create("Skyfall scroll down.",false,true),
+            Tuple.Create("Skyfall scroll up.",false,true),
             Tuple.Create("Please delete that draft.",false,false),
             Tuple.Create("Free fall scroll down.",false,false),
-            Tuple.Create("She said jump master scroll down.",false,false),
-            Tuple.Create("Jump Master scroll down.",true,false)
+            Tuple.Create("She said skyfall scroll down.",false,false),
+            Tuple.Create("Skyfall scroll down.",true,false)
         };
         using(var synth=new System.Speech.Synthesis.SpeechSynthesizer())
         using(var engine=new SpeechRecognitionEngine(SpeechRecognitionEngine.InstalledRecognizers().First(r=>r.Culture.TwoLetterISOLanguageName=="en"))){
@@ -215,17 +215,17 @@ partial class Desktop {
         // The old wake word and half of the new one are unrelated speech now.
         if(Classify("Freefall scroll up",1,false,out ignored)!=Address.Unrelated ||
            Classify("Jump scroll up",1,false,out ignored)!=Address.Unrelated ||
-           Classify("Jump Master approve",1,false,out ignored)!=Address.Directed ||
-           Classify("Jump Master stop",1,true,out ignored)!=Address.Stop ||
-           Classify("Jump Master mute",1,true,out ignored)!=Address.Mute)throw new Exception("Control routing failed.");
-        await Hear("Jump Master mute",1);
+           Classify("Skyfall approve",1,false,out ignored)!=Address.Directed ||
+           Classify("Skyfall stop",1,true,out ignored)!=Address.Stop ||
+           Classify("Skyfall mute",1,true,out ignored)!=Address.Mute)throw new Exception("Control routing failed.");
+        await Hear("Skyfall mute",1);
         if(!muted || stream!=null)throw new Exception("Mute failed.");
-        await Hear("Jump Master scroll up",1);
+        await Hear("Skyfall scroll up",1);
         if(Busy || Prompt.Text!="")throw new Exception("Muted work accepted.");
         Prompt.Text="scroll down";await Run();
         if(!muted || !finished || failed)throw new Exception("Muted typed request failed.");
         muted=false;
-        await Hear("Jump Master stop",1);
+        await Hear("Skyfall stop",1);
         if(live || stream!=null)throw new Exception("End failed.");
         System.IO.File.WriteAllText("live-check.txt","Missed "+missed+" of 2, false activations "+falseStarts+" of 4");
         live=true;disconnected=false;await CheckPreview();Disconnect("");
@@ -258,7 +258,7 @@ partial class Desktop {
             case Heard.Mute: ToggleMute();return;
             case Heard.End: Disconnect("");return;
             case Heard.Ask:
-                response="Please repeat your request after “Jump Master”, or type it here.";
+                response="Please repeat your request after “Skyfall”, or type it here.";
                 Expand(true);return;
             case Heard.Answer: liveAnswer(request);return;
             case Heard.Submit:

@@ -170,7 +170,7 @@ partial class Desktop {
             if(Status!=null && !Busy && !liveOn)Status.Text="Creating your workbook, slides and email draft";
         }else{
             if(Status!=null && !Busy && !liveOn)Status.Text=Ui.Facts(label,"Nothing shared");
-            Add("Jump Master",label+" in "+text);
+            Add("Skyfall",label+" in "+text);
         }
     }
 
@@ -192,7 +192,7 @@ partial class Desktop {
         SetUpdateButtons(false);
         ReportUpdate(view,"Saving","Creating your workbook, slides and email draft.",false);
         try{
-            string parent=deskOutFolder??JumpMasterDocuments();
+            string parent=deskOutFolder??SkyfallDocuments();
             string folder=await Task.Run(delegate{
                 if(source==null)source=UpdateInput.Load(path);
                 return UpdateFiles.Save(parent,title,source);

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 
-// Talking skills: habits the person turns on for working with Jump Master in
+// Talking skills: habits the person turns on for working with Skyfall in
 // conversation. They reach the worker as request field "skills"
 // (pc/freefall_pc/features/skills.py), which adds them to the brain's memory
 // text for the planner and Live voice. They guide wording only: they never

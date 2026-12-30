@@ -1,6 +1,6 @@
 // Whether a desk's page is a site's check that a person is there (pc/DESKS.md). Read from the page
 // by code, not asked of the model: how the site answered, the words on a short page, and the frames
-// that the known check services put on it. Jump Master never answers such a check, never sends it
+// that the known check services put on it. Skyfall never answers such a check, never sends it
 // anywhere and never makes the browser look like another. It stops the desk and calls the person.
 using System;
 using System.Diagnostics;

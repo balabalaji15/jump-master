@@ -58,7 +58,7 @@ def test_it_is_not_sent_to_an_app_the_person_switched_to(monkeypatch):
 
 @pytest.mark.parametrize("between", [None, "calc"])
 def test_it_waits_a_moment_for_the_app_to_come_back(monkeypatch, between):
-    # None: Jump Master's own window, which the client does not name.
+    # None: Skyfall's own window, which the client does not name.
     _, sent, status = press_enter(monkeypatch, "notepad", during=between, then="notepad")
     assert sent == ["notepad"] and status == "press enter (ok)"
 

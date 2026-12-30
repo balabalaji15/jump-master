@@ -1,7 +1,7 @@
 //! A desk: an agent's own browser instead of the person's screen.
 //!
 //! `--desk ws://127.0.0.1:PORT/devtools/browser/ID` binds the session to a
-//! browser the Jump Master app started for it: Microsoft Edge with its own
+//! browser the Skyfall app started for it: Microsoft Edge with its own
 //! profile folder and no window, reached over the DevTools protocol on the
 //! loopback address. The session runs as a Background session bound to that
 //! one browser, so the rules of a bound app hold: frames show only its page,
@@ -65,7 +65,7 @@ const PERSON_WAIT: Duration = Duration::from_millis(2500);
 // How long after a choice in a list box the page is asked whether the box still shows it.
 const CHOICE_HOLDS: Duration = Duration::from_millis(150);
 const MASK_PAD: f64 = 4.0;
-const WORLD_NAME: &str = "jump-master-desk";
+const WORLD_NAME: &str = "skyfall-desk";
 
 /// `ws://127.0.0.1:PORT/devtools/browser/ID`, and nothing else: a desk is a
 /// browser on this computer. Returns the socket address.

@@ -66,7 +66,7 @@ def check_routine(value, req):
             raise ValueError("A routine cannot type that word. It types one plain word that is not private or risky.") from exc
         raise ValueError("This routine could not be read. Save it again.") from exc
     if any(step.action == "plan" for step in routine.steps):
-        raise ValueError("This routine has a step Jump Master cannot repeat. Save it again.")
+        raise ValueError("This routine has a step Skyfall cannot repeat. Save it again.")
     if req.get("mode") not in ("background", "dry-run"):
         raise ValueError("Run a routine in Background or as a dry run.")
     if req.get("vendor") == "fake" or not req.get("app"):
@@ -130,7 +130,7 @@ def told(why):
     from freefall.live import agent as live  # imported by a Live session only: it is slow to load
 
     if why.startswith("busy"):
-        return "Jump Master is busy with something else"
+        return "Skyfall is busy with something else"
     return {
         live.BARGED_IN: "you asked for something else",
         live.HEARD_STOP: "you said stop",
@@ -278,7 +278,7 @@ def readable(step, request=None):
     if step["action"] == "type":
         word = f"word {step.get('word')} of the task" if request is None else f'"{request.split()[step["word"] - 1]}"'
         return " ".join(filter(None, ["Type", word, "into", role, label]))
-    return "A step Jump Master cannot repeat"
+    return "A step Skyfall cannot repeat"
 
 
 @hooks.on_brain_message("task.updated")

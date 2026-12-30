@@ -1,5 +1,5 @@
 # Build a standalone offline workspace from the packaged Python runtime.
-param([string]$SourceName="JumpMaster",[string]$BuildName="JumpMaster-Workspace")
+param([string]$SourceName="Skyfall",[string]$BuildName="Skyfall-Workspace")
 $ErrorActionPreference="Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 foreach($name in @($SourceName,$BuildName)){
@@ -16,7 +16,7 @@ Copy-Item "$source\LICENSE.txt" -Destination $out
 Copy-Item pc/WORKSPACE.md -Destination "$out\START-HERE.txt"
 & "$PSScriptRoot\ui.ps1" -BuildName $BuildName -WorkspacePreview
 $evidence=New-Item -ItemType Directory "$PWD\.tools\preview-$([guid]::NewGuid().ToString('N'))"
-$check=Start-Process "$out\JumpMasterPreview.exe" -ArgumentList '--check' -WorkingDirectory $evidence.FullName -WindowStyle Hidden -PassThru
+$check=Start-Process "$out\SkyfallPreview.exe" -ArgumentList '--check' -WorkingDirectory $evidence.FullName -WindowStyle Hidden -PassThru
 if(!$check.WaitForExit(60000)){$check.Kill();throw "Preview timed out. See $evidence"}
 if($check.ExitCode -ne 0 -or (Get-Content "$evidence\preview.log" -Raw) -ne 'Passed'){throw "Preview failed. See $evidence"}
 Write-Host "Walkthrough passed. See $evidence"

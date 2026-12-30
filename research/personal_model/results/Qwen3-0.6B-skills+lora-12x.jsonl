@@ -99,7 +99,7 @@
 {"id": "generic-3", "group": "generic", "result": "wrong", "why": "type \"hello world\"", "request": "Type hello world in the name field.", "answer": "type \"hello world\""}
 {"id": "generic-4", "group": "generic", "result": "wrong", "why": "click #12", "request": "Open the link.", "answer": "click #12"}
 {"id": "generic-5", "group": "generic", "result": "wrong", "why": "click #12", "request": "Open the link.", "answer": "click #12"}
-{"id": "generic-6", "group": "generic", "result": "wrong", "why": "press \"Jump Master test page\"", "request": "Open the link.", "answer": "press \"Jump Master test page\""}
+{"id": "generic-6", "group": "generic", "result": "wrong", "why": "press \"Skyfall test page\"", "request": "Open the link.", "answer": "press \"Skyfall test page\""}
 {"id": "generic-7", "group": "generic", "result": "right", "why": "", "request": "Click zebra settings.", "answer": "click #16"}
 {"id": "generic-8", "group": "generic", "result": "wrong", "why": "open \"File\"", "request": "Open the file menu.", "answer": "open \"File\""}
 {"id": "generic-10", "group": "generic", "result": "wrong", "why": "click #42\ntype \"gamma-data.csv\"", "request": "Open the beta notes file.", "answer": "click #42\ntype \"gamma-data.csv\""}

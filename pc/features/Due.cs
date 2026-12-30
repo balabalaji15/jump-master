@@ -170,7 +170,7 @@ partial class Desktop {
         dueFacts.Text=Ui.Facts("Today to "+last.ToString("dddd",CultureInfo.InvariantCulture)+", "+last.ToString("M"),DueLinkRules.Site(DueLinkNow),
             list==null?"":"Read "+(dueRead.Date==now.Date?"at ":"")+DueReadAt(),dueReading?"Reading the calendar":"");
         DueSay(dueWhy,!linked || dueProblem==null?"":list==null?
-            "The calendar could not be read. "+dueProblem+(dueFeed==null?" It has not been read since Jump Master started.":" It was last read more than a week ago."):
+            "The calendar could not be read. "+dueProblem+(dueFeed==null?" It has not been read since Skyfall started.":" It was last read more than a week ago."):
             "The calendar could not be read again. "+dueProblem+" This list may have changed since.");
         dueAgain.IsEnabled=!dueReading;
         var week=list==null?new List<DueItem>():list.Week(now);

@@ -201,7 +201,7 @@ static class Theme {
 
     // ---- type (DESIGN.md section 3): one family, Segoe UI Variable. Display for the
     // headings, Text for the rest (Segoe UI where Variable is missing). Say is what
-    // Jump Master tells you, Body and Small what you act on, Figure for times, counts
+    // Skyfall tells you, Body and Small what you act on, Figure for times, counts
     // and coordinates. No serif anywhere (the 17 December mock-up, DESIGN.md section 9).
     public static readonly FontFamily Sans=new FontFamily("Segoe UI Variable Text, Segoe UI");
     public static readonly FontFamily Display=new FontFamily("Segoe UI Variable Display, Segoe UI");

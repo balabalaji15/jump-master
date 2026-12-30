@@ -76,7 +76,7 @@ static class Program {
             // Other tasks.
             "Open Notepad and write a shopping list","Where do I change the margins?","how do I train new staff to use this on Friday","train new staff to use the till on Friday",
             "play some music","what time is it in Lisbon","turn on dark mode","create an update from a file","she said hotel in Lisbon 12 to 15 February",
-            "don't find a hotel in Lisbon on Friday","Jump Master: hotel in Lisbon on Friday","hotels in general are good","move the window to the right");
+            "don't find a hotel in Lisbon on Friday","Skyfall: hotel in Lisbon on Friday","hotels in general are good","move the window to the right");
         Expect(WebSearchRules.Match("hotel in Lisbon on Friday "+new string('a',300),null)==WebSearchFit.No,"a long text is not a sentence to search");
         Expect(WebSearchRules.Match("compare Trello and Asana pricing",null)==WebSearchFit.Maybe,"an app that is not open is a product like any other");
         // Checked on every key: a long, awkward text must not hold the task box.

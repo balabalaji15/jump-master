@@ -28,7 +28,7 @@ import time
 import wave
 
 root = Path(__file__).resolve().parents[1]
-STAGE = root / "dist" / os.getenv("PC_STAGE", "JumpMaster")  # verify.ps1 sets an absolute path
+STAGE = root / "dist" / os.getenv("PC_STAGE", "Skyfall")  # verify.ps1 sets an absolute path
 CLIPS = root / "benchmarks" / "live-gemini"
 RATE = 24000
 CHUNK = RATE * 2 * 40 // 1000  # 40 ms of PCM16 mono, as the app sends

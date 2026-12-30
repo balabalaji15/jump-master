@@ -48,7 +48,7 @@ partial class Desktop {
                 Add("Issue","Stopped. Check Excel for a partial copy. The source was left unchanged.");
             }else{
                 string message=await result.Task;
-                Add(message.StartsWith("Created ")? "Jump Master":"Issue",message);
+                Add(message.StartsWith("Created ")? "Skyfall":"Issue",message);
             }
             Status.Text="Local commands";
         }finally{chartCancel=null;reviewing=false;UpdateFloat();}
@@ -86,7 +86,7 @@ partial class Desktop {
         return copy;
     }
     static string ChartWorkbook(string identity,CancellationToken token){
-        const string wrong="Choose the running Excel app with your selection. If several instances are open, Jump Master needs the active one.";
+        const string wrong="Choose the running Excel app with your selection. If several instances are open, Skyfall needs the active one.";
         dynamic excel=Marshal.GetActiveObject("Excel.Application");
         if(!excel.Visible || !excel.Ready || excel.ActiveWindow==null)return wrong;
         int pid=Overlay.ProcessOf(new IntPtr((int)excel.ActiveWindow.Hwnd));

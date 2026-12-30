@@ -162,7 +162,7 @@ partial class Desktop {
             }
             string topic=title.Text.Trim();
             if(topic=="")topic=loadedFromExcel!=null?"Excel update":"Pasted table";
-            string parent=deskOutFolder??JumpMasterDocuments();
+            string parent=deskOutFolder??SkyfallDocuments();
             saving=true;
             syncControls();
             problem.Text="Saving the workbook, slides and email draft.";
@@ -259,7 +259,7 @@ partial class Desktop {
                 table.Rows.Count!=1 || table.Rows[0].Item!="Website" || table.Rows[0].Cells[0]!="92%" ||
                 table.Rows[0].Outcome!="Pasted from a table" ||
                 !File.Exists(Path.Combine(folder,"Update.xlsx")) || !File.Exists(Path.Combine(folder,"Update.pptx")) ||
-                !draft.Contains("Website") || !draft.Contains("92%") || draft.Contains("Jump Master finished"))
+                !draft.Contains("Website") || !draft.Contains("92%") || draft.Contains("Skyfall finished"))
                 throw new InvalidOperationException("Incomplete update from pasted cells");
 
             string withNotes="Team"+"\t"+"Progress"+"\t"+"Source"+"\t"+"Notes"+"\r\n"+

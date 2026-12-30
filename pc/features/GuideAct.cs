@@ -18,7 +18,7 @@ using System.Windows.Threading;
 // on a fresh screen, so a moved window or an old pointer does not).
 //
 // A short follow-up in Guide ("turn that on", "enable it", "turn on dark mode") is
-// read here (GuideActRules). Several controls that fit: Jump Master asks which one, as a
+// read here (GuideActRules). Several controls that fit: Skyfall asks which one, as a
 // reply, and starts nothing. Otherwise the follow-up becomes one Background task in
 // the same app, through the normal approval dialog: the task text names the one step.
 // Guide itself never acts. The worker checks the control again on a fresh screen,
@@ -37,7 +37,7 @@ partial class Desktop {
 
     Button ReviewStepButton(){
         return Ui.Secondary("Review step","Review one action before allowing it",async delegate{
-            if(!String.IsNullOrWhiteSpace(Prompt.Text)){Add("Jump Master","Finish or clear your draft before reviewing the step.");return;}
+            if(!String.IsNullOrWhiteSpace(Prompt.Text)){Add("Skyfall","Finish or clear your draft before reviewing the step.");return;}
             await Run(reviewPointer:true);
         });
     }
@@ -102,7 +102,7 @@ partial class Desktop {
             var t=guideActRun;
             if(t==null)return null;
             string step=guideActWant=="press"?"press "+t.Role+" "+t.Name+" once":"turn "+guideActWant+" "+t.Role+" "+t.Name;
-            return "One step that Guide pointed at: "+step+". Jump Master first checks it on a fresh screen and changes nothing if it moved or is already "+
+            return "One step that Guide pointed at: "+step+". Skyfall first checks it on a fresh screen and changes nothing if it moved or is already "+
                 (guideActWant=="press"?"gone":guideActWant)+". Then it goes back to Guide.";
         });
         // Declined, or stopped before it began: back to Guide, nothing kept.
@@ -179,7 +179,7 @@ partial class Desktop {
         if(ask==null)return null;
         GuideTarget chosen;string want;
         var say=GuideActRules.Resolve(guideTargets,ask,out chosen,out want);
-        if(say!=null){Add("Jump Master",say);plan.Task="";return null;}
+        if(say!=null){Add("Skyfall",say);plan.Task="";return null;}
         if(chosen==null)return null;
         var expired=GuideActRules.Expired(chosen,plan.Identity??"",GuideAlive(chosen.Identity),GuideWindow(chosen.Identity),DateTime.UtcNow);
         if(expired!=null){ForgetGuideTargets();return expired;}
@@ -210,14 +210,14 @@ partial class Desktop {
         if(problem==null || guideActRun!=null || guideTargets.Count!=0 || mode!=0)throw new Exception("A closed app's pointer was used: "+problem);
         // A live one becomes one Background step with the exact text the worker requires.
         string self=Process.GetCurrentProcess().Id+"-"+Process.GetCurrentProcess().StartTime.ToFileTimeUtc();
-        var here=new GuideTarget{Name="Dark mode",Role="checkbox",AutomationId="DarkMode",State="off",Identity=self,App="JumpMaster",
+        var here=new GuideTarget{Name="Dark mode",Role="checkbox",AutomationId="DarkMode",State="off",Identity=self,App="Skyfall",
             Rect=new[]{20,30,60,16},Frame=new[]{128,96},Region=new double[]{100,80,640,480},Window=GuideWindow(self),At=DateTime.UtcNow};
         guideTargets.Add(here);
         ShowGuideTargets();
         if(reviewGuideStep.Visibility!=Visibility.Visible)throw new Exception("Missing review action");
-        var local=new RunPlan{Task="Press it",Mode=1,Vendor=7,App="JumpMaster",Identity=self};
+        var local=new RunPlan{Task="Press it",Mode=1,Vendor=7,App="Skyfall",Identity=self};
         if(GuideFollowUp(local)!=null || guideActRun!=null)throw new Exception("A local prompt started a step without the card");
-        plan=new RunPlan{Task="Turn that on.",Mode=1,Vendor=1,App="JumpMaster",Identity=self};
+        plan=new RunPlan{Task="Turn that on.",Mode=1,Vendor=1,App="Skyfall",Identity=self};
         problem=GuideFollowUp(plan);
         if(problem!=null || guideActRun!=here || plan.Mode!=2 || mode!=2 || plan.Task!="Turn on checkbox \""+here.Name+"\"")
             throw new Exception("The follow-up did not become one step: "+problem+" "+plan.Task);

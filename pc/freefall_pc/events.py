@@ -18,7 +18,7 @@ _lock = threading.Lock()
 # the app shows as its own words: steps, points and reports quote commands and
 # text verbatim, and the person's own words are never changed.
 _OLD_NAME = re.compile(r"\bFreefall(?: PC)?\b")
-APP_NAME = "Jump Master"
+APP_NAME = "Skyfall"
 PROSE = frozenset((
     "reply", "summary", "error", "stopped", "done", "question", "paused",
     "usage_limit", "frames_held", "guide_act", "time_left", "completed",

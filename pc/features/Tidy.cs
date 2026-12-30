@@ -82,7 +82,7 @@ partial class Desktop {
                 if(TidyRules.Project(root)){problem="Your "+ask.Place+" folder holds a project, whose files belong together. Nothing was moved.";return null;}
                 return TidyRules.Plan(ask,root,DateTime.Now,TidyTaken);
             });
-        }catch(UnauthorizedAccessException){problem="Windows does not let Jump Master read your "+ask.Place+" folder.";}
+        }catch(UnauthorizedAccessException){problem="Windows does not let Skyfall read your "+ask.Place+" folder.";}
         catch(Exception){problem="Your "+ask.Place+" folder could not be read.";}
         finally{tidyBusy=false;}
         if(closing)return;
@@ -175,7 +175,7 @@ partial class Desktop {
         if(tidyWindow==null || tidyPlan!=plan)return;
         TidyCount();
         tidySaid.Text=TidyRules.Done(plan,Math.Abs(plan.Files.Count(f=>f.Moved!=null)-before),undo)+
-            (problem==null?"":" It stopped early: "+problem)+(undo || plan.Files.All(f=>f.Moved==null)?"":" Undo works until you quit Jump Master.");
+            (problem==null?"":" It stopped early: "+problem)+(undo || plan.Files.All(f=>f.Moved==null)?"":" Undo works until you quit Skyfall.");
     }
 
     // ---- self-test: a folder of its own in the temporary folder

@@ -30,7 +30,7 @@ partial class Desktop {
         pane.Children.Add(Ui.FactLine("Step "+(position+1)+" of "+count+"   /   "+BindingName(step)));
         var label=Ui.Text(step.Label,Theme.SayLarge,Token.Ink);
         label.Margin=Theme.NoteGap;label.TextWrapping=TextWrapping.Wrap;pane.Children.Add(label);
-        pane.Children.Add(Ui.Note(previous?"Previous instruction. You already confirmed this step. The app may have changed.":"Use the "+step.Role+" yourself, then confirm to continue. Jump Master only points. Move this window if it covers the app."));
+        pane.Children.Add(Ui.Note(previous?"Previous instruction. You already confirmed this step. The app may have changed.":"Use the "+step.Role+" yourself, then confirm to continue. Skyfall only points. Move this window if it covers the app."));
         var bar=new WrapPanel{Margin=Theme.Above};
         pane.Children.Add(bar);
         if(position>0)bar.Children.Add(Ui.Plain("Back","Show the previous step",delegate{result=2;page.Close();}));

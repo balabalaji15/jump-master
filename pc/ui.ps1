@@ -1,6 +1,6 @@
-param([string]$BuildName="JumpMaster",[switch]$WorkspacePreview,[switch]$DesktopPreview)
+param([string]$BuildName="Skyfall",[switch]$WorkspacePreview,[switch]$DesktopPreview)
 $ErrorActionPreference="Stop"
-if($DesktopPreview -and ($WorkspacePreview -or $BuildName -eq "JumpMaster" -or $BuildName -notmatch '^[a-zA-Z0-9_-]+$')){
+if($DesktopPreview -and ($WorkspacePreview -or $BuildName -eq "Skyfall" -or $BuildName -notmatch '^[a-zA-Z0-9_-]+$')){
     throw "Choose a separate build name for the desktop preview."
 }
 Set-Location (Join-Path $PSScriptRoot "..")
@@ -20,7 +20,7 @@ if($WorkspacePreview){
 python pc/bind.py pc/Main.xaml .tools/Bind.cs
 if($LASTEXITCODE){throw "Could not generate bindings"}
 # File properties and the MSI share the release number in pc/VERSION (refs #54).
-$product=if($WorkspacePreview -or $DesktopPreview){"Jump Master Preview"}else{"Jump Master"}
+$product=if($WorkspacePreview -or $DesktopPreview){"Skyfall Preview"}else{"Skyfall"}
 $version=(Get-Content pc/VERSION -Raw).Trim()
 if($version -notmatch '^\d+\.\d+\.\d+$'){throw 'Expected major.minor.patch in pc/VERSION'}
 Set-Content .tools/Version.cs @"
@@ -46,20 +46,20 @@ $file=[IO.File]::Create("$PWD\.tools\app.ico")
 $ico.Save($file);$file.Close();$ico.Dispose();$g.Dispose();$img.Dispose()
 if(!$WorkspacePreview){
 # The practice window is its own small program (pc/Practice.cs and pc/Practice.xaml), in the app's colours and sizes (pc/Theme.cs).
-& "$fx\csc.exe" /nologo /target:winexe /optimize+ /platform:x64 /codepage:65001 /win32icon:.tools\app.ico /resource:pc\Practice.xaml,Practice.xaml "/out:$stage\JumpMasterPractice.exe" /r:System.Xaml.dll "/r:$wpf\PresentationCore.dll" "/r:$wpf\PresentationFramework.dll" "/r:$wpf\WindowsBase.dll" pc\Practice.cs pc\Theme.cs
+& "$fx\csc.exe" /nologo /target:winexe /optimize+ /platform:x64 /codepage:65001 /win32icon:.tools\app.ico /resource:pc\Practice.xaml,Practice.xaml "/out:$stage\SkyfallPractice.exe" /r:System.Xaml.dll "/r:$wpf\PresentationCore.dll" "/r:$wpf\PresentationFramework.dll" "/r:$wpf\WindowsBase.dll" pc\Practice.cs pc\Theme.cs
 if($LASTEXITCODE){throw "Practice build failed"}
 }
 # Every .cs under pc except the compile-check projects and the practice window.
 $sources=@(Get-ChildItem pc -Recurse -Filter *.cs | Where-Object { $_.FullName -notlike "*\pc\check\*" -and $_.FullName -notlike "*\pc\Practice.cs" } | ForEach-Object { $_.FullName })
 $flags=@("/define:STANDARD")
-$output="JumpMaster.exe"
+$output="Skyfall.exe"
 if($DesktopPreview){
     $flags+=@("/define:DESKTOP_PREVIEW")
-    $output="JumpMasterDesktopPreview.exe"
+    $output="SkyfallDesktopPreview.exe"
 }
 if($WorkspacePreview){
     $flags+=@("/define:WORKSPACE_PREVIEW","/main:WorkspacePreview")
-    $output="JumpMasterPreview.exe"
+    $output="SkyfallPreview.exe"
 }
 & "$fx\csc.exe" @flags /nologo /target:winexe /optimize+ /platform:x64 /codepage:65001 /win32icon:.tools\app.ico /resource:pc\Main.xaml,Main.xaml "/out:$stage\$output" /r:System.Xaml.dll /r:System.Security.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/r:$wpf\PresentationCore.dll" "/r:$wpf\PresentationFramework.dll" "/r:$wpf\WindowsBase.dll" "/r:$wpf\System.Speech.dll" "/r:$wpf\UIAutomationTypes.dll" "/r:$wpf\UIAutomationProvider.dll" "/r:$wpf\UIAutomationClient.dll" @sources .tools\Bind.cs .tools\Version.cs
 if($LASTEXITCODE){throw "Desktop build failed"}

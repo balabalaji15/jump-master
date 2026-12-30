@@ -1424,7 +1424,7 @@ def build_parser() -> argparse.ArgumentParser:
     mr = msub.add_parser("remove", help="forget one memory section")
     mr.add_argument("section")
     msub.add_parser("clear", help="forget every memory section")
-    mc = msub.add_parser("chats", help="show the saved chats that guide Jump Master's reply style")
+    mc = msub.add_parser("chats", help="show the saved chats that guide Skyfall's reply style")
     mc.add_argument("--limit", type=int, default=20, help="how many recent entries to show (default 20)")
     mc.add_argument("--clear", action="store_true", help="forget every saved chat entry")
     memory.set_defaults(func=cmd_memory)
@@ -1473,10 +1473,10 @@ def cmd_memory(args) -> int:
                     return 0
                 entries = chats.recent(args.limit)
                 if not entries:
-                    print('no saved chats yet: they are kept during Jump Master tasks')
+                    print('no saved chats yet: they are kept during Skyfall tasks')
                 for entry in entries:
                     when = datetime.fromtimestamp(entry.ts).strftime("%Y-%m-%d %H:%M:%S")
-                    who = "User" if entry.role == "user" else "Jump Master"
+                    who = "User" if entry.role == "user" else "Skyfall"
                     source = f" ({entry.source})" if entry.source else ""
                     print(f"{when} {who}{source}: {entry.text}")
                 print(f"({len(entries)} newest saved chat entries in {chats.root})")

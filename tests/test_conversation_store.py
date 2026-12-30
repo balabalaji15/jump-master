@@ -216,7 +216,7 @@ def test_cli_lists_saved_chats_and_clears_them(cli):
     code, out, _ = run("chats", "--limit", "2")
     assert code == 0
     assert "User (task): Use short replies" not in out
-    assert "Jump Master (say): Done." in out and "User (task): Next task" in out
+    assert "Skyfall (say): Done." in out and "User (task): Next task" in out
     assert "2 newest saved chat entries" in out and str(chats.root) in out
 
     code, out, _ = run("chats", "--clear")

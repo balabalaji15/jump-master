@@ -229,7 +229,7 @@ mod tests {
             10 => Some(r"C:\Windows\notepad.exe".into()),
             20 => Some(r"C:\Program Files\KeePass\KeePass.exe".into()),
             30 => Some(r"C:\Windows\explorer.exe".into()),
-            40 => Some(r"C:\Program Files\Jump Master\JumpMaster.exe".into()),
+            40 => Some(r"C:\Program Files\Skyfall\Skyfall.exe".into()),
             50 => Some(r"C:\Windows\ApplicationFrameHost.exe".into()),
             60 => Some(r"C:\Program Files\WindowsApps\Calculator.exe".into()),
             _ => None,
@@ -244,7 +244,7 @@ mod tests {
         vec![
             win(1, 30, "Shell_TrayWnd", [0, 1032, 1920, 1080]),
             win(2, 10, "#32768", [300, 120, 500, 400]), // Notepad's open menu
-            win(3, 40, "JumpMaster", [1500, 20, 1900, 200]),
+            win(3, 40, "Skyfall", [1500, 20, 1900, 200]),
             win(4, 10, "Notepad", [100, 100, 1100, 800]), // in front
             win(5, 20, "KeePass", [1200, 300, 1800, 900]),
             win(6, 10, "Notepad", [200, 200, 1200, 900]), // a second Notepad window, behind
@@ -387,7 +387,7 @@ mod tests {
             Some("explorer".into()),
             "the taskbar is not"
         );
-        assert_eq!(name(40, 40, "JumpMaster", 40), None, "this app's own window");
+        assert_eq!(name(40, 40, "Skyfall", 40), None, "this app's own window");
         assert_eq!(name(99, 99, "Unknown", 40), None, "a program that cannot be read");
         assert_eq!(name(0, 0, "", 40), None);
         let any = |path: &str| front_app(7, 7, "Windows.UI.Core.CoreWindow", Some(path), &[], 0);

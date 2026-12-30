@@ -12,7 +12,7 @@ static class WorkspacePreview {
         try{return Desktop.Preview(check);}
         catch(Exception error){
             if(check)File.WriteAllText("preview.log",error.ToString());
-            else MessageBox.Show("Could not open the preview. Close other previews and check your local data folder.","Jump Master");
+            else MessageBox.Show("Could not open the preview. Close other previews and check your local data folder.","Skyfall");
             return 1;
         }
     }
@@ -20,7 +20,7 @@ static class WorkspacePreview {
 partial class Desktop {
     public static int Preview(bool check){
         string folder=check?Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N")):
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"JumpMasterPreview");
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SkyfallPreview");
         var app=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
         var host=new Desktop(check,true);
         try{

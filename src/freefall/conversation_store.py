@@ -1,7 +1,7 @@
 """Conversation memory kept on the local disk, one JSONL file per day.
 
-Everything the person says to Jump Master (typed tasks and Live speech) and
-what Jump Master answers is saved as short plain-text entries under
+Everything the person says to Skyfall (typed tasks and Live speech) and
+what Skyfall answers is saved as short plain-text entries under
 ``data_dir/memory/conversations/<YYYY-MM-DD>.jsonl``. The files are local
 only: no network, no database, no telemetry. Secrets that look like keys or
 passwords are redacted before they are written.
@@ -9,12 +9,12 @@ passwords are redacted before they are written.
 Each day is its own file (bounded to MAX_PER_DAY entries), so one damaged day
 never hides another. Writes take that day's lock, append one line, and when a
 day is full rewrite only that day atomically. Readers skip malformed lines and
-files, so a half-written line or a hand-edited file cannot stop Jump Master.
+files, so a half-written line or a hand-edited file cannot stop Skyfall.
 
 The saved entries are also suitable as local training examples for response
 style: the worker's conversation_memory feature reads the newest entries back
 and gives them to the model as untrusted examples of how the person talks and
-how Jump Master replied (in-context learning; the model weights never change).
+how Skyfall replied (in-context learning; the model weights never change).
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ def _day_for(ts: float) -> str:
 
 @dataclass(frozen=True)
 class ConversationEntry:
-    """One saved thing the person or Jump Master said."""
+    """One saved thing the person or Skyfall said."""
 
     id: str
     ts: float

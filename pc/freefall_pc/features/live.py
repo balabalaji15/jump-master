@@ -177,7 +177,7 @@ def check_live(value, req):
     ):
         raise ValueError("Choose a pause before acting in Settings.")
     if req.get("desktop") is not True:
-        raise ValueError("Live runs from the Jump Master app.")
+        raise ValueError("Live runs from the Skyfall app.")
     vendor = LIVE_PROVIDERS.get(provider)
     if vendor is not None and key_for(req) is None:
         raise ValueError("Add your key for Live in Settings.")
@@ -701,12 +701,12 @@ def plain_end(provider, error, started=True):
     if "voice stays on" in e:
         return lead + "voice is set to stay on this PC, and Live sends it to the model."
     if "frame guard" in e:
-        return lead + "the screen could not be checked before sharing it, so Jump Master stopped."
+        return lead + "the screen could not be checked before sharing it, so Skyfall stopped."
     if any(w in e for w in ("closed", "connect", "timed out", "timeout", "network", "unreachable", "eof",
                             "reset", "socket", "ssl", "dns", "getaddrinfo")):
         if started:
             return "Live ended: the connection to " + service + " was lost. Press Live to start again."
-        return "Live could not start: Jump Master could not reach " + service + ". Check the internet connection."
+        return "Live could not start: Skyfall could not reach " + service + ". Check the internet connection."
     return lead + service + " reported a problem. Press Live to try again."
 
 

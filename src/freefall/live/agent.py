@@ -57,7 +57,7 @@ from .resolve import (
 from ..brain.prompt import named
 from ..platforms import resolve_platform
 
-_PROMPT = """You are Jump Master, a voice and screen assistant on the user's {computer}. {sight}
+_PROMPT = """You are Skyfall, a voice and screen assistant on the user's {computer}. {sight}
 
 Act with tools as soon as the request is clear, even mid-sentence; harmless steps need no permission. Keep spoken replies to a few words and never read out coordinates.
 

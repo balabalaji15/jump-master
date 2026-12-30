@@ -33,7 +33,7 @@ interface IDwordStore {
     void Write(int? value);   // null deletes the value
 }
 
-// Where the value from before is kept. Has false: nothing is remembered (Jump Master did not change it).
+// Where the value from before is kept. Has false: nothing is remembered (Skyfall did not change it).
 interface IRemembered {
     bool Has { get; }
     int? Value { get; }
@@ -42,7 +42,7 @@ interface IRemembered {
 }
 
 static class FullAccessRules {
-    public const string Folder="Jump Master";
+    public const string Folder="Skyfall";
     public const string HelperFlag="--full-access";
     public const string TrayArg="--tray";
 
@@ -89,7 +89,7 @@ static class FullAccessRules {
         var x=new StringBuilder();
         x.Append("<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n");
         x.Append("<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n");
-        x.Append("  <RegistrationInfo><Description>Starts Jump Master as administrator without a prompt. Turn it off in Jump Master settings, under full access.</Description></RegistrationInfo>\r\n");
+        x.Append("  <RegistrationInfo><Description>Starts Skyfall as administrator without a prompt. Turn it off in Skyfall settings, under full access.</Description></RegistrationInfo>\r\n");
         x.Append("  <Principals><Principal id=\"Author\"><UserId>").Append(Escape(sid)).Append("</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals>\r\n");
         x.Append("  <Settings>\r\n");
         x.Append("    <MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>\r\n");
@@ -136,15 +136,15 @@ static class FullAccessRules {
         note=null;
         if(!SamePath(current,recorded)){
             if(!recordedExists)return StartPlan.Repair;   // moved or updated to a new folder: register this copy again
-            note="Run as administrator is set up for the copy of Jump Master in "+Dir(recorded)+". Turn it off and on again here to use this copy.";
+            note="Run as administrator is set up for the copy of Skyfall in "+Dir(recorded)+". Turn it off and on again here to use this copy.";
             return StartPlan.Normal;
         }
         if(task==null || !task.Exists){
-            note="The administrator start task is missing from the task scheduler, so Jump Master started without administrator rights. Turn run as administrator off and on again to fix it.";
+            note="The administrator start task is missing from the task scheduler, so Skyfall started without administrator rights. Turn run as administrator off and on again to fix it.";
             return StartPlan.Normal;
         }
         if(!task.Enabled){
-            note="The administrator start task is turned off in the task scheduler, so Jump Master started without administrator rights. Turn it on there, or turn run as administrator off and on again.";
+            note="The administrator start task is turned off in the task scheduler, so Skyfall started without administrator rights. Turn it on there, or turn run as administrator off and on again.";
             return StartPlan.Normal;
         }
         return StartPlan.RunTask;
@@ -176,7 +176,7 @@ static class FullAccessRules {
         store.Write(0);
     }
     public static void SecureDesktopOff(IDwordStore store,IRemembered memory){
-        if(!memory.Has)return;   // Jump Master did not change it: leave the PC's own choice alone
+        if(!memory.Has)return;   // Skyfall did not change it: leave the PC's own choice alone
         store.Write(memory.Value);
         memory.Forget();
     }
@@ -200,7 +200,7 @@ static class FullAccessRules {
         return true;
     }
 
-    // An account can run Jump Master as administrator when it already does, or when Windows
+    // An account can run Skyfall as administrator when it already does, or when Windows
     // gave it a limited token of an administrator (token elevation type 3).
     public static bool CanElevate(bool elevated,int elevationType){return elevated || elevationType==3;}
 

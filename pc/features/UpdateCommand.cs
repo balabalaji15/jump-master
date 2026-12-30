@@ -129,7 +129,7 @@ partial class Desktop {
            UpdateCommand.Match("don't create an update from a file")!=UpdateIntent.None ||
            UpdateCommand.Match("create an update from a file and send it")!=UpdateIntent.None ||
            UpdateCommand.Match("she said create an update from a file")!=UpdateIntent.None ||
-           UpdateCommand.Match("Jump Master: create an update from a file")!=UpdateIntent.None ||
+           UpdateCommand.Match("Skyfall: create an update from a file")!=UpdateIntent.None ||
            UpdateCommand.Allowed(true,true,true,false,false,false,false,false,false) ||
            UpdateCommand.Allowed(true,true,false,true,false,false,false,false,false) ||
            UpdateCommand.Allowed(false,false,false,false,true,false,false,false,false) ||
@@ -174,7 +174,7 @@ partial class Desktop {
             updateFilePicker=delegate{pickerCalls++;return file;};
             cfg.LiveKey="own-live";
             Compact();StartCheckSession();
-            await Hear("Jump Master create an update from a file",1f);
+            await Hear("Skyfall create an update from a file",1f);
             if(updateSaveTask!=null)await updateSaveTask;
             var created=Directory.GetDirectories(dir);
             if(pickerCalls!=2 || liveOn || livePending || Busy || finished || created.Length!=1 ||
@@ -188,21 +188,21 @@ partial class Desktop {
             // Blocked states and background/playback speech must never trigger the picker.
             Prompt.Clear();
             await Hear("create an update from a file",1f);
-            await Hear("She said jump master create an update from a file",1f);
+            await Hear("She said skyfall create an update from a file",1f);
             quietAfter=DateTime.UtcNow.AddSeconds(30);
-            await Hear("Jump Master create an update from a file",1f);
+            await Hear("Skyfall create an update from a file",1f);
             quietAfter=DateTime.MinValue;
             muted=true;
-            await Hear("Jump Master create an update from a file",1f);
+            await Hear("Skyfall create an update from a file",1f);
             muted=false;
             sessionLocked=true;
-            await Hear("Jump Master create an update from a file",1f);
+            await Hear("Skyfall create an update from a file",1f);
             Prompt.Text="create an update from a file";
             await Run();
             Prompt.Clear();
             sessionLocked=false;
             reviewing=true;
-            await Hear("Jump Master create an update from a file",1f);
+            await Hear("Skyfall create an update from a file",1f);
             Prompt.Text="create an update from a file";
             await Run();
             Prompt.Clear();
@@ -224,7 +224,7 @@ partial class Desktop {
             deskCols=new[]{"status"};
             deskEditing=true;
             desks.Add(new Desk{Number=1,Line="alpha",State=DeskFinished,Finished=true,Result="status: ready"});
-            await Hear("Jump Master create an update from my research",1f);
+            await Hear("Skyfall create an update from my research",1f);
             if(deskWindow==null || !deskWindow.IsVisible || deskEditing || deskGrid==null || !deskGrid.IsVisible ||
                deskUpdate==null || !deskUpdate.IsVisible ||
                savingUpdate || updateSaveTask!=null || Busy || Directory.GetDirectories(dir).Length!=1)

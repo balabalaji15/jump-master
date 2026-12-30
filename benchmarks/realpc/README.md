@@ -39,11 +39,11 @@ themselves as required reviewer, `main` as the only allowed branch, and `GEMINI_
 secret. A repository secret of the same name also works, but any workflow on any branch here can
 read that one.
 
-On a Windows PC, from a checkout with a built app (or the portable ZIP unpacked to `dist/JumpMaster`):
+On a Windows PC, from a checkout with a built app (or the portable ZIP unpacked to `dist/Skyfall`):
 
 ```powershell
 $env:REALPC_GEMINI_KEY = "<your Gemini key>"
-dist\JumpMaster\runtime\python.exe -I -B benchmarks\realpc\run.py --stage dist\JumpMaster --runs 3 --out scorecard-out
+dist\Skyfall\runtime\python.exe -I -B benchmarks\realpc\run.py --stage dist\Skyfall --runs 3 --out scorecard-out
 ```
 
 Close other Notepad and File Explorer windows first. Each run opens its own window, on a folder

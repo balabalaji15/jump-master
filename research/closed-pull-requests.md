@@ -10,7 +10,7 @@ headless browser. None shows that the Windows app got faster.**
 
 | Pull request | Finding | Limit |
 | --- | --- | --- |
-| #340 `442220db` | A checking process that stays running answered in 2.2 ms (median). Started cold it took 219 ms, with 100 ms of warning 107 ms | Blank PDFs. Nothing shows Jump Master pays this cost today |
+| #340 `442220db` | A checking process that stays running answered in 2.2 ms (median). Started cold it took 219 ms, with 100 ms of warning 107 ms | Blank PDFs. Nothing shows Skyfall pays this cost today |
 | #341 `a4f10614` | With one job to prepare, a small network guessed right 26.4% of the time, boosted trees 27.4%, a plain table 22.7%. On new downloads a simple time-left rule (43 of 44) beat the network (42 of 44) | Generated training data. It missed all 2,991 revised files |
 | #342 `8660af55` | Listening for changes instead of checking on a timer cut slow reactions (p95) from 55.5 to 0.4 ms and the median job from 505 to 366 ms. A 50 ms delay in delivery turned the gain of preparing early into a loss | Development examples only; the blind test never ran |
 | #348 `8e1449ed` | Undoing a form fill was safe in 42 of 42 trials when it tracked who wrote each field, and in 14 of 42 when it did not | Six kinds of form |

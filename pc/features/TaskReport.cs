@@ -143,7 +143,7 @@ partial class Desktop {
     // This PC's versions, as the last lines of a report.
     static string VersionLines(){
         var exe=System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(Desktop).Assembly.Location).FileVersion;
-        return "Jump Master: "+(String.IsNullOrEmpty(exe) || exe=="0.0.0.0"?"unknown":exe)+"\nWindows build: "+(WindowsValue("CurrentBuildNumber")??"unknown")+"\n";
+        return "Skyfall: "+(String.IsNullOrEmpty(exe) || exe=="0.0.0.0"?"unknown":exe)+"\nWindows build: "+(WindowsValue("CurrentBuildNumber")??"unknown")+"\n";
     }
     // A text value of the Windows version key, or null.
     static string WindowsValue(string name){
@@ -179,7 +179,7 @@ partial class Desktop {
         var cancel=Ui.Secondary("Don't save","Don't save the report",delegate{dialog.DialogResult=false;});
         cancel.IsCancel=true;cancel.IsDefault=true;cancel.Margin=Theme.After;
         var save=Ui.Primary("Save report","Save report",delegate{
-            var pick=new Microsoft.Win32.SaveFileDialog{FileName="jump-master-report-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt",
+            var pick=new Microsoft.Win32.SaveFileDialog{FileName="skyfall-report-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".txt",
                 DefaultExt=".txt",Filter="Text file|*.txt",AddExtension=true,OverwritePrompt=true};
             if(pick.ShowDialog(dialog)!=true)return;
             try{WriteReport(pick.FileName,preview.Text);dialog.DialogResult=true;}
@@ -216,7 +216,7 @@ partial class Desktop {
         if(plain.Contains(sentinel) || plain.Contains("hello from "))throw new Exception("The default report holds typed text");
         if(!full.Contains(sentinel) || !full.Contains("hello from "))throw new Exception("The detailed report lacks the task or typed text");
         if(!plain.Contains("screen to model ") || !plain.Contains("Model: demo"))throw new Exception("The report lacks timings or the model");
-        string path=Path.Combine(Path.GetTempPath(),"jump-master-report-check.txt");
+        string path=Path.Combine(Path.GetTempPath(),"skyfall-report-check.txt");
         try{
             WriteReport(path,plain);
             if(File.ReadAllText(path,Encoding.UTF8)!=plain || File.ReadAllBytes(path).Length!=new UTF8Encoding(false).GetByteCount(plain))
