@@ -273,7 +273,7 @@ partial class Desktop {
         if(!cfg.OfflineSpeech)return false;
         if(speechPending){Status.Text=Ui.Facts("Turning speech into text on this PC");return true;}
         if(!StartSpeechHelper()){SpeechFailed(speechProblem);return true;}
-        try{recorder=WaveRecorder.Start(SpeechRate);}
+        try{recorder=WaveRecorder.Start(SpeechRate,cfg.SmartNoise);}
         catch(Exception e){
             recorder=null;
             Add("Voice","Could not use the microphone. Check that apps may use the microphone in Windows privacy settings. "+e.Message);
@@ -358,10 +358,12 @@ sealed class WaveRecorder {
     IntPtr handle;
     readonly IntPtr[] headers=new IntPtr[Count];
     readonly MemoryStream pcm=new MemoryStream();
+    NoiseCancellation filter;
     int next;
 
-    public static WaveRecorder Start(int rate){
-        var r=new WaveRecorder();
+    public static WaveRecorder Start(int rate){return Start(rate,false);}
+    public static WaveRecorder Start(int rate,bool noiseCancellation){
+        var r=new WaveRecorder{filter=new NoiseCancellation(noiseCancellation)};
         var format=new WaveFormat{Tag=1,Channels=1,SamplesPerSec=rate,AvgBytesPerSec=rate*2,BlockAlign=2,BitsPerSample=16,Size=0};
         int error=waveInOpen(out r.handle,WaveMapper,ref format,IntPtr.Zero,IntPtr.Zero,0);
         if(error!=0)throw new InvalidOperationException("No microphone could be opened (code "+error+").");
@@ -389,6 +391,7 @@ sealed class WaveRecorder {
             if((h.Flags&Done)==0)break;
             var chunk=new byte[h.BytesRecorded];
             Marshal.Copy(h.Data,chunk,0,chunk.Length);
+            if(filter!=null)chunk=filter.Process(chunk)??chunk;
             pcm.Write(chunk,0,chunk.Length);
             for(int i=0;i+1<chunk.Length;i+=2)peak=Math.Max(peak,Math.Abs((int)BitConverter.ToInt16(chunk,i)));
             if(requeue){

@@ -67,7 +67,7 @@ partial class Desktop {
     // "The demo is over, nothing was clicked or typed." from the task's answer or problem.
     string ResultSentence(TaskResult r){
         string said=r.Outcome=="stopped"?(reportLive?"Live ended":"You stopped the task"):r.Outcome=="done"?r.Answer:lastError;
-        if(String.IsNullOrWhiteSpace(said))said=r.Outcome=="done"?"Done":"The task did not finish";
+        if(String.IsNullOrWhiteSpace(said))said=r.Outcome=="done"?StatusProtocol.Done:"The task did not finish";
         said=said.Replace('\n',' ').Trim();
         said=Char.ToUpperInvariant(said[0])+said.Substring(1);
         return ".?".IndexOf(said[said.Length-1])>=0?said:said+".";
@@ -77,7 +77,7 @@ partial class Desktop {
     static string OutcomeHeading(TaskResult r,string problem){
         if(r.Outcome=="stopped")return "Stopped";
         string said=r.Outcome=="done"?r.Answer:problem;
-        if(String.IsNullOrWhiteSpace(said))return r.Outcome=="done"?"Done":"The task did not finish";
+        if(String.IsNullOrWhiteSpace(said))return r.Outcome=="done"?StatusProtocol.Done:"The task did not finish";
         said=said.Trim().Split('\n')[0].Trim();
         return Char.ToUpperInvariant(said[0])+said.Substring(1);
     }
@@ -245,7 +245,7 @@ partial class Desktop {
     static void OutcomeHeadings(){
         var cases=new[]{
             Tuple.Create("done","Saved the shopping list in Notepad.\nIt has 4 items.","","Saved the shopping list in Notepad."),
-            Tuple.Create("done","","","Done"),
+            Tuple.Create("done","","",StatusProtocol.Done),
             Tuple.Create("stopped","Half done","","Stopped"),
             Tuple.Create("failed","","notepad closed before the list was saved","Notepad closed before the list was saved"),
             Tuple.Create("failed","","","The task did not finish"),

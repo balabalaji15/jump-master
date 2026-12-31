@@ -1,6 +1,15 @@
-Skyfall 0.5.39 for Windows 11 x64
+Skyfall 0.5.40 for Windows 11 x64
 
-This release adds built-in fact checking on top of Skyfall 0.5.38.
+This release adds voice profile controls, noise cancellation for speech recognition, checked actions and system health monitoring on top of Skyfall 0.5.39.
+
+## What is new in 0.5.40
+
+- **Voice profile**: In Settings, then Voice profile, choose the voice used for replies read aloud and set pitch and speed. Skyfall keeps one voice for the session unless you save a different one.
+- **Noise cancellation for speech recognition**: Turn on noise cancellation to filter steady background noise from Windows dictation, offline dictation and Live voice. It is on by default.
+- **Checked actions and visual self-correction**: The planner validates commands, text and screen actions before acting, confirms the target window, focused field and cursor first, runs sequential steps in order, and inspects the screen afterwards to self-correct.
+- **Clearer replies and status words**: Replies stay brief, use your language, never echo you, and keep full task context. Internal statuses are spoken in plain words, and confirmed states use the exact wording `Done`, `Command executed` and `Access granted`.
+- **System health and self-healing**: Settings, then System health shows memory, disk and integration health. Automatic checks run every two minutes and on demand. During work Skyfall monitors memory, disk, process use and model request failures, trims unused memory, clears caches and removes only stale Skyfall temporary files.
+- **Plainer API error handling**: Model request failures are classified as key, access, credit, model or connection problems with a plain next step instead of a raw error.
 
 ## What is new in 0.5.39
 

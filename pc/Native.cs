@@ -23,6 +23,7 @@ partial class Desktop {
 
     SpeechRecognitionEngine speech;
     SpeechSynthesizer speaker;
+    System.IO.Stream dictationStream;
     bool recording, viaKey;
     int hot;
     DateTime began;
@@ -126,7 +127,15 @@ partial class Desktop {
             speech=new SpeechRecognitionEngine(info);
             speech.LoadGrammar(new DictationGrammar());
             if(testing && testAudio!=null)speech.SetInputToWaveStream(testAudio);
-            else speech.SetInputToDefaultAudioDevice();
+            else if(cfg.SmartNoise){
+                try{
+                    dictationStream=new FilteredWaveInStream(16000,true);
+                    speech.SetInputToAudioStream(dictationStream,new System.Speech.AudioFormat.SpeechAudioFormatInfo(16000,System.Speech.AudioFormat.AudioBitsPerSample.Sixteen,System.Speech.AudioFormat.AudioChannel.Mono));
+                }catch(Exception){
+                    if(dictationStream!=null){try{dictationStream.Dispose();}catch(Exception){}dictationStream=null;}
+                    speech.SetInputToDefaultAudioDevice();
+                }
+            }else speech.SetInputToDefaultAudioDevice();
             speech.SpeechHypothesized+=(s,e)=>win.Dispatcher.BeginInvoke(new Action(()=>{
                 if(speech==s && recording && Floating)Caption(e.Result.Text);
             }));
@@ -156,7 +165,9 @@ partial class Desktop {
     void DisposeVoice(){
         if(voiceDrop!=null)voiceDrop();
         timer.Stop();recording=false;audioLevel=0;Mic.Background=Brushes.Transparent;
-        var old=speech;speech=null;if(old!=null)old.Dispose(); UpdateFloat();
+        var old=speech;speech=null;if(old!=null)old.Dispose();
+        var stream=dictationStream;dictationStream=null;if(stream!=null){try{stream.Dispose();}catch(Exception){}}
+        UpdateFloat();
     }
     void EndVoice(){
         if(!recording)return;
@@ -170,7 +181,7 @@ partial class Desktop {
         // An open microphone would take it for the person's words.
         if(text=="" || recording || speech!=null)return;
         if(aloudHeard!=null){aloudHeard(text);return;}   // features/Aloud.cs
-        try{if(speaker==null)speaker=new SpeechSynthesizer();speaker.SpeakAsync(text);}
+        try{if(speaker==null)speaker=new SpeechSynthesizer();SpeakWithVoiceProfile(speaker,text);}
         catch(Exception e){if(!notice)Add("Voice",e.Message);}   // a notice must not take the place of why a task failed
     }
     // Opening the main window keeps a hands-free session going.

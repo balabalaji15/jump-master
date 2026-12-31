@@ -1,6 +1,6 @@
 # Skyfall
 
-Skyfall v0.5.39 is a free, MIT-licensed Windows 11 x64 desktop assistant built on Freefall. It is independent of OpenAI.
+Skyfall v0.5.40 is a free, MIT-licensed Windows 11 x64 desktop assistant built on Freefall. It is independent of OpenAI.
 
 ## Key capabilities
 
@@ -14,11 +14,11 @@ Skyfall v0.5.39 is a free, MIT-licensed Windows 11 x64 desktop assistant built o
 ## Links
 
 - [Homepage](https://balabalaji15.github.io/skyfall/)
-- [Windows v0.5.39 downloads (unsigned) and SHA-256 checksums](https://github.com/balabalaji15/skyfall/releases/tag/v0.5.39)
+- [Windows v0.5.40 downloads (unsigned) and SHA-256 checksums](https://github.com/balabalaji15/skyfall/releases/tag/v0.5.40)
 - [Skyfall vs OpenAI Skydive](https://balabalaji15.github.io/skyfall/openai-skydive-alternative-windows/)
 - [Benchmarks](https://balabalaji15.github.io/skyfall/benchmarks/) and [how they are measured](https://github.com/balabalaji15/skyfall/blob/main/docs/benchmarks.md)
 - [Desks: parallel browsers into one table](https://balabalaji15.github.io/skyfall/desks/)
 - [Desks guide](https://github.com/balabalaji15/skyfall/blob/main/pc/DESKS.md)
 - [Full user guide](https://github.com/balabalaji15/skyfall/blob/main/pc/README.md)
-- [What’s new in v0.5.39](https://balabalaji15.github.io/skyfall/in-development/)
+- [What’s new in v0.5.40](https://balabalaji15.github.io/skyfall/in-development/)
 - [Source code](https://github.com/balabalaji15/skyfall)

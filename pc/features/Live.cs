@@ -75,6 +75,7 @@ partial class Desktop {
     ILiveMicrophone liveMic;
     LiveVoice liveVoice;
     BargeIn liveBarge=new BargeIn();
+    NoiseCancellation liveNoise=new NoiseCancellation();
     bool liveBargeNext;                       // the next audio line is the first after a barge-in
     bool liveOn, liveMuted;                   // a Live session runs (from the press); its microphone is muted
     bool livePending;                         // from the press until the worker runs (or the start is given up)
@@ -336,6 +337,7 @@ partial class Desktop {
             liveOn=true;liveMuted=false;liveSeq=0;liveUndoCount=0;liveWorkerReady=liveClientUp=liveBargeNext=false;liveEarly.Clear();liveEarlyText.Clear();
             liveUsedLast=null;liveRestTold=false;   // LiveRest.cs
             liveBarge=new BargeIn();
+            liveNoise=new NoiseCancellation(cfg.SmartNoise);
             ILiveSpeaker speaker;
             try{speaker=newLiveSpeaker();}
             catch(Exception e){speaker=new NullSpeaker();Add("Voice","Replies are not spoken: "+e.Message);}
@@ -432,6 +434,7 @@ partial class Desktop {
     // kept here, in order. True when something went out (or was kept to go).
     bool LiveAudioOut(byte[] pcm){
         if(!liveOn || liveVoice==null || liveMuted)return false;
+        if(!testing && cfg.SmartNoise && liveNoise!=null)pcm=liveNoise.Process(pcm)??pcm;
         livePeak=Math.Max(livePeak,BargeIn.Rms(pcm));   // the level meter (LiveMeterTick)
         List<byte[]> send;
         if(cfg.LiveHeadphones)send=new List<byte[]>{pcm};

@@ -1,8 +1,8 @@
-# Skyfall 0.5.39 for Windows 11 x64
+# Skyfall 0.5.40 for Windows 11 x64
 
 Ask [Gemini Live](#live-voice) about a chart as it changes. Use [Desks](#desks) to check several websites at once and review the answers that need attention.
 
-[Download the installer](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/Skyfall-Setup-x64.msi) · [Portable ZIP](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/Skyfall-Portable-x64.zip) · [SHA-256 checksums](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/SHA256SUMS.txt)
+[Download the installer](https://github.com/balabalaji15/skyfall/releases/download/v0.5.40/Skyfall-Setup-x64.msi) · [Portable ZIP](https://github.com/balabalaji15/skyfall/releases/download/v0.5.40/Skyfall-Portable-x64.zip) · [SHA-256 checksums](https://github.com/balabalaji15/skyfall/releases/download/v0.5.40/SHA256SUMS.txt)
 
 ## The Windows warning
 
