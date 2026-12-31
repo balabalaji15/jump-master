@@ -1,8 +1,8 @@
-# Skyfall 0.5.37 for Windows 11 x64
+# Skyfall 0.5.39 for Windows 11 x64
 
 Ask [Gemini Live](#live-voice) about a chart as it changes. Use [Desks](#desks) to check several websites at once and review the answers that need attention.
 
-[Download the installer](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/Skyfall-Setup-x64.msi) · [Portable ZIP](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/Skyfall-Portable-x64.zip) · [SHA-256 checksums](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/SHA256SUMS.txt)
+[Download the installer](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/Skyfall-Setup-x64.msi) · [Portable ZIP](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/Skyfall-Portable-x64.zip) · [SHA-256 checksums](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/SHA256SUMS.txt)
 
 ## The Windows warning
 
@@ -512,7 +512,7 @@ When you ask a task to take information from one app to another ("take the dates
 
 ## Developer rebuild
 
-Use PowerShell 7 in the checkout root, Git, Python 3.11+ with pip, a recent Rust MSVC toolchain, Visual Studio C++ Build Tools, a Windows SDK and .NET Framework 4.8. The scripts also recognize project-local Rust in .tools. The first build downloads pinned Python, wheels and WiX. Run these commands in order.
+Use PowerShell 7 in the checkout root, Git, Python 3.11+ with pip, a recent Rust MSVC toolchain, Visual Studio C++ Build Tools, a Windows SDK and .NET Framework 4.8. The scripts also recognize project-local Rust in .tools. The first build downloads pinned Python, wheels, WiX and the Obscura browser. Run these commands in order.
 
     ./pc/engine.ps1
     ./pc/ui.ps1

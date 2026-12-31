@@ -1,6 +1,13 @@
-Skyfall 0.5.38 for Windows 11 x64
+Skyfall 0.5.39 for Windows 11 x64
 
-This release completes Phases 1 to 4 of the Skyfall requirements roadmap on top of Skyfall 0.5.37.
+This release adds built-in fact checking on top of Skyfall 0.5.38.
+
+## What is new in 0.5.39
+
+- **Built-in fact checking**: A bundled Obscura headless browser checks facts against public web results and Wikipedia, so Skyfall can verify information before answering and avoid mistakes.
+- **Settings, then Fact checking**: Turn the feature on or off, check that the browser is ready, and type a fact or question to check by hand. Questions leave this PC only when you press the button or Live voice asks.
+- **Live voice tool**: In Live voice, Skyfall can call `obscura_verify` to look up a date, number, name, version, or quote before it answers. It returns short evidence with source links and sends nothing from your screen.
+- **Safer web access**: Only public http and https addresses are allowed. Local, private, link-local, and unsafe mapped addresses are refused, and queries never use stealth or private-network access.
 
 ## What is new in 0.5.38
 

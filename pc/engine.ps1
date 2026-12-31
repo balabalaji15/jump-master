@@ -58,6 +58,18 @@ Copy-Item pc/bridge.py "$runtime" -Force
 if (Test-Path -LiteralPath "$runtime\freefall_pc") { Remove-Item -Recurse -Force -LiteralPath "$runtime\freefall_pc" }
 Copy-Item pc/freefall_pc "$runtime\freefall_pc" -Recurse -Force
 Get-ChildItem "$runtime\freefall_pc" -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+# Fact checking: the bundled Obscura headless browser (pc/freefall_pc/features/obscura.py).
+$obscura='0.3.0'
+$obscuraZip=".tools/obscura-v$obscura-windows.zip"
+$obscuraHash='953DE759AEF7839876A03423CD905D64AD79A334BE28BCE4BC1CEC642ACEA579'
+if (!(Test-Path $obscuraZip)) {
+    Invoke-WebRequest "https://github.com/h4ckf0r0day/obscura/releases/download/v$obscura/obscura-x86_64-windows.zip" -OutFile $obscuraZip
+}
+if ((Get-FileHash $obscuraZip).Hash -ne $obscuraHash) {throw 'Obscura archive checksum mismatch'}
+if (Test-Path -LiteralPath "$runtime\obscura") { Remove-Item -Recurse -Force -LiteralPath "$runtime\obscura" }
+Expand-Archive $obscuraZip "$runtime\obscura"
+& "$runtime\obscura\obscura.exe" --version
+if ($LASTEXITCODE) { throw 'Obscura browser failed' }
 & "$runtime\python.exe" -I -B -c "import sys; sys.path.append(r'$runtime'); import freefall.server, win32job, mcp.os.win32.utilities, bridge; print('Engine imports passed')"
 if ($LASTEXITCODE) {throw 'Embedded runtime failed'}
 # Offline speech (#22): ONNX Runtime needs the Microsoft C++ runtime (MSVCP140.dll), which

@@ -54,8 +54,8 @@ partial class Desktop {
         Func<int> menuItems=()=>{var menu=SectionMenu();int n=menu.Items.Count;menu.IsOpen=false;return n;};
         Action press=()=>moreToggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         CheckLog("settings: "+essentials.Count+" essential sections of "+titled.Count);
-        if(!DesktopPreview && (essentials.Count!=6 || titled.Count!=32))
-            throw new Exception("Settings has "+essentials.Count+" essential sections of "+titled.Count+", want 6 of 32");
+        if(!DesktopPreview && (essentials.Count!=6 || titled.Count!=33))
+            throw new Exception("Settings has "+essentials.Count+" essential sections of "+titled.Count+", want 6 of 33");
         // Live voice timing and the Full access switches one at a time are behind the button.
         var timing=new FrameworkElement[]{liveSilenceBox,liveHeadphonesBox};
         var switches=DesktopPreview?new FrameworkElement[0]:new FrameworkElement[]{accessAdmin,accessPrompts,accessMic,accessAwake,accessReady};
