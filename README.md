@@ -2,7 +2,7 @@
 
 ### Talk to your PC. It does the clicking.
 
-[**Download for Windows 11**](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/Skyfall-Setup-x64.msi) · [Portable ZIP](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/Skyfall-Portable-x64.zip) · [Checksums](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/SHA256SUMS.txt) · [Release notes](https://github.com/balabalaji15/skyfall/releases/tag/v0.5.37) · [Website](https://balabalaji15.github.io/skyfall/) · [User guide](pc/README.md)
+[**Download for Windows 11**](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/Skyfall-Setup-x64.msi) · [Portable ZIP](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/Skyfall-Portable-x64.zip) · [Checksums](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/SHA256SUMS.txt) · [Release notes](https://github.com/balabalaji15/skyfall/releases/tag/v0.5.39) · [Website](https://balabalaji15.github.io/skyfall/) · [User guide](pc/README.md)
 
 Free, open-source AI assistant and voice control for Windows 11. The app is not signed yet, so Windows warns the first time: [what you will see](pc/README.md#the-windows-warning). Hosted models may charge for use.
 
@@ -49,7 +49,7 @@ Skyfall asks before it sends, pays or deletes. **Esc** twice stops everything. A
 
 ## Quickstart
 
-1. Compare the download with its [SHA-256 checksum](https://github.com/balabalaji15/skyfall/releases/download/v0.5.37/SHA256SUMS.txt). Run the installer or extract the ZIP and open `Skyfall.exe`.
+1. Compare the download with its [SHA-256 checksum](https://github.com/balabalaji15/skyfall/releases/download/v0.5.39/SHA256SUMS.txt). Run the installer or extract the ZIP and open `Skyfall.exe`.
 2. Choose **Get a free key** for Gemini, or **Use another service** to try Local commands without a key.
 3. For voice control, choose an app with no private information, click **Start Live** and review what you’re sharing. Try “Type hello” in Notepad. Press **Esc** twice to stop.
 
