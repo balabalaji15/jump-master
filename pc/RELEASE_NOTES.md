@@ -1,6 +1,13 @@
-Skyfall 0.5.40 for Windows 11 x64
+Skyfall 0.5.41 for Windows 11 x64
 
-This release adds voice profile controls, noise cancellation for speech recognition, checked actions and system health monitoring on top of Skyfall 0.5.39.
+This release adds delegation to coding agents with a live progress overlay and a background task monitor on top of Skyfall 0.5.40.
+
+## What is new in 0.5.41
+
+- **Delegation to coding agents**: Complex app, software, research and debugging tasks can be handed to an installed coding agent (OpenCode, Codex or Aider) on this PC. Simple and quick tasks stay direct, and a delegated task carries no saved keys, app contents, screen, display or extra request fields.
+- **Live delegation overlay**: A compact always-on-top HUD shows the active task's current state while a delegated agent works: `THINKING`, `SEARCHING`, `DELEGATING`, `WORKING`, `VERIFYING` with retry counts, `DONE` with a short summary, or `ERROR`. It minimizes to a small status pill a few seconds after completion, with controls to stop the task, expand the log, or keep it open.
+- **Background task monitor**: A separate window lists delegated tasks and their live output, so long runs can be watched without blocking the main window.
+- **OpenCode working procedure**: Planner and Live replies follow a shared working procedure: inspect the request and context, make a short plan for multi-step work, use available tools, verify the result, and report only what is confirmed.
 
 ## What is new in 0.5.40
 

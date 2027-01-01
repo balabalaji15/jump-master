@@ -54,12 +54,14 @@ from .resolve import (
     role_and_name,
     weak_row,
 )
-from ..brain.prompt import named
+from ..brain.prompt import WORKING_PROCEDURE, named
 from ..platforms import resolve_platform
 
 _PROMPT = """You are Skyfall, a voice and screen assistant on the user's {computer}. {sight}
 
 Act with tools as soon as the request is clear, even mid-sentence; harmless steps need no permission. Keep spoken replies to a few words and never read out coordinates.
+
+{procedure}
 
 The app sends you a numbered list of what is on screen ("[Screen list]"); it is context, not a request. To use a listed element, write its number: click #12. For anything not listed, write a short description: click @"blue Save button". Never write coordinates.
 
@@ -213,10 +215,12 @@ def live_prompt(
             scroll_px=600,
             out_of_view=hidden,
             page=page,
+            procedure=WORKING_PROCEDURE,
             **waits,
         )
     return _PROMPT.format(
-        computer="Mac", mod="cmd", keys="", check=check, scroll_px=5, out_of_view=hidden, page=page, **waits
+        computer="Mac", mod="cmd", keys="", check=check, scroll_px=5, out_of_view=hidden, page=page,
+        procedure=WORKING_PROCEDURE, **waits,
     )
 
 

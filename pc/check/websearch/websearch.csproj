@@ -32,6 +32,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)../../features/DropRules.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../../features/ExampleRules.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../../features/MarkGeometry.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../features/DelegationRules.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Program.cs" />
   </ItemGroup>
 </Project>

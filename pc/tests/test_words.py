@@ -28,6 +28,9 @@ PROPER = {
     "OpenAI", "Anthropic", "Google", "Gemini", "OpenRouter", "Ollama", "LM", "Studio",
     # Model services added with #38 and #19, the Claude model family and the Dexter pointer server (#20)
     "DeepSeek", "Vercel", "Gateway", "ChatGPT", "Codex", "Claude", "Dexter", "Decisions",
+    # Coding agents that delegated tasks run (features/DelegationRules.cs, delegate.py),
+    # and the tools, languages and cities its sample tasks name (features/Delegation.cs)
+    "OpenCode", "Aider", "React", "Python", "Node", "Rust", "Paris",
     # Key names, as printed on the keyboard
     "Ctrl", "Alt", "Shift", "Space", "Enter", "Esc", "Tab", "D", "V", "F",
     # Names of things on screen that a sentence refers to: the Stop button, the Settings page,

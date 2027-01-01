@@ -789,6 +789,7 @@ partial class Desktop {
         if(givenFile!=null){givenFile=null;Add("Issue","The chosen app changed meanwhile. Drop the file again.");return;}
         if(!liveRun && !reviewPointer && !resume && !inSession && TryFindFile(task))return;   // features/FindFile.cs
         if(!liveRun && !reviewPointer && !resume && !inSession && TryWebSearch(task))return;   // features/WebSearch.cs
+        if(!liveRun && !reviewPointer && !resume && !inSession && TryDelegation(task))return;   // features/Delegation.cs
         int index=Scope.SelectedIndex;
         // A Live key alone starts Live: the model service the request names (features/Live.cs).
         int vendor=liveRun?LivePlanner():cfg.Vendor;

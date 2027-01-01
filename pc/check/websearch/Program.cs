@@ -623,8 +623,35 @@ static class Program {
         foreach(var s in new[]{"help","What can you do?","what can you do for me","What can I ask you?","what can i do with this app","show me what you can do","what do you do","show me some examples"})Expect(ExampleRules.Asked(s),"no wish for the list: "+s);
         foreach(var s in new[]{null,"","help me with this form","what can you do about this error","what can I do here","what does this do","show me examples of recursion"})Expect(!ExampleRules.Asked(s),"taken for the list: "+s);
     }
+    // Who gets the sentence: the desktop features above, or a coding agent (pc/features/DelegationRules.cs).
+    static void Delegation(){
+        foreach(var s in new[]{"Build a React dashboard for tracking expenses","Write a Python script that renames files in a folder",
+            "Write a function that sorts a list in Python","Write tests for the login page","Debug this stack trace in my Node app",
+            "Fix the failing tests in my project","Refactor the auth module in my repo","Use OpenCode to make a landing page",
+            "Ask Aider to add tests for the parser","Use Codex for this script","OpenCode, build a landing page",
+            "Delegate this to a coding agent: add dark mode to the settings page","Do deep research on Rust web frameworks and compare them",
+            "Research the best open-source CRMs, compare pricing and features","Build a website for my bakery from scratch with tests"})
+            Expect(DelegationRules.ShouldDelegate(s),"not delegated: "+s);
+        foreach(var s in new[]{"Open Notepad and write a shopping list","Make slides about bees","Create a spreadsheet from this file",
+            "Find hotels in Lisbon under $200 a night","Write a short poem about the sea","Rename the scans in my Downloads by what they are",
+            "What is the weather in Paris","Make a screenshot of the website","Take a screenshot of the website","What is OpenCode?",
+            "Tell me about Aider","Explain how this app works","Build a house for my family","Design a logo for my bakery",
+            "Make a dashboard in Excel","Please make sure the door is locked","Review my essay for grammar","Fix my laptop screen"})
+            Expect(!DelegationRules.ShouldDelegate(s),"taken as delegated: "+s);
+        foreach(var a in ExampleRules.All)Expect(!DelegationRules.ShouldDelegate(a.Words),"an example goes to a coding agent: "+a.Words);
+        Expect(DelegationRules.AgentFromText("Use OpenCode to build it")=="opencode" && DelegationRules.AgentFromText("Ask Aider to fix it")=="aider" &&
+            DelegationRules.AgentFromText("Use Codex for this script")=="codex" && DelegationRules.AgentFromText("Build an app")=="auto","the agent named");
+        Expect(DelegationRules.AgentName("opencode")=="OpenCode" && DelegationRules.AgentName("codex")=="Codex" && DelegationRules.AgentName("aider")=="Aider" &&
+            DelegationRules.AgentName("auto")=="Coding agent","the agent shown");
+        Expect(DelegationRules.RetryLabel(1)=="Retry 1/3" && DelegationRules.RetryLabel(9)=="Retry 3/3" && DelegationRules.RetryMax==3,"the retry text");
+        Expect(DelegationRules.PillText("OpenCode","DONE")=="OpenCode DONE" && DelegationRules.PillText("auto","")=="Coding agent WORKING","the pill text");
+        Expect(DelegationRules.IsActive("WORKING") && DelegationRules.IsActive("VERIFYING") && !DelegationRules.IsActive("DONE") && !DelegationRules.IsActive("ERROR"),"which states are active");
+        Expect(DelegationRules.Shorten("  a   b  ",20)=="a b" && DelegationRules.Shorten("abcdef",3)=="abc" && DelegationRules.DefaultHint("VERIFYING")=="Checking the result." &&
+            DelegationRules.LogEntry("12:00:01","WORKING","edited app.py")=="[12:00:01] WORKING  edited app.py","the overlay words");
+        Expect(DelegationRules.DefaultFolder("C:\\Docs","C:\\Users\\me")=="C:\\Docs" && DelegationRules.DefaultFolder("","C:\\Users\\me")=="C:\\Users\\me","the default folder");
+    }
     static int Main(){
-        Searches();Tasks();Words();Plans();Mail();Tables();Tidy();Backs();Names();Finds();Receipts();Aloud();CheckFiles();Dates();Walks();Forms();Slides();Examples();FileTables();Drops();
+        Searches();Tasks();Words();Plans();Mail();Tables();Tidy();Backs();Names();Finds();Receipts();Aloud();CheckFiles();Dates();Walks();Forms();Slides();Examples();FileTables();Drops();Delegation();
         if(failures==0)Console.WriteLine("web search: "+checks+" checks passed");
         return failures==0?0:1;
     }

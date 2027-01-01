@@ -242,6 +242,8 @@ static class Theme {
     // The Live level meter redraws this often (about 15 times a second); a step or pointer
     // move this recent makes the Live state "Working".
     public static readonly TimeSpan MeterTick=TimeSpan.FromMilliseconds(66), WorkingFor=TimeSpan.FromSeconds(2);
+    // Delegation HUD: how long it stays open after a task ends before it becomes the small status pill.
+    public static readonly TimeSpan DelegationLinger=TimeSpan.FromSeconds(4);
     // Guide marks without `keep` stay this long; overlays follow their app this often.
     public static readonly TimeSpan MarkLinger=TimeSpan.FromSeconds(20), MarkTrack=TimeSpan.FromMilliseconds(50),
         SecureWait=TimeSpan.FromSeconds(2),   // the longest a password field read may take before marks hide
@@ -298,7 +300,11 @@ static class Theme {
         // live picture (a desk's page is 1280 x 800, so 272 x 170), and the window that shows
         // one desk at full size.
         DeskWidth=960, DeskHeight=760, DeskTileWidth=288, DeskPictureWidth=272, DeskPictureHeight=170, TakeoverWidth=1344, TakeoverHeight=960,
-        ShadowBlur=14, ShadowDepth=3, ShadowOpacity=.22;
+        ShadowBlur=14, ShadowDepth=3, ShadowOpacity=.22,
+        // Delegation overlay HUD and the separate background-task monitor (features/Delegation.cs).
+        DelegationWidth=360, DelegationMonitorWidth=640, DelegationMonitorHeight=460, DelegationLogHeight=170, DelegationListHeight=150,
+        DelegationOpacity=.94, DelegationEdge=S4;
+    public const int DelegationHistory=8, DelegationLogKeep=600, DelegationLogLines=8;
 
     // Every token as an application resource: brushes by token name, every
     // public double, Thickness and CornerRadius by field name, fonts as FontSans,
