@@ -103,7 +103,7 @@ def memory_text(ctx):
         return ""
     lines, recent = [], []
     if req["vendor"] != "fake":
-        notes = req.get("instructions", "")[:500].strip()
+        notes = req.get("instructions", "")[:32000].strip()
         context = req.get("context", "")[:1250].strip()
         lines += ["User preferences: "+notes if notes else ""]
         # Last, so the memory cap cuts the oldest context before a feature's lines.

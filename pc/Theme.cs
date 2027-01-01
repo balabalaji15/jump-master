@@ -285,7 +285,7 @@ static class Theme {
         SectionTail=new Thickness(0,0,0,S4-S3/2);
     // The tool windows: 12 above a field, or a button, that follows other text (DESIGN.md: 12 between rows).
     public static readonly Thickness RowGap=new Thickness(0,S3,0,0);
-    public const double ControlHeight=36, PromptHeight=72, AreaHeight=72, MenuMax=270, CheckSize=16, ScrollWidth=S2,
+    public const double ControlHeight=36, PromptHeight=72, AreaHeight=72, InstructionsHeight=220, MenuMax=270, CheckSize=16, ScrollWidth=S2,
         DotSize=8, RowLabelWidth=100, FeedMinHeight=148, PageWidth=630, CompanionWidth=480, ReplyMax=104, DraftMax=104, TaskMax=96,
         SettingsNavWidth=208, DialogWidth=460, MarkRing=28, MarkStroke=1.5, MarkLabelMax=220, MarkWidth=340, MarkHeight=96,
         ReviewWidth=398, ReviewMax=210,

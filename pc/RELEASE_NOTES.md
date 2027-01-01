@@ -6,6 +6,7 @@ This release introduces a redesigned **Cosmic Violet** UI theme inspired by a mo
 
 - **Cosmic Violet palette**: Deep obsidian-violet dark theme (`#0E0A14` ground, `#191224` raised surfaces, `#B07CFF` electric-violet Signal) and matching soft mist-violet light theme (`#F6F3FA` ground, `#6D28D9` royal-violet Signal).
 - **Softer modern geometry**: Refined rounded corners (`RadiusControl` 8, `RadiusSurface` 14, `RadiusCheck` 5) and deeper companion elevation shadow.
+- **Expanded custom instructions**: Enlarged the Custom instructions editor (`InstructionsHeight` 220 with vertical scrolling and no tight UI `MaxLength` cap) and raised worker/brain memory caps to 32,000 / 36,000 characters so you can add detailed prompts.
 - **Ambient glow & orb emblem**: Subtle radial glow behind the main window and a circular orb-framed Skyfall emblem in the header.
 
 ## Earlier in 0.5.42
