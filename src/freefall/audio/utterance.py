@@ -112,6 +112,39 @@ def clean_transcript(text: str) -> str:
     return " ".join(words.split())
 
 
+# Common speech-to-text spacing/spelling fixes for developer and Skyfall terms.
+# Applied case-insensitively on word boundaries so Tanglish and ordinary prose
+# stay untouched.
+_SPEECH_CORRECTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bsky\s+fall\b", re.I), "Skyfall"),
+    (re.compile(r"\bgit\s+hub\b", re.I), "GitHub"),
+    (re.compile(r"\bv\s*(?:s\s*)+\s*code\b", re.I), "VS Code"),
+    (re.compile(r"\bpie\s+thon\b", re.I), "Python"),
+    (re.compile(r"\btype\s+script\b", re.I), "TypeScript"),
+    (re.compile(r"\bjava\s+script\b", re.I), "JavaScript"),
+    (re.compile(r"\bpower\s+shell\b", re.I), "PowerShell"),
+    (re.compile(r"\bopen\s+a\s+i\b", re.I), "OpenAI"),
+    (re.compile(r"\bchat\s+g\s+p\s+t\b", re.I), "ChatGPT"),
+    (re.compile(r"\bdoc\s+ker\b", re.I), "Docker"),
+    (re.compile(r"\bpost\s+gres\b", re.I), "Postgres"),
+    (re.compile(r"\bfast\s+api\b", re.I), "FastAPI"),
+)
+
+
+def correct_speech_spelling(text: str) -> str:
+    """Fix common dictation splits/homophones for app and developer terms.
+
+    Preserves Tanglish words and ordinary sentences; returns "" for empty input.
+    """
+    cleaned = clean_transcript(text)
+    if not cleaned:
+        return ""
+    out = cleaned
+    for pattern, replacement in _SPEECH_CORRECTIONS:
+        out = pattern.sub(replacement, out)
+    return out
+
+
 def _norm(text: str) -> str:
     """Lower case, no punctuation except ' and -, no combining marks (Arabic
     short vowels, decomposed accents), single spaces."""

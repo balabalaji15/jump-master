@@ -1,6 +1,18 @@
-Skyfall 0.5.41 for Windows 11 x64
+Skyfall 0.5.42 for Windows 11 x64
 
-This release adds delegation to coding agents with a live progress overlay and a background task monitor on top of Skyfall 0.5.40.
+This release integrates master prompt v2.1 into the core app logic: action-first autonomous orchestration, CPU and latency telemetry with critical voice-only alerts, speech-to-text spelling correction, habit learning with next-command prediction and a bounded smart cache, structured JSON/graph voice macros, a modular plugin framework, dynamic prompt refinement, and stronger credential-exfiltration blocking on top of Skyfall 0.5.41.
+
+## What is new in 0.5.42
+
+- **CPU and latency telemetry**: The resource guard now samples CPU percent and records tool/model call latencies, reports p95/avg/max, trims memory and clears caches on high load, and emits a brief voice-only critical alert (once per distinct alert) when memory, CPU, disk or process use goes critical.
+- **Speech spelling correction**: Dictation fixes common spoken splits and homophones for app and developer terms ("sky fall" -> Skyfall, "git hub" -> GitHub, "v s s code" -> VS Code) while leaving Tanglish and ordinary prose untouched.
+- **Structured voice macros**: Custom voice commands (Settings) can be plain actions or structured JSON/graph macros with steps, conditions and a chained `next` trigger (cycle-safe), all guidance only.
+- **Habit learning and next-command prediction**: Learned locally from accepted typed words and commands, with bounded next-command suggestions exposed as memory lines and through `bridge.py --query habit_predict`. Guidance only — never approves or skips anything.
+- **Smart cache**: A bounded TTL cache for hot local lookups, cleared on self-heal, used for habit and other fast lookups.
+- **Modular plugin framework**: Features are self-contained modules under `pc/freefall_pc/features`, loaded in sorted name order, each declaring the request fields and hooks it owns; introspected through `bridge.py --query plugin_list`.
+- **Dynamic prompt refinement**: Rewrites the task into an action-first form for model providers (memory text only), keeping the person's words in charge.
+- **Stronger exfiltration blocking**: The safety gate denies commands that appear to upload local credentials, private keys, or `.env` files to a remote host; loopback targets and ordinary downloads are unaffected.
+- **Bundled Python 3.14.11** and **October 2030** support.
 
 ## What is new in 0.5.41
 

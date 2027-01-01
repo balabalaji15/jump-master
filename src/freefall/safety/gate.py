@@ -78,6 +78,7 @@ from ..decide.base import Answer, Decider, MalformedDecision
 from ..decide.local import BACKS_OUT, LocalDecider, normalize, readings, risky
 from ..platforms import resolve_platform
 from ..types import Frame
+from .injection import looks_like_exfiltration
 from .terminal import ask_line
 
 # Running a script straight from the network, however it is spelled:
@@ -2199,6 +2200,8 @@ class SafetyGate:
             or (self.platform == "windows" and windows_deny(text))
         ):
             return Verdict("deny", "dangerous shell text")
+        if looks_like_exfiltration(text) or (joined != text and looks_like_exfiltration(joined)):
+            return Verdict("deny", "possible credential or secret exfiltration")
         agent = starts_freefall_agent(text)
         if agent == "deny":
             return Verdict("deny", "starts another Freefall agent with its checks off")

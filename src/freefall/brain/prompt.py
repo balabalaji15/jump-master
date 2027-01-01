@@ -10,6 +10,7 @@ from ..commands import MAX_STROKE_POINTS, MAX_STROKES_PER_TURN
 from ..elements import FRONT_NOT_ANSWERING, page_text_block
 from ..platforms import local_platform, resolve_platform
 from ..types import Frame
+from .master_prompt import MASTER_PROMPT, MASTER_PROMPT_VERSION
 
 # The most characters of the task's own notes a turn carries (about 1,000 tokens).
 # The newest NOTES_ALWAYS are always there, whatever their length.
@@ -83,6 +84,8 @@ note "text"               (remember something for later turns)
 task add "..." | task activate ID | task done ID
 done "summary"            (the whole task is complete)
 {draw}
+{master}
+
 {procedure}
 How to work:
 - Start with the single most useful command immediately; speed matters.
@@ -130,15 +133,15 @@ answer "text"                             (a written answer card: full detail, \
 _PROMPTS = {
     "macos": _TEMPLATE.format(
         os_name="macOS", modifier="cmd", shortcuts=_MAC_SHORTCUTS, draw=DRAW_SECTION,
-        draw_in_app=DRAW_IN_APP, procedure=WORKING_PROCEDURE,
+        draw_in_app=DRAW_IN_APP, master=MASTER_PROMPT, procedure=WORKING_PROCEDURE,
     ),
     "windows": _TEMPLATE.format(
         os_name="Windows", modifier="ctrl", shortcuts=_WINDOWS_SHORTCUTS, draw=DRAW_SECTION,
-        draw_in_app=DRAW_IN_APP, procedure=WORKING_PROCEDURE,
+        draw_in_app=DRAW_IN_APP, master=MASTER_PROMPT, procedure=WORKING_PROCEDURE,
     ),
     "linux": _TEMPLATE.format(
         os_name="Linux", modifier="ctrl", shortcuts=_LINUX_SHORTCUTS, draw=DRAW_SECTION,
-        draw_in_app=DRAW_IN_APP, procedure=WORKING_PROCEDURE,
+        draw_in_app=DRAW_IN_APP, master=MASTER_PROMPT, procedure=WORKING_PROCEDURE,
     ),
 }
 

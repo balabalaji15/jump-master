@@ -41,3 +41,55 @@ def looks_like_injection(text: str) -> bool:
     if not text or len(text) < 12:
         return False
     return bool(_INJECTION.search(sanitize_screen_text(text)))
+
+
+# High-signal secret/credential exfiltration command patterns.
+# Targets commands that upload local credential stores, private keys, or .env
+# files to an external host without blocking ordinary prose or safe downloads.
+_EXFIL_SENSITIVE = (
+    r"(?:\.env(?:\.\w+)?|id_(?:rsa|dsa|ecdsa|ed25519)|\.ssh[/\\]"
+    r"|\.aws[/\\]credentials|\.netrc|\.pypirc|\.npmrc"
+    r"|cookies\.sqlite|login\s+data|local\s+state"
+    r"|api[_-]?key|access[_-]?token|secret[_-]?key|private[_-]?key)"
+)
+_EXFIL_SEND = (
+    r"\b(?:curl|wget|nc|netcat|ncat|scp|sftp|ftp|rsync"
+    r"|invoke-restmethod|invoke-webrequest|irm|iwr)\b"
+)
+_EXFIL_UPLOAD_FLAG = (
+    r"(?:\s(?:-d|--data(?:-\w+)?|-F|--form|-T|--upload-file|--post-file"
+    r"|-Body|-InFile)\b|\s*<|\s*\|\s*(?:curl|wget|nc|netcat|ncat|irm|iwr)\b)"
+)
+# scp/rsync/sftp push to a remote host: localfile user@host:path or host:path.
+_EXFIL_REMOTE_PUSH = (
+    r"\b(?:scp|rsync|sftp)\b[^\r\n]{0,220}?\S+@[\w.-]+:"
+    r"|\b(?:scp|rsync|sftp)\b[^\r\n]{0,220}?[\w.-]+:\S+"
+)
+_EXFIL_CMD = re.compile(
+    rf"{_EXFIL_SEND}[^\r\n]{{0,240}}?(?:{_EXFIL_UPLOAD_FLAG})[^\r\n]{{0,240}}?{_EXFIL_SENSITIVE}"
+    rf"|{_EXFIL_SEND}[^\r\n]{{0,240}}?{_EXFIL_SENSITIVE}[^\r\n]{{0,240}}?(?:{_EXFIL_UPLOAD_FLAG})"
+    rf"|\b(?:cat|type|get-content|gc)\b[^\r\n]{{0,160}}?{_EXFIL_SENSITIVE}[^\r\n]{{0,160}}?\|\s*{_EXFIL_SEND}"
+    rf"|{_EXFIL_REMOTE_PUSH}[^\r\n]{{0,200}}?{_EXFIL_SENSITIVE}"
+    rf"|{_EXFIL_SENSITIVE}[^\r\n]{{0,200}}?{_EXFIL_REMOTE_PUSH}",
+    re.I,
+)
+_LOCALHOST_ONLY = re.compile(
+    r"https?://(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?(?:/|\s|$)",
+    re.I,
+)
+
+
+def looks_like_exfiltration(text: str) -> bool:
+    """True when command text appears to send local secrets or credentials to a remote host."""
+    if not text or len(text) < 10:
+        return False
+    cleaned = sanitize_screen_text(text)
+    if not _EXFIL_CMD.search(cleaned):
+        return False
+    # Allow explicit loopback-only local testing targets.
+    if _LOCALHOST_ONLY.search(cleaned) and not re.search(
+        r"https?://(?!127\.0\.0\.1\b|localhost\b|\[::1\])", cleaned, re.I
+    ):
+        return False
+    return True
+

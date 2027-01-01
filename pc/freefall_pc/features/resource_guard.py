@@ -26,14 +26,141 @@ from freefall_pc.context import TaskContext  # noqa: F401 - kept for feature imp
 DEFAULT_THRESHOLDS = {
     "memory_warning": 78.0,
     "memory_critical": 90.0,
+    "cpu_warning": 85.0,
+    "cpu_critical": 95.0,
     "disk_free_warning": 12.0,
     "disk_free_critical": 5.0,
     "process_mb_critical": 800.0,
     "api_errors_critical": 6,
+    "latency_p95_warning_ms": 4000.0,
 }
 MONITOR_SECONDS = 25.0
 _last_heal = {"at": 0.0, "actions": [], "collected": 0}
 _api_errors = {"count": 0, "last": "", "last_at": 0.0}
+_cpu_prev: dict[str, int] = {}
+_latencies: list[tuple[float, str, float]] = []
+_MAX_LATENCY_SAMPLES = 200
+
+
+class SmartCache:
+    """Small bounded TTL cache for hot local lookups (no secrets, cleared on self-heal)."""
+
+    def __init__(self, max_entries: int = 128, ttl_seconds: float = 120.0):
+        self.max_entries = max(1, int(max_entries))
+        self.ttl_seconds = max(0.1, float(ttl_seconds))
+        self._items: dict[str, tuple[float, object]] = {}
+
+    def get(self, key: str, default=None):
+        entry = self._items.get(key)
+        if entry is None:
+            return default
+        expires, value = entry
+        if time.monotonic() > expires:
+            self._items.pop(key, None)
+            return default
+        return value
+
+    def set(self, key: str, value: object) -> None:
+        if len(self._items) >= self.max_entries and key not in self._items:
+            oldest = min(self._items, key=lambda k: self._items[k][0])
+            self._items.pop(oldest, None)
+        self._items[key] = (time.monotonic() + self.ttl_seconds, value)
+
+    def clear(self) -> None:
+        self._items.clear()
+
+    def __len__(self) -> int:
+        return len(self._items)
+
+
+_smart_cache = SmartCache()
+
+
+def smart_cache() -> SmartCache:
+    """The module's bounded TTL cache for hot local lookups (no secrets)."""
+    return _smart_cache
+
+
+def record_latency(name: str, ms: float) -> None:
+    """Record one tool or model call duration in milliseconds."""
+    if not isinstance(ms, (int, float)) or ms < 0:
+        return
+    clean_name = str(name or "op").strip()[:40] or "op"
+    _latencies.append((time.monotonic(), clean_name, float(ms)))
+    if len(_latencies) > _MAX_LATENCY_SAMPLES:
+        del _latencies[:-_MAX_LATENCY_SAMPLES]
+
+
+def latency_summary(window_seconds: float = 600.0) -> dict:
+    """Return count, avg, p95 and max latency in ms over the recent window."""
+    cutoff = time.monotonic() - max(1.0, float(window_seconds))
+    samples = sorted(ms for ts, _, ms in _latencies if ts >= cutoff)
+    if not samples:
+        return {"count": 0, "avg_ms": 0.0, "p95_ms": 0.0, "max_ms": 0.0}
+    idx = min(len(samples) - 1, max(0, int(round(0.95 * (len(samples) - 1)))))
+    return {
+        "count": len(samples),
+        "avg_ms": round(sum(samples) / len(samples), 1),
+        "p95_ms": round(samples[idx], 1),
+        "max_ms": round(samples[-1], 1),
+    }
+
+
+def _sample_cpu_percent() -> float | None:
+    """Lightweight total CPU% via OS counters delta (None on first sample or error)."""
+    try:
+        if sys.platform == "win32":
+            class FILETIME(ctypes.Structure):
+                _fields_ = [("dwLowDateTime", ctypes.c_ulong), ("dwHighDateTime", ctypes.c_ulong)]
+            idle, kernel, user = FILETIME(), FILETIME(), FILETIME()
+            if not ctypes.windll.kernel32.GetSystemTimes(
+                ctypes.byref(idle), ctypes.byref(kernel), ctypes.byref(user)
+            ):
+                return None
+            cur_idle = (idle.dwHighDateTime << 32) | idle.dwLowDateTime
+            cur_total = ((kernel.dwHighDateTime << 32) | kernel.dwLowDateTime) + (
+                (user.dwHighDateTime << 32) | user.dwLowDateTime
+            )
+        else:
+            parts = Path("/proc/stat").read_text().splitlines()[0].split()[1:]
+            nums = [int(x) for x in parts[:8]]
+            cur_idle = nums[3] + (nums[4] if len(nums) > 4 else 0)
+            cur_total = sum(nums)
+        prev_idle = _cpu_prev.get("idle")
+        prev_total = _cpu_prev.get("total")
+        _cpu_prev["idle"] = cur_idle
+        _cpu_prev["total"] = cur_total
+        if prev_idle is None or prev_total is None:
+            return None
+        delta_total = cur_total - prev_total
+        delta_idle = cur_idle - prev_idle
+        if delta_total <= 0:
+            return None
+        busy = max(0.0, min(100.0, (delta_total - delta_idle) * 100.0 / delta_total))
+        return round(busy, 1)
+    except Exception:
+        return None
+
+
+def critical_voice_alert(verdict: dict) -> str:
+    """Short voice-only alert text for critical issues; empty otherwise."""
+    if not isinstance(verdict, dict) or verdict.get("level") != "critical":
+        return ""
+    for item in verdict.get("anomalies") or []:
+        if isinstance(item, dict) and item.get("level") == "critical":
+            metric = str(item.get("metric") or "")
+            if metric == "memory":
+                return "Alert: memory critically high."
+            if metric == "cpu":
+                return "Alert: CPU critically high."
+            if metric == "disk":
+                return "Alert: disk space critically low."
+            if metric == "process":
+                return "Alert: Skyfall memory usage critical."
+            msg = str(item.get("message") or "").strip()
+            if msg:
+                return "Alert: " + " ".join(msg.split()[:7])
+    return "Alert: critical system warning."
 
 
 def _win_memory() -> dict:
@@ -172,6 +299,16 @@ def evaluate(snapshot: dict, thresholds: dict | None = None) -> dict:
         anomalies.append({"metric": "process", "level": "critical",
                           "message": f"Skyfall is using {process:.0f} MB of memory."})
         actions.extend(["trim-working-set", "clear-cache"])
+    cpu = snapshot.get("cpu_percent")
+    if isinstance(cpu, (int, float)):
+        if cpu >= limits["cpu_critical"]:
+            anomalies.append({"metric": "cpu", "level": "critical",
+                              "message": f"CPU use is critically high ({cpu:.0f}%)."})
+            actions.extend(["trim-working-set", "clear-cache"])
+        elif cpu >= limits["cpu_warning"]:
+            anomalies.append({"metric": "cpu", "level": "warning",
+                              "message": f"CPU use is high ({cpu:.0f}%)."})
+            actions.extend(["trim-working-set", "clear-cache"])
     if isinstance(snapshot.get("api_errors"), int) and snapshot["api_errors"] >= limits["api_errors_critical"]:
         anomalies.append({"metric": "api", "level": "warning",
                           "message": "Several model requests failed in a row."})
@@ -447,16 +584,33 @@ def observe_api_error(ctx, event):
 
 async def _monitor(ctx) -> None:
     last_level = "ok"
+    last_alert = ""
     try:
         while not ctx.stopping:
             snapshot = system_summary(getattr(getattr(ctx, "config", None), "data_dir", None))
+            cpu = _sample_cpu_percent()
+            if isinstance(cpu, (int, float)):
+                snapshot["cpu_percent"] = round(cpu, 1)
             snapshot["api_errors"] = recent_api_errors()
+            snapshot["latency"] = latency_summary()
             verdict = evaluate(snapshot)
+            # Critical issues get a brief voice-only alert (once per distinct alert).
+            alert = critical_voice_alert(verdict)
+            if alert and alert != last_alert:
+                try:
+                    ctx.emit("resource.alert", alert[:200], level="critical", snapshot=snapshot)
+                except Exception:
+                    pass
+                last_alert = alert
+            elif verdict["level"] != "critical":
+                last_alert = ""
             if verdict["actions"]:
                 heal_actions = [a for a in verdict["actions"]
                                 if a in ("trim-working-set", "clear-cache", "free-disk-space")]
                 if heal_actions:
                     healed = self_heal(heal_actions)
+                    if healed["actions"]:
+                        _smart_cache.clear()
                     text = " ".join(verdict["messages"])
                     if healed["actions"]:
                         text = (text + " " + " and ".join(healed["actions"]).capitalize() + ".").strip()
