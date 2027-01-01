@@ -88,20 +88,20 @@ static class Theme {
     // The self-test forces each one with Use().
     public static Func<string> Startup=delegate{return AppsUseLightTheme()?"light":"dark";};
 
-    // Look A ("Flight Deck"), from DESIGN.md section 3: token, dark, light.
-    // Dark uses machined Cockpit Slate neutrals with Aviation Signal Amber;
-    // Light uses architectural Instrument Chalk with Signal Vermilion-Amber.
+    // Look A ("Cosmic Violet"), inspired by the dark obsidian-violet glass UI:
+    // Dark uses deep obsidian-violet neutrals with luminous electric-violet Signal;
+    // Light uses soft mist-violet paper with deep royal-violet Signal.
     // Every text pair passes WCAG 4.5:1 in both palettes (pc/tests/test_tokens.py).
     static readonly string[,] LookA={
-        {"Ground",   "#0D0F12", "#F5F5F0"},
-        {"Raised",   "#16191F", "#FFFFFF"},
-        {"Line",     "#262C35", "#DADAD0"},
-        {"Edge",     "#646C78", "#84877F"},
-        {"Ink",      "#F1F3F6", "#121417"},
-        {"InkSoft",  "#9AA3B0", "#525962"},
-        {"InkFaint", "#858F9D", "#606873"},
-        {"Signal",   "#FF9F10", "#C2410C"},
-        {"OnSignal", "#0D0F12", "#FFFFFF"},
+        {"Ground",   "#0E0A14", "#F6F3FA"},
+        {"Raised",   "#191224", "#FFFFFF"},
+        {"Line",     "#2D223E", "#E2DAEE"},
+        {"Edge",     "#6C607E", "#7A6E8C"},
+        {"Ink",      "#F3EFFA", "#1A1426"},
+        {"InkSoft",  "#BCB3CE", "#524765"},
+        {"InkFaint", "#9C93AF", "#655A78"},
+        {"Signal",   "#B07CFF", "#6D28D9"},
+        {"OnSignal", "#0E0A14", "#FFFFFF"},
     };
     // Look B overrides: warm paper and ink, the teal pen as the signal.
     static readonly string[,] LookB={
@@ -224,10 +224,10 @@ static class Theme {
     public const double S1=4, S2=8, S3=12, S4=16, S6=24, S8=32;
     // RadiusSurface also rounds the large buttons and the task field. RadiusPill: the pill
     // (the companion while Live or Drive works) is a capsule, half its height; its buttons too.
-    public static readonly CornerRadius RadiusControl=new CornerRadius(6), RadiusSurface=new CornerRadius(10),
+    public static readonly CornerRadius RadiusControl=new CornerRadius(8), RadiusSurface=new CornerRadius(14),
         RadiusPill=new CornerRadius(24), RadiusPillButton=new CornerRadius(16);
     // A tick box is 16 across, so the control radius would round it into a circle, which reads as a choice of one.
-    public static readonly CornerRadius RadiusCheck=new CornerRadius(4);
+    public static readonly CornerRadius RadiusCheck=new CornerRadius(5);
     public static readonly Thickness Hairline=new Thickness(1), NoBorder=new Thickness(0), Rule=new Thickness(0,0,0,1),
         FocusLine=new Thickness(2), FocusGap=new Thickness(-3);
     // Motion is for a change of state or place only, never decoration, and none when Windows
@@ -300,7 +300,7 @@ static class Theme {
         // live picture (a desk's page is 1280 x 800, so 272 x 170), and the window that shows
         // one desk at full size.
         DeskWidth=960, DeskHeight=760, DeskTileWidth=288, DeskPictureWidth=272, DeskPictureHeight=170, TakeoverWidth=1344, TakeoverHeight=960,
-        ShadowBlur=14, ShadowDepth=3, ShadowOpacity=.22,
+        ShadowBlur=20, ShadowDepth=4, ShadowOpacity=.34,
         // Delegation overlay HUD and the separate background-task monitor (features/Delegation.cs).
         DelegationWidth=360, DelegationMonitorWidth=640, DelegationMonitorHeight=460, DelegationLogHeight=170, DelegationListHeight=150,
         DelegationOpacity=.94, DelegationEdge=S4;
@@ -311,7 +311,7 @@ static class Theme {
     // FontDisplay and FontGlyphs. Call again after Select (Use does both).
     public static void Install(ResourceDictionary r){
         if(Current==null)Select(Startup());
-        foreach(var t in Current.Tokens())r[t.Key]=t.Value;
+        foreach(var t in Current.Tokens()){r[t.Key]=t.Value;r[t.Key+"Color"]=t.Value.Color;}
         foreach(var f in typeof(Theme).GetFields(BindingFlags.Public|BindingFlags.Static)){
             if(f.FieldType==typeof(double) || f.FieldType==typeof(CornerRadius) || f.FieldType==typeof(Thickness))r[f.Name]=f.GetValue(null);
         }

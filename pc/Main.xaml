@@ -207,12 +207,23 @@
   </Style>
  </Window.Resources>
  <!-- About 720 x 470 inside the frame (the 17 December mock-up, pc/DESIGN.md section 9). -->
- <Grid Margin="{DynamicResource WindowPad}">
+ <Grid>
+  <Border IsHitTestVisible="False" Opacity=".35">
+   <Border.Background>
+    <RadialGradientBrush Center="0.5,0.12" GradientOrigin="0.5,0.08" RadiusX="0.65" RadiusY="0.55">
+     <GradientStop Color="{DynamicResource LineColor}" Offset="0"/>
+     <GradientStop Color="Transparent" Offset="1"/>
+    </RadialGradientBrush>
+   </Border.Background>
+  </Border>
+  <Grid Margin="{DynamicResource WindowPad}">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
   <Border BorderThickness="{DynamicResource Rule}" BorderBrush="{DynamicResource Line}" Padding="{DynamicResource HeaderPad}">
    <DockPanel LastChildFill="False">
     <StackPanel Orientation="Horizontal">
-     <Path Fill="{DynamicResource Ink}" Data="M0,1 L29,1 L24,8 L5,8 Z M7,11 L23,11 L18,18 L12,18 Z M13,21 L18,21 L15.5,25 Z" VerticalAlignment="Center"/>
+     <Border Width="{DynamicResource SendSize}" Height="{DynamicResource SendSize}" CornerRadius="{DynamicResource RadiusPillButton}" Background="{DynamicResource Raised}" BorderBrush="{DynamicResource Line}" BorderThickness="{DynamicResource Hairline}" VerticalAlignment="Center">
+      <Path Fill="{DynamicResource Ink}" Data="M0,1 L29,1 L24,8 L5,8 Z M7,11 L23,11 L18,18 L12,18 Z M13,21 L18,21 L15.5,25 Z" Stretch="Uniform" Margin="{DynamicResource TipPad}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Border>
      <TextBlock Text="Skyfall" Margin="{DynamicResource Before}" VerticalAlignment="Center" FontWeight="SemiBold"/>
     </StackPanel>
     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -389,5 +400,6 @@
     </StackPanel>
    </Border>
   </Grid>
+ </Grid>
  </Grid>
 </Window>
