@@ -20,7 +20,9 @@
   --mint:#8df2c2; --cyan:#58c8ff; --green:#42e0a3;
   --amber:#f5c26b; --red:#ff7d7d;
   --radius:12px;
-  --shadow-window:0 44px 110px rgba(0,0,0,.6), 0 8px 28px rgba(0,0,0,.4);
+  --win-radius:clamp(20px,2.6vw,36px);
+  --shell-radius:clamp(15px,1.9vw,24px);
+  --shadow-window:0 36px 90px rgba(0,0,0,.62), 0 10px 30px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.07);
   --shadow-pop:0 22px 54px rgba(0,0,0,.55);
   --font:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono","Cascadia Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -41,7 +43,7 @@
   --teal:#0d9f8b; --teal-soft:rgba(13,159,139,.12);
   --mint:#12a67e; --cyan:#1e8fd4; --green:#10a56f;
   --amber:#a97616; --red:#cc4646;
-  --shadow-window:0 36px 90px rgba(28,58,64,.28), 0 6px 22px rgba(28,58,64,.14);
+  --shadow-window:0 32px 80px rgba(28,58,64,.26), 0 8px 22px rgba(28,58,64,.14), inset 0 1px 0 rgba(255,255,255,.9);
   --shadow-pop:0 20px 46px rgba(28,58,64,.22);
   --scene:
     radial-gradient(1100px 680px at 6% 2%, #d5e2e6 0%, rgba(213,226,230,0) 62%),
@@ -72,14 +74,15 @@ button{background:none;border:none;cursor:pointer}
 
 /* ---------- scene + floating window ---------- */
 .scene{
-  height:100vh; width:100%; padding:clamp(12px,6.6vh,82px) clamp(12px,4.9vw,96px);
+  height:100vh; width:100%; padding:clamp(14px,5.2vh,58px) clamp(14px,4.4vw,80px);
   background:var(--scene); display:flex; align-items:center; justify-content:center;
   position:relative; overflow:hidden; transition:background .35s ease;
 }
 .window{
   position:relative; width:100%; height:100%; max-width:1726px; max-height:913px;
-  background:var(--win-bg); border:1px solid var(--win-border); border-radius:14px;
+  background:var(--win-bg); border:1px solid var(--win-border); border-radius:var(--win-radius);
   box-shadow:var(--shadow-window); display:flex; flex-direction:column; overflow:hidden;
+  isolation:isolate; transform:translateZ(0);
   transition:background .35s ease,border-color .35s ease;
 }
 .sparkle{position:absolute;right:clamp(8px,2.6vw,52px);bottom:clamp(4px,1.6vh,20px);
@@ -91,9 +94,11 @@ button{background:none;border:none;cursor:pointer}
 /* ---------- title bar ---------- */
 .titlebar{
   height:64px; flex-shrink:0; display:flex; align-items:center; gap:14px;
-  padding:0 26px; border-bottom:1px solid var(--line); position:relative; z-index:40;
-  background:linear-gradient(180deg,rgba(255,255,255,.018),transparent);
+  padding:0 28px; position:relative; z-index:40;
+  background:linear-gradient(180deg,rgba(255,255,255,.022),transparent);
 }
+.titlebar::after{content:""; position:absolute; left:26px; right:26px; bottom:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--line) 8%,var(--line) 92%,transparent)}
 [data-theme="light"] .titlebar{background:linear-gradient(180deg,rgba(255,255,255,.5),transparent)}
 .brand-wrap{display:flex;align-items:center;gap:9px;flex-shrink:0;padding:4px 2px;border-radius:8px}
 .brand{font-size:19px;font-weight:800;letter-spacing:.015em;color:var(--text)}
@@ -139,7 +144,7 @@ button{background:none;border:none;cursor:pointer}
 /* ---------- command palette ---------- */
 .palette{
   position:absolute;top:44px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 36px));
-  background:var(--win-bg);border:1px solid var(--line-2);border-radius:12px;box-shadow:var(--shadow-pop);
+  background:var(--win-bg);border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--shadow-pop);
   padding:6px;display:none;max-height:min(420px,60vh);overflow-y:auto;z-index:100;
 }
 .palette.open{display:block;animation:popIn .16s ease-out both}
@@ -331,9 +336,10 @@ button{background:none;border:none;cursor:pointer}
 
 /* ---------- inspector slide-over ---------- */
 .inspector{
-  position:absolute;top:64px;right:0;bottom:0;width:min(372px,92%);z-index:60;
-  background:var(--win-bg);border-left:1px solid var(--line-2);box-shadow:-24px 0 60px rgba(0,0,0,.45);
-  transform:translateX(103%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
+  position:absolute;top:78px;right:16px;bottom:16px;width:min(380px,calc(100% - 32px));z-index:60;
+  background:var(--win-bg);border:1px solid var(--line-2);border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow-pop), inset 0 1px 0 rgba(255,255,255,.06);
+  transform:translateX(calc(100% + 28px));transition:transform .32s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
 }
 [data-theme="light"] .inspector{box-shadow:-24px 0 50px rgba(20,55,60,.16)}
 .inspector.open{transform:none}
@@ -380,10 +386,11 @@ html[data-density="compact"] .quick-group{margin-top:14px}
   .cards{width:min(720px,calc(100% - 56px))}
 }
 @media(max-width:900px){
-  .scene{padding:10px}
-  .window{border-radius:12px}
-  .titlebar{padding:0 16px;height:56px;gap:10px}
-  .inspector{top:56px}
+  .scene{padding:10px 12px}
+  .window{border-radius:22px}
+  .titlebar{padding:0 18px;height:56px;gap:10px}
+  .titlebar::after{left:16px;right:16px}
+  .inspector{top:66px;right:10px;bottom:10px;width:min(380px,calc(100% - 20px));border-radius:20px}
   .live{letter-spacing:.12em;font-size:9.5px;margin-left:2px}
   .sub{padding:16px 18px 22px}
   .two-col,.explain-grid{grid-template-columns:1fr}
@@ -413,6 +420,350 @@ html[data-density="compact"] .quick-group{margin-top:14px}
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
+
+
+/* ---------- settings: Zyricon-style control window ---------- */
+:root{
+  --violet:#8a6bff; --violet-2:#b9a6ff; --violet-deep:#4a2fd0;
+  --violet-soft:rgba(138,107,255,.14); --violet-line:rgba(138,107,255,.38);
+  --shell-bg:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.012));
+}
+[data-theme="light"]{
+  --violet:#6a48f0; --violet-2:#5a3ad8; --violet-deep:#4a2fd0;
+  --violet-soft:rgba(106,72,240,.10); --violet-line:rgba(106,72,240,.32);
+  --shell-bg:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.52));
+}
+.settings-view{padding:14px 16px 16px;overflow:hidden;background:var(--page-glow),transparent}
+.z-shell{flex:1;min-height:0;display:grid;grid-template-columns:236px minmax(0,1fr);gap:12px;transition:grid-template-columns .22s ease}
+.z-side{
+  min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  background:var(--shell-bg);border:1px solid var(--line);border-radius:22px;padding:14px 12px 12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+[data-theme="light"] .z-side,[data-theme="light"] .z-main{box-shadow:0 8px 24px rgba(20,55,60,.06)}
+.z-brand{display:flex;align-items:center;gap:9px;padding:2px 4px 12px;flex-shrink:0}
+.z-orb{width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 32% 28%,#efe8ff 0%,#a48cff 34%,#6a4bea 62%,#2f1c8c 100%);
+  box-shadow:0 0 14px rgba(138,107,255,.55),inset 0 1px 2px rgba(255,255,255,.55)}
+.z-brand-name{font-size:15px;font-weight:800;letter-spacing:-.01em;flex:1;color:var(--text)}
+.z-collapse{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--dim);border:1px solid var(--line);flex-shrink:0;transition:.15s}
+.z-collapse:hover{color:var(--text);border-color:var(--line-2);background:var(--surface)}
+.z-collapse .i{width:14px;height:14px}
+.z-new{display:flex;align-items:center;justify-content:center;gap:8px;height:38px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,#9a7dff 0%,#6a4bea 55%,#4a2fd0 100%);color:#fff;font-size:12.5px;font-weight:700;
+  box-shadow:0 10px 22px rgba(74,47,208,.34),inset 0 1px 0 rgba(255,255,255,.28);margin-bottom:4px;transition:.16s}
+.z-new:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.z-new .i{width:15px;height:15px}
+.z-label{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:13px 8px 5px;flex-shrink:0}
+.z-nav{display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.z-item{display:flex;align-items:center;gap:9px;height:33px;padding:0 10px;border-radius:11px;font-size:12.5px;color:var(--text-2);text-align:left;transition:background .15s,color .15s;white-space:nowrap}
+.z-item .i{width:16px;height:16px;color:var(--dim);transition:color .15s}
+.z-item:hover{background:var(--surface);color:var(--text)}
+.z-item:hover .i{color:var(--text-2)}
+.z-item.active{background:linear-gradient(90deg,var(--violet-soft),rgba(54,223,194,.07));color:var(--text);font-weight:600;
+  box-shadow:inset 0 0 0 1px var(--violet-line)}
+.z-item.active .i{color:var(--violet-2)}
+.z-tag{margin-left:auto;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--teal);border:1px solid rgba(54,223,194,.35);background:var(--teal-soft);border-radius:6px;padding:1px 5px}
+.z-promo{margin-top:auto;border:1px solid var(--line);border-radius:18px;padding:12px;flex-shrink:0;
+  background:linear-gradient(160deg,var(--violet-soft) 0%,rgba(54,223,194,.05) 55%,transparent 100%)}
+.z-promo-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--violet-soft);
+  color:var(--violet-2);border:1px solid var(--violet-line);margin-bottom:8px}
+.z-promo-ic .i{width:15px;height:15px}
+.z-promo h4{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.3}
+.z-promo p{font-size:11px;color:var(--dim);line-height:1.5;margin:4px 0 10px}
+.z-promo button{width:100%;height:32px;border-radius:12px;background:linear-gradient(135deg,#9a7dff,#5b3ce0);color:#fff;
+  font-size:12px;font-weight:700;box-shadow:0 6px 16px rgba(74,47,208,.3);transition:.16s}
+.z-promo button:hover{filter:brightness(1.08)}
+
+/* collapsed sidebar */
+.z-shell.collapsed{grid-template-columns:68px minmax(0,1fr)}
+.z-shell.collapsed .z-brand{flex-direction:column;gap:7px;padding:2px 0 10px}
+.z-shell.collapsed .z-brand-name,.z-shell.collapsed .z-item span,.z-shell.collapsed .z-label,.z-shell.collapsed .z-tag,
+.z-shell.collapsed .z-new span,.z-shell.collapsed .z-promo h4,.z-shell.collapsed .z-promo p,.z-shell.collapsed .z-promo button{display:none}
+.z-shell.collapsed .z-new,.z-shell.collapsed .z-item{justify-content:center;padding:0}
+.z-shell.collapsed .z-item{height:36px}
+.z-shell.collapsed .z-promo{padding:7px;display:flex;justify-content:center}
+.z-shell.collapsed .z-promo-ic{margin:0}
+
+.z-main{
+  min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--shell-bg);border:1px solid var(--line);border-radius:22px;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+}
+.z-main::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(520px 260px at 50% 0%,rgba(138,107,255,.10),transparent 70%)}
+.z-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px 6px;position:relative;z-index:2;flex-shrink:0}
+.z-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.z-pill{display:inline-flex;align-items:center;gap:7px;height:34px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);padding:0 13px;font-size:12px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:.16s}
+.z-pill:hover{border-color:var(--line-2);color:var(--text);background:var(--surface-2)}
+.z-pill .i{width:14px;height:14px;color:var(--dim)}
+.z-pill.accent{border-color:var(--violet-line);background:var(--violet-soft);color:var(--text)}
+.z-pill.accent .i{color:var(--violet-2)}
+.z-mode-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(66,224,163,.85);flex-shrink:0}
+.z-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 18px 20px;position:relative;z-index:1;scrollbar-gutter:stable}
+.z-panel{display:none}
+.z-panel.active{display:block;animation:viewIn .24s ease-out both}
+
+/* overview hero */
+.z-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(10px,3.4vh,34px) 8px 14px}
+.z-bigorb{width:clamp(66px,7.2vw,92px);height:clamp(66px,7.2vw,92px);border-radius:50%;position:relative;flex-shrink:0;
+  background:
+    radial-gradient(circle at 34% 28%,rgba(255,255,255,.92) 0%,rgba(214,198,255,.75) 16%,rgba(150,122,255,.85) 40%,rgba(84,56,214,.95) 68%,rgba(34,18,96,1) 100%);
+  box-shadow:0 0 0 1px rgba(185,166,255,.35),0 14px 40px rgba(96,68,240,.45),0 0 70px rgba(138,107,255,.35),inset 0 2px 6px rgba(255,255,255,.45),inset 0 -10px 24px rgba(20,10,70,.55);
+  animation:orbFloat 6s ease-in-out infinite;
+}
+.z-bigorb::before{content:"";position:absolute;inset:-18%;border-radius:50%;z-index:-1;
+  background:conic-gradient(from 120deg,rgba(138,107,255,.0),rgba(138,107,255,.35),rgba(54,223,194,.22),rgba(138,107,255,0) 70%);
+  filter:blur(14px);animation:orbSpin 14s linear infinite}
+.z-bigorb::after{content:"";position:absolute;left:22%;top:16%;width:30%;height:20%;border-radius:50%;background:rgba(255,255,255,.65);filter:blur(6px);transform:rotate(-24deg)}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+body[data-depth="off"] .z-bigorb,html[data-depth="off"] .z-bigorb{animation:none;box-shadow:0 0 0 1px rgba(185,166,255,.3),0 10px 26px rgba(96,68,240,.32)}
+.z-title{font-size:clamp(20px,2.5vw,30px);font-weight:800;letter-spacing:-.022em;line-height:1.18;color:var(--text);margin-top:16px;text-wrap:balance}
+.z-chips{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
+.z-chip{display:inline-flex;align-items:center;gap:6px;height:32px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);padding:0 13px;font-size:12px;font-weight:500;color:var(--text-2);transition:.16s;white-space:nowrap}
+.z-chip .i{width:14px;height:14px;color:var(--violet-2)}
+.z-chip:hover{border-color:var(--line-2);color:var(--text);background:var(--surface-2);transform:translateY(-1px)}
+.z-anticipate{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:14px;max-width:680px;
+  padding:7px 9px 7px 12px;border-radius:14px;border:1px solid var(--violet-line);background:linear-gradient(90deg,var(--violet-soft),rgba(54,223,194,.05));
+  font-size:12px;color:var(--text-2)}
+.z-anticipate.off{display:none}
+.z-anti-dot{width:6px;height:6px;border-radius:50%;background:var(--violet-2);box-shadow:0 0 8px var(--violet);animation:pulse 1.6s ease infinite;flex-shrink:0}
+.z-anti-text{flex:1;min-width:160px;text-align:left}
+.z-anti-text b{color:var(--text);font-weight:600}
+.z-anti-acts{display:inline-flex;gap:5px}
+.z-anti-acts button{height:24px;border-radius:999px;padding:0 9px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--text-2)}
+.z-anti-acts button:first-child{background:var(--violet);border-color:transparent;color:#fff}
+.z-anti-acts button:hover{filter:brightness(1.1)}
+.z-composer{width:min(700px,100%);margin-top:15px;text-align:left;border-radius:22px;border:1px solid var(--line-2);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));padding:11px 11px 9px;
+  box-shadow:0 18px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
+[data-theme="light"] .z-composer{background:linear-gradient(180deg,#ffffff,#f5f9f9);box-shadow:0 14px 34px rgba(20,55,60,.10)}
+.z-composer:focus-within{border-color:var(--violet-line);box-shadow:0 18px 44px rgba(0,0,0,.28),0 0 0 3px var(--violet-soft)}
+[data-theme="light"] .z-composer:focus-within{box-shadow:0 14px 34px rgba(20,55,60,.10),0 0 0 3px var(--violet-soft)}
+.z-prompt{display:flex;align-items:center;gap:10px;padding:3px 7px 2px}
+.z-prompt .i{width:17px;height:17px;color:var(--violet-2)}
+.z-prompt input{flex:1;min-width:0;height:30px;background:none;border:none;outline:none;font-size:14px;color:var(--text);letter-spacing:-.005em}
+.z-prompt input::placeholder{color:var(--dim)}
+.z-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.z-tool{display:inline-flex;align-items:center;gap:6px;height:30px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);padding:0 11px;font-size:11.5px;font-weight:600;color:var(--dim);transition:.16s;white-space:nowrap}
+.z-tool .i{width:13px;height:13px}
+.z-tool:hover{color:var(--text);border-color:var(--line-2);background:var(--surface-2)}
+.z-send-row{margin-left:auto;display:flex;align-items:center;gap:7px}
+.z-mic{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--text-2);transition:.16s}
+.z-mic:hover{color:var(--text);border-color:var(--line-2)}
+.z-mic .i{width:15px;height:15px}
+.z-send{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#a58bff 0%,#6a4bea 52%,#4a2fd0 100%);
+  box-shadow:0 8px 20px rgba(74,47,208,.4),inset 0 1px 0 rgba(255,255,255,.35);transition:.16s}
+.z-send .i{width:16px;height:16px;stroke-width:2.1}
+.z-send:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.z-send:active{transform:translateY(0)}
+.z-cards{width:min(780px,100%);margin:16px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.z-card{text-align:left;display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:18px;
+  padding:13px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  transition:transform .18s,border-color .18s,background .18s;position:relative;overflow:hidden}
+[data-theme="light"] .z-card{background:linear-gradient(180deg,#ffffff,#f6fafa)}
+.z-card:hover{transform:translateY(-3px);border-color:var(--violet-line);background:var(--surface-2)}
+[data-theme="light"] .z-card:hover{background:#fff}
+.z-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.z-card-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--violet-2);
+  background:var(--violet-soft);border:1px solid var(--violet-line)}
+.z-card-ic .i{width:16px;height:16px}
+.z-card-badge{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--surface)}
+.z-card h4{font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.005em}
+.z-card p{font-size:11.5px;color:var(--dim);line-height:1.5}
+
+/* section header + panels */
+.z-sec{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.z-sec h2{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;letter-spacing:-.015em;color:var(--text)}
+.z-sec h2 .i{width:19px;height:19px;color:var(--violet-2)}
+.z-sec p{font-size:12px;color:var(--dim);margin-top:3px;max-width:640px;line-height:1.5}
+.z-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:12px}
+.z-card-panel{border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
+[data-theme="light"] .z-card-panel{background:linear-gradient(180deg,#ffffff,#f7fbfb)}
+.z-card-panel h3{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);
+  margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.z-card-panel > h3 + .hint{margin-top:-3px;margin-bottom:9px}
+.z-card-panel code{font-family:var(--mono);font-size:10.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px;color:var(--text-2)}
+.z-span{grid-column:1/-1}
+.seg{display:inline-flex;padding:3px;border-radius:11px;border:1px solid var(--line);background:var(--surface);gap:2px;flex-shrink:0}
+.seg button{height:26px;padding:0 12px;border-radius:8px;font-size:11.5px;font-weight:600;color:var(--dim);transition:.15s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--violet-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--violet-line)}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* equaliser */
+.eq{display:flex;align-items:center;gap:3px;height:34px;margin:2px 0 10px}
+.eq i{flex:1;height:30%;border-radius:2px;background:linear-gradient(180deg,var(--violet-2),var(--teal));animation:eqBar 1.05s ease-in-out infinite alternate;opacity:.85}
+.eq i:nth-child(2n){animation-duration:.8s;animation-delay:-.3s}
+.eq i:nth-child(3n){animation-duration:1.25s;animation-delay:-.6s}
+.eq i:nth-child(5n+1){animation-delay:-.15s;background:linear-gradient(180deg,var(--teal),var(--cyan))}
+@keyframes eqBar{from{height:16%}to{height:100%}}
+
+/* mcp rows, permissions, verification */
+.mcp-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mcp-row:last-of-type{border-bottom:none}
+.r-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--surface);border:1px solid var(--line);color:var(--violet-2)}
+.r-ic .i{width:15px;height:15px}
+.r-main{flex:1;min-width:0}
+.r-title{font-size:12.5px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-sub{font-size:11px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.perm-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.perm-row:last-of-type{border-bottom:none}
+.pr-name{flex:1;min-width:0;font-size:12px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shield-preview{border:1px solid var(--line);border-radius:13px;background:var(--bg-2);padding:8px 10px;margin-bottom:8px;display:flex;flex-direction:column;gap:5px}
+[data-theme="light"] .shield-preview{background:#fff}
+.sp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px}
+.sp-k{color:var(--muted);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;flex-shrink:0}
+.sp-v{font-family:var(--mono);font-size:11px;color:var(--text-2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-v.redacted{color:var(--text);background:var(--violet-soft);border:1px solid var(--violet-line);border-radius:6px;padding:0 6px;transition:.2s}
+.sp-v.redacted.unmasked{background:transparent;border-color:transparent;color:var(--amber);padding:0 6px}
+.verify-item{border:1px solid var(--line);border-radius:13px;margin-bottom:8px;overflow:hidden;background:var(--surface)}
+.verify-item:last-child{margin-bottom:0}
+.v-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 11px;text-align:left;
+  font-size:12px;font-weight:600;color:var(--text);transition:background .15s}
+.v-head:hover{background:var(--surface-2)}
+.v-claim{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-body{display:none;padding:0 11px 10px;font-size:11.5px;color:var(--dim);line-height:1.55}
+.verify-item.open .v-body{display:block}
+.digest-pill{display:inline-flex;align-items:center;gap:6px;height:30px;border-radius:999px;border:1px solid var(--violet-line);
+  background:var(--violet-soft);color:var(--text);padding:0 11px;font-size:11.5px;font-weight:600;white-space:nowrap;transition:.18s}
+.digest-pill .i{width:13px;height:13px;color:var(--violet-2)}
+.digest-pill.done{border-color:rgba(66,224,163,.35);background:rgba(66,224,163,.08);color:var(--dim)}
+.timeline{position:relative;height:26px;border-radius:9px;background:var(--surface);border:1px solid var(--line);margin-bottom:4px;overflow:hidden}
+.tl{position:absolute;top:4px;bottom:4px;border-radius:5px}
+.tl.deep{background:linear-gradient(90deg,var(--violet),#5f46e6)}
+.tl.light{background:var(--teal-soft);border:1px solid rgba(54,223,194,.35)}
+.tl-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:8px}
+
+/* recovery banner / pipeline / self-heal / maintenance */
+.recovery{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--violet-line);border-radius:18px;
+  padding:12px 14px;margin-bottom:12px;background:linear-gradient(120deg,var(--violet-soft),rgba(54,223,194,.05))}
+.recovery.off{display:none}
+.rec-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--violet-soft);border:1px solid var(--violet-line);color:var(--violet-2)}
+.rec-ic .i{width:17px;height:17px}
+.rec-main{flex:1;min-width:200px}
+.rec-title{font-size:13px;font-weight:700;color:var(--text)}
+.rec-sub{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.45}
+.rec-tl{display:flex;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap}
+.rec-tl i{width:22px;height:4px;border-radius:2px;background:var(--line-2)}
+.rec-tl i.done{background:var(--green)}
+.rec-tl i.now{background:var(--violet-2);box-shadow:0 0 8px var(--violet)}
+.rec-tl span{font-size:10.5px;color:var(--muted);margin-left:6px;font-family:var(--mono)}
+.rec-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pipe{display:flex;flex-direction:column}
+.pipe-step{display:flex;gap:12px;padding:7px 0;position:relative}
+.pipe-step:not(:last-child)::before{content:"";position:absolute;left:8px;top:24px;bottom:-4px;width:2px;background:var(--line)}
+.pipe-step.done:not(:last-child)::before{background:rgba(66,224,163,.45)}
+.pipe-node{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);background:var(--win-bg);flex-shrink:0;margin-top:1px;z-index:1;display:grid;place-items:center;transition:.2s}
+.pipe-step.done .pipe-node{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(66,224,163,.45)}
+.pipe-step.active .pipe-node{border-color:var(--violet-2);box-shadow:0 0 0 4px var(--violet-soft)}
+.pipe-step.active .pipe-node::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--violet-2);animation:pulse 1.2s ease infinite}
+.pipe-step.paused .pipe-node{border-color:var(--amber)}
+.pipe-step.cancelled .pipe-node{border-color:var(--red)}
+.pipe-step.skipped .pipe-node{border-style:dashed}
+.pipe-step.skipped .pt{color:var(--muted);text-decoration:line-through}
+.pipe-step.skipped{opacity:.6}
+.pt{font-size:12.5px;font-weight:600;color:var(--text)}
+.ps{font-size:11px;color:var(--muted);margin-top:1px;line-height:1.45}
+.pipe-step:not(.done):not(.active) .pt{color:var(--dim);font-weight:500}
+.pipe-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--dim);margin-top:5px;font-family:var(--mono)}
+.pipe-controls{display:flex;gap:8px;flex-wrap:wrap}
+.fix-card{border:1px solid rgba(245,194,107,.32);background:rgba(245,194,107,.07);border-radius:14px;padding:10px 12px;margin-top:12px}
+.fix-card.off{display:none}
+.fix-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fix-text{flex:1;font-size:11.5px;color:var(--text-2);min-width:160px;line-height:1.45}
+.fix-diff{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.fix-diff span:last-child{color:var(--green)}
+.maint{margin-top:8px}
+.maint summary{cursor:pointer;font-size:11.5px;color:var(--dim);padding:4px 0;font-weight:600}
+.maint summary:hover{color:var(--text)}
+.maint[open] .term{margin-top:6px}
+.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mode-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);font-size:11px;font-weight:500;color:var(--dim);transition:.16s}
+.mode-btn .i{width:17px;height:17px}
+.mode-btn:hover{color:var(--text);border-color:var(--line-2)}
+.mode-btn.on{color:var(--text);border-color:var(--violet-line);background:var(--violet-soft);font-weight:700}
+.mode-btn.on .i{color:var(--violet-2)}
+
+/* routines, memory, chips, gesture, drop zone, widgets */
+.routine{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:.18s}
+.routine.enabled{border-color:rgba(66,224,163,.35);background:rgba(66,224,163,.06)}
+.routine .routine-acts{display:flex;gap:6px}
+.ctx-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 6px 4px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text-2)}
+.ctx-chip button{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:13px;line-height:1;transition:.15s}
+.ctx-chip button:hover{color:var(--red);background:rgba(255,125,125,.12)}
+.gesture-pad{position:relative;height:150px;border-radius:16px;border:1px dashed var(--line-2);overflow:hidden;touch-action:none;cursor:crosshair;
+  background:radial-gradient(circle at 50% 50%,var(--surface),var(--bg-2))}
+.gesture-pad.rec{border-color:var(--violet-line);box-shadow:inset 0 0 0 2px var(--violet-soft)}
+.gesture-pad svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gestureTrail{fill:none;stroke:var(--violet-2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(138,107,255,.7))}
+.gp-hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 22px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.gesture-pad.has-trail .gp-hint{opacity:0}
+.gp-radial{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;width:92px;height:92px;border-radius:50%;
+  border:1px solid var(--violet-line);background:radial-gradient(circle,rgba(138,107,255,.34),rgba(138,107,255,.08) 70%);
+  display:grid;place-items:center;text-align:center;font-size:10.5px;font-weight:700;color:var(--text);padding:8px;pointer-events:none;transition:.2s}
+.gp-radial.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.drop-zone{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:16px;border:1.5px dashed var(--line-2);background:var(--surface);
+  color:var(--text-2);font-size:12.5px;line-height:1.4;transition:.18s;cursor:pointer}
+.drop-zone .i{width:26px;height:26px;color:var(--violet-2);flex-shrink:0}
+.drop-zone small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.drop-zone:hover,.drop-zone.hot{border-color:var(--violet-line);background:var(--violet-soft)}
+.drop-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.widget-row{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.widget-row .r-main{flex:1;min-width:0}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(66,224,163,.85);flex-shrink:0}
+
+/* settings responsive */
+@media(max-width:1120px){
+  .z-grid{grid-template-columns:1fr}
+  .z-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:940px){
+  .z-shell{grid-template-columns:64px minmax(0,1fr)}
+  .z-side{padding:10px 8px 10px}
+  .z-brand{flex-direction:column;gap:7px;padding:2px 0 10px}
+  .z-brand-name,.z-item span,.z-label,.z-tag,.z-new span,.z-promo h4,.z-promo p,.z-promo button{display:none}
+  .z-new,.z-item{justify-content:center;padding:0}
+  .z-item{height:36px}
+  .z-promo{padding:7px;display:flex;justify-content:center}
+  .z-promo-ic{margin:0}
+  .z-shell.collapsed{grid-template-columns:64px minmax(0,1fr)}
+  .z-card-panel .z-grid{grid-template-columns:1fr !important}
+  .settings-view{padding:10px}
+  .z-body{padding:2px 12px 16px}
+  .z-top{padding:10px 12px 4px}
+  .z-cards{grid-template-columns:1fr;gap:8px}
+  .z-card{padding:11px 12px}
+  .z-title{margin-top:12px}
+  .z-bigorb{width:64px;height:64px}
+  .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .z-top .z-pill{padding:0 10px;font-size:11.5px}
+  .z-top-right{gap:6px}
+  .z-hero{padding:8px 0 10px}
+  .z-chips{gap:6px}
+  .z-anticipate{padding:7px 8px}
+  .z-tool{padding:0 9px}
+  .z-grid{gap:10px}
+  .z-card-panel{padding:12px}
+}
+html[data-density="compact"] .z-card-panel{padding:11px 13px}
+html[data-density="compact"] .z-card{padding:10px 12px}
+html[data-density="compact"] .z-item{height:30px}
+html[data-density="compact"] .set-row{padding:6px 0}
 
 </style>
 </head>
@@ -445,6 +796,29 @@ html[data-density="compact"] .quick-group{margin-top:14px}
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"/><path d="M12 16c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5Z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.8"/><path d="M9.5 4.5v15"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.4A7.5 7.5 0 1 1 20 11.5Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M17 6h3M4 12h2M11 12h9M4 18h10M18 18h2"/><circle cx="14.5" cy="6" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-.9.7-1.6 1.7-1.6h1.9a4.2 4.2 0 0 0 4.2-4.2c0-3.8-3.8-6.8-8.5-6.8Z"/><circle cx="8.3" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="11.4" cy="7.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="9.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0V8ZM12 17v4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="6" height="5" rx="1.4"/><rect x="14.5" y="4.5" width="6" height="5" rx="1.4"/><rect x="9" y="14.5" width="6" height="5" rx="1.4"/><path d="M9.5 7h5M6.5 9.5v2.5h11V9.5M12 12v2.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5a2 2 0 0 1 2-2h1.6l1.2-1.8h6.4L16.4 6.5H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 13.5h.01M9.5 13.5h5M17 13.5h.5"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20 11.5-8.6 8.6a5 5 0 0 1-7.1-7.1l8.9-8.9a3.4 3.4 0 0 1 4.8 4.8l-8.7 8.7a1.8 1.8 0 0 1-2.6-2.6l8-8"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6Z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.5 1 1.2 1 2h5.6c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><circle cx="9" cy="10" r="1.5"/><path d="m20 15.5-4.5-4.5L5.5 20"/></symbol>
+    <symbol id="i-gesture" viewBox="0 0 24 24"><path d="M3.5 15.5c3-8 6.5-8 8.5 0s5.5 8 8.5 0"/><circle cx="8.2" cy="6.8" r="1.6"/></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.5 7 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.5 9 7.5 12 3.5Z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7 6.5a7 7 0 1 0 10 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-revert" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h10.5a4.5 4.5 0 0 1 0 9H12"/></symbol>
+    <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
   </defs>
 </svg>
 
@@ -477,6 +851,7 @@ html[data-density="compact"] .quick-group{margin-top:14px}
         </div>
         <button class="bare-btn" id="micTop" title="Push to talk" aria-label="Push to talk"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></button>
         <button class="bare-btn" id="inspToggle" title="System status and live inspector" aria-label="System status and live inspector"><svg class="i" aria-hidden="true"><use href="#i-status"/></svg></button>
+        <button class="bare-btn" id="settingsTop" title="Settings" aria-label="Open settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
         <div class="clock" id="clock">10:42 AM</div>
       </div>
     </header>
@@ -605,47 +980,607 @@ html[data-density="compact"] .quick-group{margin-top:14px}
         </div>
       </section>
 
-      <!-- SETTINGS -->
-      <section class="view sub" data-view="settings" aria-label="Settings">
-        <div class="sub-head">
-          <button class="back-btn" data-home><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Home</button>
-          <div class="sub-title">Settings<span>Voice, aliases, tone and safety</span></div>
-        </div>
-        <div class="two-col">
-          <div class="panel">
-            <h3><span>Custom voice aliases</span><span class="badge" id="aliasCount">2 / 20</span></h3>
-            <div id="aliasList"></div>
-            <div class="alias-add">
-              <input id="aliasKey" placeholder="trigger phrase" aria-label="Alias trigger phrase">
-              <input id="aliasVal" placeholder="what it should do" aria-label="Alias action">
-              <button class="btn primary" id="aliasAdd">Add</button>
+      <!-- SETTINGS — Zyricon-style control window -->
+      <section class="view settings-view" data-view="settings" aria-label="Settings and control center">
+        <div class="z-shell" id="zShell">
+
+          <!-- ============ SIDEBAR ============ -->
+          <aside class="z-side" aria-label="Settings navigation">
+            <div class="z-brand">
+              <span class="z-orb" aria-hidden="true"></span>
+              <span class="z-brand-name">Skyfall</span>
+              <button class="z-collapse" id="zCollapse" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg></button>
             </div>
-            <div class="hint">Aliases are guidance only &mdash; they never approve a step, skip a confirmation, or override the safety gate.</div>
-          </div>
+            <button class="z-new" id="zHome" title="Start a new chat on Home"><svg class="i" aria-hidden="true"><use href="#i-plus-circle"/></svg><span>New Chat</span></button>
 
-          <div class="panel">
-            <h3>Voice tone</h3>
-            <div class="tone-row"><label for="voicePreset">Preset</label>
-              <select class="field" id="voicePreset"><option>Friendly</option><option>Calm</option><option>Lively</option><option>Professional</option></select></div>
-            <div class="tone-row"><label for="pitch">Pitch</label><input type="range" id="pitch" min="-5" max="5" value="0"><span class="val" id="pitchVal">0</span></div>
-            <div class="tone-row"><label for="speed">Speed</label><input type="range" id="speed" min="0.7" max="1.5" step="0.05" value="1"><span class="val" id="speedVal">1.0</span></div>
-            <div class="tone-row"><label for="warmth">Warmth</label><input type="range" id="warmth" min="0" max="100" value="60"><span class="val" id="warmthVal">60</span></div>
-            <div class="hint">Current voice: <b id="toneName" style="color:var(--text)">Friendly</b> &middot; replies stay short and adapt to the moment.</div>
-          </div>
+            <div class="z-label">Features</div>
+            <nav class="z-nav" aria-label="Settings features">
+              <button class="z-item active" data-zsec="overview"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg><span>Overview</span></button>
+              <button class="z-item" data-zsec="voice"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Voice &amp; Audio</span></button>
+              <button class="z-item" data-zsec="appearance"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg><span>Appearance</span></button>
+              <button class="z-item" data-zsec="privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span>Privacy &amp; Security</span></button>
+              <button class="z-item" data-zsec="notifications"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span>Notifications</span></button>
+              <button class="z-item" data-zsec="integrations"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg><span>Integrations</span></button>
+            </nav>
 
-          <div class="panel">
-            <h3><span>Privacy and safety guards</span><span class="badge ok">Persistent</span></h3>
-            <div class="set-row"><div><div class="sl">Confirm before acting</div><div class="sd">Irreversible actions always ask first</div></div><div class="toggle on" data-toggle="safetyConfirm" role="switch" tabindex="0"></div></div>
-            <div class="set-row"><div><div class="sl">Block credential exfiltration</div><div class="sd">Deny uploads of keys, .env files and cookies</div></div><div class="toggle on" data-toggle="safetyExfil" role="switch" tabindex="0"></div></div>
-            <div class="set-row"><div><div class="sl">Local speech-to-text only</div><div class="sd">Audio never leaves this PC</div></div><div class="toggle on" data-toggle="safetyLocal" role="switch" tabindex="0"></div></div>
-            <div class="set-row"><div><div class="sl">Read-only screen inspection</div><div class="sd">Skyfall only sees what you approve</div></div><div class="toggle on" data-toggle="safetyScreen" role="switch" tabindex="0"></div></div>
-          </div>
+            <div class="z-label">Workspaces</div>
+            <nav class="z-nav" aria-label="Settings workspaces">
+              <button class="z-item" data-zsec="execution"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span>Live Execution</span><em class="z-tag">Live</em></button>
+              <button class="z-item" data-zsec="habits"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg><span>Habits &amp; Routines</span></button>
+              <button class="z-item" data-zsec="memory"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Memory &amp; Arise</span></button>
+              <button class="z-item" data-zsec="history"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg><span>History &amp; Commands</span></button>
+              <button class="z-item" data-zsec="shortcuts"><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg><span>Shortcuts &amp; Macros</span></button>
+              <button class="z-item" data-zsec="explain"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Learn &amp; Explain</span></button>
+            </nav>
 
-          <div class="panel">
-            <h3>Appearance</h3>
-            <div class="set-row"><div><div class="sl">Theme</div><div class="sd">Follows the title-bar switch</div></div><span class="badge info" id="themeBadge">Dark</span></div>
-            <div class="set-row"><div><div class="sl">Reduce motion</div><div class="sd">Calmer waveform and transitions</div></div><div class="toggle" data-toggle="reduceMotion" role="switch" tabindex="0"></div></div>
-            <div class="set-row"><div><div class="sl">Compact density</div><div class="sd">Tighter spacing in lists and panels</div></div><div class="toggle" data-toggle="compact" role="switch" tabindex="0"></div></div>
+            <div class="z-promo">
+              <div class="z-promo-ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+              <h4>Upgrade to Master Control</h4>
+              <p>Direct MCP, Code AST and native APIs for hands-free workflows across your apps.</p>
+              <button data-upgrade-btn>Upgrade</button>
+            </div>
+          </aside>
+
+          <!-- ============ MAIN ============ -->
+          <div class="z-main">
+            <div class="z-top">
+              <button class="z-pill" id="zMode" title="Contextual handoff routing — click to cycle Edge NPU / Hybrid / Cloud Offload">
+                <span class="z-mode-dot" aria-hidden="true"></span><span id="zModeText">Skyfall v2.1 &middot; Hybrid</span>
+                <svg class="i" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="z-top-right">
+                <button class="z-pill" id="zConfig" title="Open configuration"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Configuration</button>
+                <button class="z-pill" id="zExport" title="Export settings"><svg class="i" aria-hidden="true"><use href="#i-export"/></svg>Export</button>
+              </div>
+            </div>
+
+            <div class="z-body">
+
+              <!-- ============ OVERVIEW (Zyricon hero) ============ -->
+              <div class="z-panel active" data-zpanel="overview">
+                <div class="z-hero">
+                  <div class="z-bigorb" aria-hidden="true"></div>
+                  <h2 class="z-title">Ready to Configure Something New?</h2>
+                  <div class="z-chips">
+                    <button class="z-chip" data-zchip="arise"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Arise Capture</button>
+                    <button class="z-chip" data-zchip="brainstorm"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Brainstorm</button>
+                    <button class="z-chip" data-zchip="plan"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Make a Plan</button>
+                  </div>
+                  <div class="z-anticipate" id="zAnticipate">
+                    <span class="z-anti-dot" aria-hidden="true"></span>
+                    <span class="z-anti-text">Pre-loaded <b>jump-master</b> workspace &amp; terminal — open now?</span>
+                    <span class="z-anti-acts">
+                      <button data-anti="accept">Accept</button>
+                      <button data-anti="snooze">Snooze</button>
+                      <button data-anti="never">Never suggest</button>
+                    </span>
+                  </div>
+                  <div class="z-composer">
+                    <div class="z-prompt">
+                      <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>
+                      <input id="zPrompt" autocomplete="off" spellcheck="false" placeholder="Ask Anything..." aria-label="Ask Skyfall to configure, inspect, or run anything">
+                    </div>
+                    <div class="z-tools">
+                      <button class="z-tool" data-ztool="attach"><svg class="i" aria-hidden="true"><use href="#i-paperclip"/></svg>Attach</button>
+                      <button class="z-tool" data-ztool="settings"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Settings</button>
+                      <button class="z-tool" data-ztool="options"><svg class="i" aria-hidden="true"><use href="#i-widget"/></svg>Options</button>
+                      <div class="z-send-row">
+                        <button class="z-mic" data-ztool="mic" title="Push to talk" aria-label="Push to talk"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></button>
+                        <button class="z-send" id="zSend" title="Send" aria-label="Send request"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="z-cards">
+                  <button class="z-card" data-zopen="voice">
+                    <span class="z-card-top"><span class="z-card-ic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><span class="z-card-badge">Edge Voice</span></span>
+                    <h4>Voice &amp; Audio</h4>
+                    <p>Local speech-to-text, tone controls, aliases and live microphone status.</p>
+                  </button>
+                  <button class="z-card" data-zopen="habits">
+                    <span class="z-card-top"><span class="z-card-ic"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="z-card-badge">Predictive</span></span>
+                    <h4>Habits &amp; Routines</h4>
+                    <p>Track daily habits, predict next actions and automate repeating workflows.</p>
+                  </button>
+                  <button class="z-card" data-zopen="privacy">
+                    <span class="z-card-top"><span class="z-card-ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="z-card-badge">Local-first</span></span>
+                    <h4>Privacy &amp; Security</h4>
+                    <p>Guards, Privacy Shield and permission grants across your connected apps.</p>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ============ VOICE & AUDIO ============ -->
+              <div class="z-panel" data-zpanel="voice">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Voice &amp; Audio</h2><p>Local-first speech, live transcription, tone, aliases, echo cancellation and contextual handoff.</p></div>
+                  <span class="z-pill accent"><span class="z-mode-dot" aria-hidden="true"></span>Local Edge &middot; Listening</span>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3><span>Audio state</span><span class="badge ok">AEC active</span></h3>
+                    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="kv"><span class="k">Speech mode</span><span class="v ok">Local Edge &middot; on-device STT</span></div>
+                    <div class="kv"><span class="k">Cloud handoff</span><span class="v">Off &middot; audio never leaves this PC</span></div>
+                    <div class="kv"><span class="k">Echo cancellation</span><span class="v ok">Suppressing output loop &minus;38 dB</span></div>
+                    <div class="tone-row"><label for="aecSens">Mic gain</label><input type="range" id="aecSens" min="0" max="100" value="62"><span class="val" id="aecVal">62</span></div>
+                    <div class="set-row"><div><div class="sl">Acoustic echo cancellation</div><div class="sd">Isolate mic from speaker feedback loops</div></div><div class="toggle on" data-toggle="aec" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Push-to-talk</div><div class="sd">Listen only while the mic button is held</div></div><div class="toggle" data-toggle="ptt" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Mute microphone</div><div class="sd">Keep listening state but stop capture</div></div><div class="toggle" data-toggle="mute" role="switch" tabindex="0"></div></div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Contextual handoff</span><span class="badge info" id="routeBadge">Hybrid</span></h3>
+                    <div class="kv"><span class="k">Latency</span><span class="v ok" id="routeLat">42 ms</span></div>
+                    <div class="kv"><span class="k">Compute cost</span><span class="v" id="routeCost">local only &middot; 0 tokens</span></div>
+                    <div class="kv"><span class="k">Data locality</span><span class="v" id="routeLoc">Private &middot; on this PC</span></div>
+                    <div class="set-row"><div><div class="sl">Strict Local Mode</div><div class="sd">Never offload reasoning to the cloud</div></div><div class="toggle on" data-toggle="strictLocal" role="switch" tabindex="0"></div></div>
+                    <div class="hint">Hybrid keeps sensitive data local and only offloads heavy, non-sensitive reasoning when permitted. Switch routing from the pill at the top-left of this window.</div>
+                    <h3 style="margin-top:14px"><span>Live transcription</span><span class="badge info">Streaming</span></h3>
+                    <div class="term" id="transcript"><div><span class="ts">10:42</span><span class="run">Skyfall, inspect current workspace</span></div><div><span class="ts">10:42</span><span class="ok">and log today&rsquo;s focus session.</span></div><div><span class="ts">10:42</span><span class="run">intent: ui_inspection + habit_log</span></div></div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3>Voice tone</h3>
+                    <div class="tone-row"><label for="voicePreset">Preset</label>
+                      <select class="field" id="voicePreset"><option>Friendly</option><option>Calm</option><option>Lively</option><option>Professional</option></select></div>
+                    <div class="tone-row"><label for="pitch">Pitch</label><input type="range" id="pitch" min="-5" max="5" value="0"><span class="val" id="pitchVal">0</span></div>
+                    <div class="tone-row"><label for="speed">Speed</label><input type="range" id="speed" min="0.7" max="1.5" step="0.05" value="1"><span class="val" id="speedVal">1.0</span></div>
+                    <div class="tone-row"><label for="warmth">Warmth</label><input type="range" id="warmth" min="0" max="100" value="60"><span class="val" id="warmthVal">60</span></div>
+                    <div class="hint">Current voice: <b id="toneName" style="color:var(--text)">Friendly</b> &middot; replies stay short and adapt to the moment.</div>
+                    <div class="kv" style="margin-top:8px"><span class="k">Voice command status</span><span class="v ok" id="voiceCmdStatus">Live &middot; 5 commands today</span></div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Custom voice aliases</span><span class="badge" id="aliasCount">2 / 20</span></h3>
+                    <div id="aliasList"></div>
+                    <div class="alias-add">
+                      <input id="aliasKey" placeholder="trigger phrase" aria-label="Alias trigger phrase">
+                      <input id="aliasVal" placeholder="what it should do" aria-label="Alias action">
+                      <button class="btn primary" id="aliasAdd">Add</button>
+                    </div>
+                    <div class="hint">Aliases are guidance only &mdash; they never approve a step, skip a confirmation, or override the safety gate.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ APPEARANCE ============ -->
+              <div class="z-panel" data-zpanel="appearance">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg>Appearance</h2><p>Theme, motion, density, adaptive workspace modes and subtle depth.</p></div>
+                  <span class="badge info" id="themeBadge">Dark</span>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3>Theme &amp; density</h3>
+                    <div class="set-row"><div><div class="sl">Theme</div><div class="sd">Dark obsidian, light mist, or use the title-bar switch</div></div>
+                      <div class="seg" role="group" aria-label="Theme">
+                        <button data-theme-set="dark" class="on">Dark</button>
+                        <button data-theme-set="light">Light</button>
+                      </div>
+                    </div>
+                    <div class="set-row"><div><div class="sl">Reduce motion</div><div class="sd">Calmer waveform and transitions</div></div><div class="toggle" data-toggle="reduceMotion" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Compact density</div><div class="sd">Tighter spacing in lists and panels</div></div><div class="toggle" data-toggle="compact" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Subtle 3D depth</div><div class="sd">Orb lighting, card lift and pointer sheen</div></div><div class="toggle on" data-toggle="depth3d" role="switch" tabindex="0"></div></div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Adaptive interface</span><span class="badge info" id="uiModeBadge">Coding Mode</span></h3>
+                    <div class="hint" style="margin:0 0 10px">Skyfall morphs layout, quick actions and contrast to match the active workflow.</div>
+                    <div class="mode-grid" role="group" aria-label="Adaptive UI mode">
+                      <button class="mode-btn on" data-mode="Coding"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span>Coding</span></button>
+                      <button class="mode-btn" data-mode="Research"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Research</span></button>
+                      <button class="mode-btn" data-mode="Presentation"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span>Presentation</span></button>
+                      <button class="mode-btn" data-mode="Focus"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span>Focus</span></button>
+                    </div>
+                    <div class="set-row" style="margin-top:6px"><div><div class="sl">Lock layout</div><div class="sd">Prevent unexpected shifts when context changes</div></div><div class="toggle" data-toggle="lockLayout" role="switch" tabindex="0"></div></div>
+                    <div class="kv"><span class="k">Active palette</span><span class="v t">Cosmic Violet</span></div>
+                    <div class="kv"><span class="k">Contrast</span><span class="v ok">WCAG AA &middot; adaptive</span></div>
+                  </div>
+
+                  <div class="z-card-panel z-span">
+                    <h3>Quick shortcuts</h3>
+                    <div class="chip-row">
+                      <button class="z-chip" data-zopen="overview"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>Overview</button>
+                      <button class="z-chip" data-zopen="voice"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Voice &amp; Audio</button>
+                      <button class="z-chip" data-zopen="execution"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Live Execution</button>
+                      <button class="z-chip" data-zopen="habits"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Habits</button>
+                      <button class="z-chip" data-zopen="history"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg>History</button>
+                      <button class="z-chip" data-zopen="privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ PRIVACY & SECURITY ============ -->
+              <div class="z-panel" data-zpanel="privacy">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Privacy &amp; Security</h2><p>Persistent local privacy, Privacy Shield redaction, least-privilege permissions and confirmation gates.</p></div>
+                  <span class="badge ok">Local-first &middot; 0 items shared</span>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3><span>Privacy and safety guards</span><span class="badge ok">Persistent</span></h3>
+                    <div class="set-row"><div><div class="sl">Confirm before acting</div><div class="sd">Irreversible, destructive or financial actions always ask first</div></div><div class="toggle on" data-toggle="safetyConfirm" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Block credential exfiltration</div><div class="sd">Deny uploads of keys, .env files and cookies</div></div><div class="toggle on" data-toggle="safetyExfil" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Local speech-to-text only</div><div class="sd">Audio never leaves this PC</div></div><div class="toggle on" data-toggle="safetyLocal" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Read-only screen inspection</div><div class="sd">Skyfall only sees what you approve</div></div><div class="toggle on" data-toggle="safetyScreen" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Mask sensitive data during sharing</div><div class="sd">Blur keys, passwords and PII while screen sharing or recording</div></div><div class="toggle on" data-toggle="privacyMask" role="switch" tabindex="0"></div></div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Privacy Shield</span><span class="badge ok" id="shieldBadge">Active</span></h3>
+                    <div class="shield-preview" id="shieldPreview" aria-label="Privacy shield preview">
+                      <div class="sp-row"><span class="sp-k">API key</span><span class="sp-v redacted">demo-key-••••-••••-••••</span></div>
+                      <div class="sp-row"><span class="sp-k">Email</span><span class="sp-v redacted">you@example.com</span></div>
+                      <div class="sp-row"><span class="sp-k">Workspace</span><span class="sp-v">jump-master &middot; pc/ui_design</span></div>
+                      <div class="sp-row"><span class="sp-k">Card</span><span class="sp-v redacted">•••• •••• •••• 0000</span></div>
+                    </div>
+                    <div class="set-row"><div><div class="sl">Shield indicator on screen share</div><div class="sd">Show an unmistakable privacy badge and live redaction boxes</div></div><div class="toggle on" data-toggle="shieldActive" role="switch" tabindex="0"></div></div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                      <button class="btn" id="unmaskBtn"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Unmask temporarily</button>
+                      <button class="btn" id="shieldTest"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg>Re-scan screen</button>
+                    </div>
+                    <div class="hint">Unmasking requires authentication and re-masks automatically when sharing ends.</div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Security &amp; permissions dashboard</span><span class="badge warn">Anomaly 0.08</span></h3>
+                    <div class="kv"><span class="k">Background process scan</span><span class="v ok">Clean &middot; 12s ago</span></div>
+                    <div class="kv"><span class="k">Network activity</span><span class="v ok">No unexpected outbound traffic</span></div>
+                    <div class="meter"><i style="width:8%"></i></div>
+                    <div class="perm-row"><span class="pr-name">VS Code &middot; MCP Direct</span><span class="badge ok">read workspace</span><div class="toggle on" data-toggle="permCode" role="switch" tabindex="0"></div></div>
+                    <div class="perm-row"><span class="pr-name">Terminal &middot; native CLI</span><span class="badge warn">confirm commands</span><div class="toggle on" data-toggle="permTerm" role="switch" tabindex="0"></div></div>
+                    <div class="perm-row"><span class="pr-name">Files &middot; Downloads</span><span class="badge info">read / organise</span><div class="toggle on" data-toggle="permFiles" role="switch" tabindex="0"></div></div>
+                    <div class="perm-row"><span class="pr-name">Screen &middot; UI inspection</span><span class="badge info">read-only</span><div class="toggle on" data-toggle="permScreen" role="switch" tabindex="0"></div></div>
+                    <button class="btn primary" id="testConfirm" style="margin-top:10px"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Preview a high-risk confirmation</button>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Autonomous semantic verification</span><span class="badge info">3 checks</span></h3>
+                    <div class="verify-item"><button class="v-head" data-verify><span class="v-claim">Factual claim in today&rsquo;s summary</span><span class="badge ok">Verified</span></button><div class="v-body">Cross-checked against <code>pc/ui_design/skyfall_v21.html</code> and the local test run. 2 sources agree.</div></div>
+                    <div class="verify-item"><button class="v-head" data-verify><span class="v-claim">Proposed edit to <code>Theme.cs</code></span><span class="badge info">Cross-checked</span></button><div class="v-body">Checked against the build diff and token contrast tests. Ready for your review.</div></div>
+                    <div class="verify-item"><button class="v-head" data-verify><span class="v-claim">Third-party API rate limit</span><span class="badge warn">Needs review</span></button><div class="v-body">Only one local source; no external confirmation available while Strict Local Mode is on.</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ NOTIFICATIONS ============ -->
+              <div class="z-panel" data-zpanel="notifications">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Notifications</h2><p>You control what interrupts you. Low-priority alerts collapse into a calm digest during focus.</p></div>
+                  <div class="z-tools" style="margin:0"><span class="digest-pill" id="digestPill"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Digest &middot; 3 held</span><button class="btn" id="zClearNotifs">Clear all</button></div>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel z-span" style="padding:8px">
+                    <div class="list" id="zNotifList"></div>
+                  </div>
+                  <div class="z-card-panel">
+                    <h3>Delivery rules</h3>
+                    <div class="set-row"><div><div class="sl">Critical system alerts</div><div class="sd">Voice-only, brief, once per distinct alert</div></div><div class="toggle on" data-toggle="notifCritical" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Task completion</div><div class="sd">Quiet banner when a task finishes</div></div><div class="toggle on" data-toggle="notifDone" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Push to phone</div><div class="sd">Off by default &mdash; only when you explicitly ask</div></div><div class="toggle" data-toggle="notifPush" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Proactive suggestions</div><div class="sd">Based on local habits and current context</div></div><div class="toggle on" data-toggle="notifSuggest" role="switch" tabindex="0"></div></div>
+                  </div>
+                  <div class="z-card-panel">
+                    <h3><span>Focus timeline</span><span class="badge info">Focus Mode</span></h3>
+                    <div class="timeline" aria-hidden="true">
+                      <i class="tl deep" style="left:4%;width:20%"></i><i class="tl light" style="left:27%;width:24%"></i>
+                      <i class="tl deep" style="left:54%;width:30%"></i><i class="tl light" style="left:86%;width:11%"></i>
+                    </div>
+                    <div class="tl-labels"><span>09:00</span><span>11:30</span><span>14:00</span><span>17:30</span></div>
+                    <div class="kv"><span class="k">Deep focus</span><span class="v">Only critical alerts speak</span></div>
+                    <div class="kv"><span class="k">Held in digest</span><span class="v t" id="digestCount">3 low-priority alerts</span></div>
+                    <div class="set-row"><div><div class="sl">Digest during deep focus</div><div class="sd">Hold low-priority alerts until the next break</div></div><div class="toggle on" data-toggle="digestOn" role="switch" tabindex="0"></div></div>
+                    <button class="btn" id="releaseDigest" style="margin-top:8px"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Release digest now</button>
+                  </div>
+                </div>
+              </div>
+              <!-- ============ INTEGRATIONS ============ -->
+              <div class="z-panel" data-zpanel="integrations">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Integrations</h2><p>MCP server health, capability badges, graceful fallback and encrypted multi-device sync.</p></div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="z-pill accent"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>MCP preferred</span><button class="btn" id="mcpScan"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg>Re-scan</button></div>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3><span>Integration Hub &middot; MCP servers</span><span class="badge ok">4 / 5 healthy</span></h3>
+                    <div class="mcp-row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div class="r-main"><div class="r-title">VS Code</div><div class="r-sub">MCP Direct &middot; 18 ms &middot; active window</div></div><span class="badge ok">Code AST</span><div class="toggle on" data-toggle="mcpVscode" role="switch" tabindex="0"></div></div>
+                    <div class="mcp-row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg></span><div class="r-main"><div class="r-title">Terminal</div><div class="r-sub">Native CLI bridge &middot; confirmation required</div></div><span class="badge ok">Native CLI</span><div class="toggle on" data-toggle="mcpTerm" role="switch" tabindex="0"></div></div>
+                    <div class="mcp-row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span><div class="r-main"><div class="r-title">File Explorer</div><div class="r-sub">Native OS API &middot; read / organise</div></div><span class="badge ok">Native API</span><div class="toggle on" data-toggle="mcpFiles" role="switch" tabindex="0"></div></div>
+                    <div class="mcp-row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><div class="r-main"><div class="r-title">Browser</div><div class="r-sub">No MCP server &middot; visual fallback active</div></div><span class="badge warn">UI fallback</span><div class="toggle on" data-toggle="mcpBrowser" role="switch" tabindex="0"></div></div>
+                    <div class="mcp-row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg></span><div class="r-main"><div class="r-title">Mail</div><div class="r-sub">MCP Direct &middot; draft-only permission</div></div><span class="badge ok">MCP Direct</span><div class="toggle on" data-toggle="mcpMail" role="switch" tabindex="0"></div></div>
+                    <div class="hint">When an app has no MCP server or native API, Skyfall transitions smoothly to accessibility-tree or visual automation and shows a subtle mode indicator badge.</div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Capability negotiation</span><span class="badge info">Least privilege</span></h3>
+                    <div class="kv"><span class="k">Online MCP servers</span><span class="v ok">4 of 5</span></div>
+                    <div class="kv"><span class="k">Visual fallback</span><span class="v warn">1 app (Browser)</span></div>
+                    <div class="kv"><span class="k">Scoped permissions</span><span class="v">9 grants &middot; 0 expired</span></div>
+                    <div class="kv"><span class="k">Pending your approval</span><span class="v">0 requests</span></div>
+                    <div class="set-row"><div><div class="sl">Confirm before visual fallback</div><div class="sd">Ask before switching an app to UI automation</div></div><div class="toggle on" data-toggle="autoFallbackConfirm" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Share anonymous diagnostics</div><div class="sd">Off by default &mdash; never includes screen or audio</div></div><div class="toggle" data-toggle="diagShare" role="switch" tabindex="0"></div></div>
+                    <div class="hint">Skyfall negotiates the smallest capability set for each app and asks for explicit confirmation before destructive, irreversible or financially significant actions.</div>
+                  </div>
+
+                  <div class="z-card-panel z-span">
+                    <h3><span>Multi-device sync</span><button class="btn primary" id="zSyncNow"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg>Sync now</button></h3>
+                    <div class="list" id="zDeviceList"></div>
+                    <div class="z-grid" style="margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))">
+                      <div class="set-row"><div><div class="sl">Habits and predictions</div><div class="sd">Learned routines travel with you, never raw audio</div></div><div class="toggle on" data-toggle="syncHabits" role="switch" tabindex="0"></div></div>
+                      <div class="set-row"><div><div class="sl">Aliases and tone</div><div class="sd">Custom voice aliases, preset and tone sliders</div></div><div class="toggle on" data-toggle="syncAliases" role="switch" tabindex="0"></div></div>
+                      <div class="set-row"><div><div class="sl">Conversation history</div><div class="sd">Encrypted transcripts, searchable on each device</div></div><div class="toggle on" data-toggle="syncHistory" role="switch" tabindex="0"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ LIVE EXECUTION ============ -->
+              <div class="z-panel" data-zpanel="execution">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>Live Execution</h2><p>Pipeline tracker, self-correcting runs, recovery checkpoints, telemetry and real-time UI inspection.</p></div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="badge info" id="upgradeState">Upgrade: Off</span><button class="btn primary" data-upgrade-btn><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Upgrade</button></div>
+                </div>
+
+                <div class="recovery" id="recBanner">
+                  <span class="rec-ic"><svg class="i" aria-hidden="true"><use href="#i-revert"/></svg></span>
+                  <div class="rec-main">
+                    <div class="rec-title">Workflow restored from checkpoint 14s ago</div>
+                    <div class="rec-sub">Self-healing recovery resumed your VS Code workspace, terminal buffer and 3 open edits.</div>
+                    <div class="rec-tl" aria-hidden="true"><i></i><i></i><i></i><i class="now"></i><i></i><span>Checking workspace: 318 elements &middot; 4 anchors locked</span></div>
+                  </div>
+                  <div class="rec-acts"><button class="btn primary" id="recResume">Resume</button><button class="btn" id="recLog">Inspect crash log</button></div>
+                </div>
+
+                <div class="z-grid">
+                  <div class="z-card-panel z-span">
+                    <h3><span>Live execution pipeline</span><span class="badge info" data-pipe-state>Running</span></h3>
+                    <div class="pipe" id="pipe">
+                      <div class="pipe-step done" data-pipe-step="0"><span class="pipe-node"></span><div><div class="pt">Parse intent</div><div class="ps">&ldquo;inspect current workspace&rdquo; &middot; 0.2s</div></div></div>
+                      <div class="pipe-step done" data-pipe-step="1"><span class="pipe-node"></span><div><div class="pt">Read workspace tree</div><div class="ps">VS Code &middot; index.ts + 3 open buffers &middot; 0.6s</div></div></div>
+                      <div class="pipe-step active" data-pipe-step="2"><span class="pipe-node"></span><div><div class="pt">Inspect editor anchors</div><div class="ps">Sub-agent: UI Inspector &middot; lane B running</div></div></div>
+                      <div class="pipe-step" data-pipe-step="3"><span class="pipe-node"></span><div><div class="pt">Summarize + log habit</div><div class="ps">Memory lane &middot; waits for anchors</div></div></div>
+                    </div>
+                    <div class="z-grid" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:12px;align-items:center">
+                      <div>
+                        <div class="progress"><i id="pipeBar" style="width:62%"></i></div>
+                        <div class="pipe-meta"><span id="pipePct">62%</span><span id="pipeEta">~4s remaining</span><span>Sub-agents: UI Inspector &middot; running &nbsp;|&nbsp; Safety gate &middot; passed</span></div>
+                      </div>
+                      <div class="pipe-controls" style="justify-content:flex-end;margin:0">
+                        <button class="btn" id="pipePause"><svg class="i" aria-hidden="true"><use href="#i-power"/></svg>Pause</button>
+                        <button class="btn" id="pipeBack"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Step Back</button>
+                        <button class="btn" id="pipeCancel"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Cancel</button>
+                      </div>
+                    </div>
+                    <div class="fix-card" id="fixCard">
+                      <div class="fix-head"><span class="badge warn">Self-corrected</span><span class="fix-text">Retried the anchor lookup with an accessibility fallback after a 180 ms timeout.</span><button class="btn" id="fixRevert"><svg class="i" aria-hidden="true"><use href="#i-revert"/></svg>Revert</button></div>
+                      <div class="fix-diff"><span>&minus; getByRole('treeitem') &rarr; timeout</span><span>+ getByRole('treeitem', {name:'index.ts'}) &rarr; matched in 42 ms</span></div>
+                    </div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>System resources</span><span class="badge ok" data-health>Healthy</span></h3>
+                    <div class="kv"><span class="k">CPU</span><span class="v" data-res="cpu">14%</span></div>
+                    <div class="meter"><i data-resbar="cpu" style="width:14%"></i></div>
+                    <div class="kv"><span class="k">Memory</span><span class="v" data-res="ram">5.4 GB / 16 GB</span></div>
+                    <div class="meter"><i data-resbar="ram" style="width:34%"></i></div>
+                    <div class="kv"><span class="k">NPU</span><span class="v" data-res="npu">22%</span></div>
+                    <div class="meter"><i data-resbar="npu" style="width:22%"></i></div>
+                    <div class="kv"><span class="k">Latency p95</span><span class="v" data-res="lat">320 ms</span></div>
+                    <div class="set-row"><div><div class="sl">Boost Active App</div><div class="sd">Pre-allocate CPU and GPU to the focused workspace</div></div><div class="toggle" data-toggle="boostActive" role="switch" tabindex="0"></div></div>
+                    <div class="set-row"><div><div class="sl">Adaptive pre-allocation</div><div class="sd">Compress or suspend idle processes without losing state</div></div><div class="toggle on" data-toggle="prealloc" role="switch" tabindex="0"></div></div>
+                    <details class="maint"><summary>Maintenance log</summary><div class="term"><div><span class="ts">09:41</span><span class="ok">Memory optimized &middot; 1.8 GB reclaimed</span></div><div><span class="ts">09:12</span><span class="run">Suspended idle: Weather, Music</span></div><div><span class="ts">08:55</span><span class="ok">Cache cleaned &middot; 412 MB</span></div></div></details>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Real-time UI inspection</span><span class="badge info">Live</span></h3>
+                    <div class="kv"><span class="k">Window</span><span class="v">VS Code &middot; workspace</span></div>
+                    <div class="kv"><span class="k">Focus</span><span class="v ok">Editor &middot; index.ts</span></div>
+                    <div class="kv"><span class="k">Elements</span><span class="v">318 visible</span></div>
+                    <div class="kv"><span class="k">Anchors</span><span class="v ok">4 locked</span></div>
+                    <div class="kv"><span class="k">Confidence</span><span class="v t">0.94</span></div>
+                    <div class="kv"><span class="k">Mode</span><span class="v">MCP Direct &middot; fallback ready</span></div>
+                    <div class="kv"><span class="k">Privacy guards</span><span class="v ok">confirm / deny &middot; 0 items shared</span></div>
+                    <div class="kv"><span class="k">Local speech-to-text</span><span class="v ok">Parakeet v3</span></div>
+                    <button class="btn" id="openInspectorFromSettings" style="margin-top:10px"><svg class="i" aria-hidden="true"><use href="#i-status"/></svg>Open floating inspector</button>
+                  </div>
+
+                  <div class="z-card-panel z-span">
+                    <h3><span>Live execution log</span><span class="badge info" data-exec-badge>Running</span></h3>
+                    <div class="term" data-exec-log id="execLogZ"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ HABITS & ROUTINES ============ -->
+              <div class="z-panel" data-zpanel="habits">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Habits &amp; Routines</h2><p>Learned locally and predicted on-device. Toggle today&rsquo;s habits, then review routines Skyfall proposes.</p></div>
+                  <button class="btn" id="zResetHabits">Reset today</button>
+                </div>
+                <div class="z-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                  <div class="stat"><span class="lbl">Streak</span><span class="big" id="zHabitStreak">14</span><span class="small">days in a row &middot; longest 21 days</span></div>
+                  <div class="stat"><span class="lbl">Today</span><span class="big" id="zHabitDone">4</span><span class="small" id="zHabitOf">of 5 completed</span><div class="progress"><i id="zHabitBar" style="width:80%"></i></div></div>
+                  <div class="stat"><span class="lbl">Next predicted</span><span class="big" id="zHabitPredict" style="font-size:15px;line-height:1.35;letter-spacing:-.01em">inspect VS Code workspace</span><span class="small">Based on your last 12 sessions</span></div>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3><span>Today&rsquo;s habits</span><span class="badge ok" id="zHabitBadge">4 of 5 done</span></h3>
+                    <div class="list" id="zHabitList"></div>
+                  </div>
+                  <div class="z-card-panel">
+                    <h3><span>Suggested routines</span><span class="badge info">Pattern detected</span></h3>
+                    <div class="list" id="routineList">
+                      <div class="routine" data-routine="0">
+                        <div class="r-main"><div class="r-title">Morning workspace briefing</div><div class="r-sub">09:10 weekdays &middot; inspect VS Code, summarize open tasks, log focus habit</div></div>
+                        <div class="routine-acts"><button class="btn primary" data-routine-act="enable">Enable</button><button class="btn" data-routine-act="discard">Discard</button></div>
+                      </div>
+                      <div class="routine" data-routine="1">
+                        <div class="r-main"><div class="r-title">Downloads tidy-up</div><div class="r-sub">Fridays 17:30 &middot; sort new files into folders, then optimize memory</div></div>
+                        <div class="routine-acts"><button class="btn primary" data-routine-act="enable">Enable</button><button class="btn" data-routine-act="discard">Discard</button></div>
+                      </div>
+                      <div class="routine" data-routine="2">
+                        <div class="r-main"><div class="r-title">End-of-day focus wrap</div><div class="r-sub">18:00 daily &middot; log focus session, draft status summary, release notification digest</div></div>
+                        <div class="routine-acts"><button class="btn primary" data-routine-act="enable">Enable</button><button class="btn" data-routine-act="discard">Discard</button></div>
+                      </div>
+                    </div>
+                    <div class="hint">Routines are proposals from repeating patterns in your commands. They never run without your confirmation.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ MEMORY & ARISE ============ -->
+              <div class="z-panel" data-zpanel="memory">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Memory &amp; Arise</h2><p>Encrypted local snapshots, searchable context and proactive anticipation. Nothing leaves this PC.</p></div>
+                  <button class="btn primary" data-arise><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Arise capture</button>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3><span>Arise snapshots</span><span class="badge info">Indexed locally</span></h3>
+                    <div class="list" id="ariseList"></div>
+                    <div class="hint">&ldquo;Arise&rdquo; captures and parses visible screen data from the active window, encrypts it, timestamps it and indexes it for cross-session recall.</div>
+                  </div>
+                  <div class="z-card-panel">
+                    <h3><span>Memory search</span><span class="badge" id="memCount">4 memories</span></h3>
+                    <input class="field" id="memSearch" placeholder="Search local memories&hellip;" aria-label="Search local memories" style="width:100%">
+                    <div class="list" id="memList" style="margin-top:10px"></div>
+                    <h3 style="margin-top:14px">Recalled context for this answer</h3>
+                    <div class="chip-row" id="recallChips">
+                      <span class="ctx-chip">VS Code workspace <button data-forget="0" aria-label="Forget this context">&times;</button></span>
+                      <span class="ctx-chip">Focus habit &middot; 14 day streak <button data-forget="1" aria-label="Forget this context">&times;</button></span>
+                      <span class="ctx-chip">Arise 10:41 snapshot <button data-forget="2" aria-label="Forget this context">&times;</button></span>
+                    </div>
+                  </div>
+                  <div class="z-card-panel z-span">
+                    <h3><span>Proactive intelligence</span><span class="badge ok">On-device</span></h3>
+                    <div class="z-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                      <div class="set-row"><div><div class="sl">Anticipation bar</div><div class="sd">Offer ghost-suggestion chips before routine workflows</div></div><div class="toggle on" data-toggle="anticipate" role="switch" tabindex="0"></div></div>
+                      <div class="set-row"><div><div class="sl">Predictive pre-execution</div><div class="sd">Pre-load likely files, workspaces and terminals</div></div><div class="toggle on" data-toggle="preExec" role="switch" tabindex="0"></div></div>
+                      <div class="set-row"><div><div class="sl">Background monitoring</div><div class="sd">Analyze screen context and behavioral patterns locally</div></div><div class="toggle on" data-toggle="bgMonitor" role="switch" tabindex="0"></div></div>
+                      <div class="set-row"><div><div class="sl">Contextual memory recall</div><div class="sd">Surface relevant past interactions and project decisions</div></div><div class="toggle on" data-toggle="recall" role="switch" tabindex="0"></div></div>
+                    </div>
+                    <div class="hint">Resetting below brings back suggestions you previously dismissed with &ldquo;Never suggest&rdquo;.</div>
+                    <button class="btn" id="resetAnticipation" style="margin-top:10px">Reset dismissed suggestions</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ HISTORY & COMMANDS ============ -->
+              <div class="z-panel" data-zpanel="history">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-history"/></svg>History &amp; Commands</h2><p>Search past conversations, audit every voice command and tune smart suggestions.</p></div>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3><span>Conversation history</span><span class="badge">6 sessions</span></h3>
+                    <input class="field" id="zHistorySearch" placeholder="Search conversations&hellip;" aria-label="Search conversations" style="width:100%;margin-bottom:10px">
+                    <div class="list" id="zHistoryList"></div>
+                  </div>
+                  <div class="z-card-panel">
+                    <h3><span>Voice command log</span><span class="badge info">Every command</span></h3>
+                    <input class="field" id="zCommandSearch" placeholder="Filter commands&hellip;" aria-label="Filter commands" style="width:100%;margin-bottom:10px">
+                    <div class="list" id="zCommandList"></div>
+                  </div>
+                  <div class="z-card-panel z-span">
+                    <h3><span>Smart suggestions</span><span class="badge ok">Adaptive</span></h3>
+                    <div class="z-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                      <div class="set-row"><div><div class="sl">Smart auto-suggestions</div><div class="sd">Complete commands from history, habits and aliases</div></div><div class="toggle on" data-toggle="smartSuggest" role="switch" tabindex="0"></div></div>
+                      <div class="set-row"><div><div class="sl">Proactive suggestions</div><div class="sd">Offer the next step based on local context</div></div><div class="toggle on" data-toggle="proactiveSuggest" role="switch" tabindex="0"></div></div>
+                      <div class="set-row"><div><div class="sl">Learn from corrections</div><div class="sd">Refine predictions from your edits and feedback</div></div><div class="toggle on" data-toggle="learnFeedback" role="switch" tabindex="0"></div></div>
+                    </div>
+                    <div class="hint">Type in the top search bar to preview suggestions across history, commands, aliases and habits before executing.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ SHORTCUTS & MACROS ============ -->
+              <div class="z-panel" data-zpanel="shortcuts">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg>Shortcuts &amp; Macros</h2><p>Mouse gestures, voice macros, drag-and-drop drop zones and dynamic desktop widgets.</p></div>
+                </div>
+                <div class="z-grid">
+                  <div class="z-card-panel">
+                    <h3><span>Mouse gesture studio</span><span class="badge info">Trail preview</span></h3>
+                    <div class="gesture-pad" id="gesturePad" aria-label="Gesture recording pad">
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="gestureTrail" points="" /></svg>
+                      <span class="gp-hint" id="gestureHint">Press &ldquo;Start recording&rdquo;, then draw an L shape here.</span>
+                      <span class="gp-radial" id="gestureRadial" aria-hidden="true"></span>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                      <button class="btn primary" id="gestureRec"><svg class="i" aria-hidden="true"><use href="#i-gesture"/></svg>Start recording</button>
+                      <button class="btn" id="gestureClear">Clear trail</button>
+                    </div>
+                    <div class="hint">Draw L &rarr; open terminal &middot; C &rarr; capture Arise snapshot &middot; &uarr; &rarr; maximize window. A radial preview shows the action when a gesture triggers.</div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Custom voice shortcuts</span><span class="badge" id="shortcutCount">3 macros</span></h3>
+                    <div class="list">
+                      <div class="row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><div class="r-main"><div class="r-title">&ldquo;scroll down&rdquo;</div><div class="r-sub">voice macro &rarr; Page Down</div></div><span class="badge ok">active</span></div>
+                      <div class="row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><div class="r-main"><div class="r-title">&ldquo;snap left&rdquo;</div><div class="r-sub">voice macro &rarr; tile active window left</div></div><span class="badge ok">active</span></div>
+                      <div class="row"><span class="r-ic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><div class="r-main"><div class="r-title">&ldquo;focus mode&rdquo;</div><div class="r-sub">voice macro &rarr; mute notifications for 45 minutes</div></div><span class="badge ok">active</span></div>
+                    </div>
+                    <div class="set-row" style="margin-top:6px"><div><div class="sl">Voice shortcuts enabled</div><div class="sd">Custom phrases run mapped actions through the safety gate</div></div><div class="toggle on" data-toggle="voiceShortcuts" role="switch" tabindex="0"></div></div>
+                    <div class="hint">Edit trigger phrases and actions under Voice &amp; Audio &rarr; Custom voice aliases.</div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Drag &amp; drop dock</span><span class="badge info">Magnetic drop zone</span></h3>
+                    <div class="drop-zone" id="dropZone" tabindex="0">
+                      <svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>
+                      <span><b>Drop files, snippets or images here</b><small>The action dock expands whenever a drag starts</small></span>
+                    </div>
+                    <div class="drop-acts" id="dropActs">
+                      <button class="btn" data-dropact="Summarize">Summarize</button>
+                      <button class="btn" data-dropact="Extract to Arise Memory">Extract to Arise Memory</button>
+                      <button class="btn" data-dropact="Refactor Code">Refactor Code</button>
+                      <button class="btn" data-dropact="Send to Agent">Send to Agent</button>
+                    </div>
+                    <div class="hint">Dropped content becomes structured input for the active pipeline or local context memory.</div>
+                  </div>
+
+                  <div class="z-card-panel">
+                    <h3><span>Dynamic widgets</span><span class="badge" id="widgetCount">2 widgets</span></h3>
+                    <div class="list" id="widgetList"></div>
+                    <button class="btn" id="newWidget" style="margin-top:10px"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Create widget</button>
+                    <div class="hint">Widgets are ephemeral, live-bound panels: pin them to the workspace or dismiss them anytime.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ============ LEARN & EXPLAIN ============ -->
+              <div class="z-panel" data-zpanel="explain">
+                <div class="z-sec">
+                  <div><h2><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Learn &amp; Explain</h2><p>Structured explanation mode: step-by-step guides, plain-language concepts and verification badges.</p></div>
+                  <span class="badge info" id="zExplainTopic">VS Code workspace</span>
+                </div>
+                <div class="explain-form">
+                  <input class="field" id="zExplainInput" placeholder="Ask for a how-to guide or explain a concept&hellip; (try &ldquo;git rebase&rdquo;)" aria-label="Explain topic">
+                  <button class="btn primary" id="zExplainGo">Explain</button>
+                </div>
+                <div class="explain-grid">
+                  <div class="pane">
+                    <div class="pane-head"><span>Step-by-step guide</span><span class="badge">How-to</span></div>
+                    <div class="pane-body" id="zExplainSteps"></div>
+                  </div>
+                  <div class="pane">
+                    <div class="pane-head"><span>Concept breakdown</span><span class="badge">Plain language</span></div>
+                    <div class="pane-body" id="zExplainConcepts"></div>
+                  </div>
+                </div>
+                <div class="z-card-panel">
+                  <h3><span>Verification badges</span><span class="badge ok">Autonomous semantic verification</span></h3>
+                  <div class="legend">
+                    <span><span class="badge ok">Verified</span> Cross-checked across local and trusted external sources.</span>
+                    <span><span class="badge info">Cross-checked</span> Checked against local files or tests; ready for your review.</span>
+                    <span><span class="badge warn">Needs review</span> Only one source available; you decide before Skyfall acts.</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </section>
@@ -788,6 +1723,7 @@ function applyTheme(theme){
   $('#themeDark').classList.toggle('on', theme==='dark');
   $('#themeLight').classList.toggle('on', theme==='light');
   const badge=$('#themeBadge'); if(badge) badge.textContent = theme==='dark'?'Dark':'Light';
+  $$('[data-theme-set]').forEach(b=>b.classList.toggle('on', b.dataset.themeSet===theme));
   try{localStorage.setItem('skyfall-theme', theme);}catch(e){}
   waveReadColors();
 }
@@ -816,6 +1752,7 @@ function closeInspector(){ $('#inspector').classList.remove('open'); $('#inspTog
 $('#inspToggle').onclick=()=>{ $('#inspector').classList.contains('open') ? closeInspector() : openInspector(); };
 $('#inspClose').onclick=closeInspector;
 $('#brandHome').onclick=()=>showView('home');
+$('#settingsTop').onclick=()=>showView('settings');
 $$('[data-home]').forEach(b=>b.addEventListener('click', ()=>showView('home')));
 $$('[data-goto]').forEach(b=>b.addEventListener('click', ()=>{
   const g=b.dataset.goto; if(g==='inspect') openInspector(); else showView(g);
@@ -970,29 +1907,28 @@ let tState = 8.2;
 function renderHistory(filter){
   const q=(filter||'').trim().toLowerCase();
   const items=state.history.filter(x=>!q || (x.title+' '+x.sub).toLowerCase().includes(q));
-  const list=$('#historyList');
-  if(!items.length){ list.innerHTML='<div class="empty">No conversations match “'+esc(q)+'”.</div>'; return; }
-  list.innerHTML = items.map(h=>`
+  const html = items.length ? items.map(h=>`
     <div class="row">
       <div class="r-ic">${ICON('history')}</div>
       <div class="r-main"><div class="r-title">${esc(h.title)}</div><div class="r-sub">${esc(h.sub)}</div></div>
       <div class="r-right">${esc(h.t)}</div>
-    </div>`).join('');
+    </div>`).join('') : '<div class="empty">No conversations match “'+esc(q)+'”.</div>';
+  ['#historyList','#zHistoryList'].forEach(sel=>{ const list=$(sel); if(list) list.innerHTML=html; });
 }
 function renderCommands(filter){
   const q=(filter||'').trim().toLowerCase();
   const items=state.commands.filter(x=>!q || x.text.toLowerCase().includes(q));
-  const list=$('#commandList');
-  if(!items.length){ list.innerHTML='<div class="empty">No commands match “'+esc(q)+'”.</div>'; return; }
-  list.innerHTML = items.map(c=>`
+  const html = items.length ? items.map(c=>`
     <div class="row">
       <div class="r-ic">${ICON('terminal')}</div>
       <div class="r-main"><div class="r-title">${esc(c.text)}</div><div class="r-sub">voice command · ${esc(c.t)}</div></div>
       <div class="r-right"><span class="badge ${c.status==='ok'?'ok':'warn'}">${c.status==='ok'?'done':'review'}</span></div>
-    </div>`).join('');
+    </div>`).join('') : '<div class="empty">No commands match “'+esc(q)+'”.</div>';
+  ['#commandList','#zCommandList'].forEach(sel=>{ const list=$(sel); if(list) list.innerHTML=html; });
 }
-$('#historySearch').addEventListener('input', e=>renderHistory(e.target.value));
-$('#commandSearch').addEventListener('input', e=>renderCommands(e.target.value));
+function wirePair(ids, fn){ ids.forEach(id=>{ const el=$('#'+id); if(el) el.addEventListener('input', e=>fn(e.target.value)); }); }
+wirePair(['historySearch','zHistorySearch'], renderHistory);
+wirePair(['commandSearch','zCommandSearch'], renderCommands);
 
 /* ----------------- render: habits ----------------- */
 function habitStats(){
@@ -1001,64 +1937,77 @@ function habitStats(){
 }
 function renderHabitSummary(){
   const s=habitStats();
-  $('#habitDone').textContent=s.done;
-  $('#habitOf').textContent='of '+s.total+' completed';
-  $('#habitBar').style.width=s.pct+'%';
-  $('#habitSummary').textContent=s.done+' of '+s.total+' completed today • '+streakDays+' day streak';
-  $('#habitStreak').textContent=streakDays;
+  ['#habitDone','#zHabitDone'].forEach(sel=>{ const e=$(sel); if(e) e.textContent=s.done; });
+  ['#habitOf','#zHabitOf'].forEach(sel=>{ const e=$(sel); if(e) e.textContent='of '+s.total+' completed'; });
+  ['#habitBar','#zHabitBar'].forEach(sel=>{ const e=$(sel); if(e) e.style.width=s.pct+'%'; });
+  const hs=$('#habitSummary'); if(hs) hs.textContent=s.done+' of '+s.total+' completed today • '+streakDays+' day streak';
+  ['#habitStreak','#zHabitStreak'].forEach(sel=>{ const e=$(sel); if(e) e.textContent=streakDays; });
+  const hb=$('#zHabitBadge'); if(hb) hb.textContent=s.done+' of '+s.total+' done';
 }
 function renderHabits(){
-  const list=$('#habitList');
-  list.innerHTML=state.habits.map((h,i)=>`
+  const toggle=i=>{ state.habits[i].done=!state.habits[i].done; renderHabits(); renderHabitSummary(); };
+  const html=state.habits.map((h,i)=>`
     <div class="row" data-habit="${i}" role="button" tabindex="0" aria-pressed="${h.done}" title="Toggle ${esc(h.name)}">
       <div class="r-ic" style="${h.done?'color:var(--green);border-color:rgba(66,224,163,.35)':''}">${h.done?ICON('check'):ICON('circle')}</div>
       <div class="r-main"><div class="r-title">${esc(h.name)}</div><div class="r-sub">streak ${esc(h.streak)}</div></div>
       <div class="r-right"><span class="badge ${h.done?'ok':'warn'}">${h.done?'done':'due'}</span></div>
     </div>`).join('');
-  const toggle=i=>{ state.habits[i].done=!state.habits[i].done; renderHabits(); renderHabitSummary(); };
-  $$('[data-habit]', list).forEach(r=>{
-    r.addEventListener('click', ()=>toggle(+r.dataset.habit));
-    r.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(+r.dataset.habit); } });
+  ['#habitList','#zHabitList'].forEach(sel=>{
+    const list=$(sel); if(!list) return;
+    list.innerHTML=html;
+    $$('[data-habit]', list).forEach(r=>{
+      r.addEventListener('click', ()=>toggle(+r.dataset.habit));
+      r.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(+r.dataset.habit); } });
+    });
   });
   renderHabitSummary();
 }
-$('#resetHabits').onclick=()=>{ state.habits.forEach(h=>h.done=false); renderHabits(); toast('Habits reset for today'); };
+function resetHabitsToday(){ state.habits.forEach(h=>h.done=false); renderHabits(); toast('Habits reset for today'); }
+$('#resetHabits').onclick=resetHabitsToday;
+$('#zResetHabits').onclick=resetHabitsToday;
 
 /* ----------------- render: devices ----------------- */
 function renderDevices(){
-  $('#deviceList').innerHTML=state.devices.map(d=>`
+  const html=state.devices.map(d=>`
     <div class="row">
       <div class="r-ic">${ICON('devices')}</div>
       <div class="r-main"><div class="r-title">${esc(d.name)}</div><div class="r-sub">${esc(d.sub)}</div></div>
       <div class="r-right"><span class="badge ${d.status}">${esc(d.label)}</span></div>
     </div>`).join('');
+  ['#deviceList','#zDeviceList'].forEach(sel=>{ const e=$(sel); if(e) e.innerHTML=html; });
 }
-$('#syncNow').onclick=()=>{
+function syncDevices(){
   toast('Syncing across 3 devices…');
   setTimeout(()=>{ toast('All devices are up to date'); }, 1100);
-};
+}
+$('#syncNow').onclick=syncDevices;
+$('#zSyncNow').onclick=syncDevices;
 
 /* ----------------- render: notifications ----------------- */
 function renderNotifs(){
-  const list=$('#notifList');
-  list.innerHTML = state.notifications.length ? state.notifications.map((n,i)=>`
-    <div class="row">
-      <div class="r-ic">${ICON('bell')}</div>
-      <div class="r-main"><div class="r-title">${esc(n.title)}</div><div class="r-sub">${esc(n.sub)}</div></div>
-      <div class="r-right">${esc(n.time)}</div>
-      <div class="toggle ${n.on?'on':''}" data-notif="${i}" role="switch" tabindex="0" aria-checked="${n.on}" aria-label="${esc(n.title)}"></div>
-    </div>`).join('') : '<div class="empty">You are all caught up. New alerts will appear here.</div>';
-  const flip=t=>{
-    const i=+t.dataset.notif; state.notifications[i].on=!state.notifications[i].on;
-    t.classList.toggle('on'); t.setAttribute('aria-checked', state.notifications[i].on);
-    toast(state.notifications[i].on?'Notification on':'Notification off');
-  };
-  $$('[data-notif]', list).forEach(t=>{
-    t.addEventListener('click', ()=>flip(t));
-    t.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(t); } });
+  ['#notifList','#zNotifList'].forEach(sel=>{
+    const list=$(sel); if(!list) return;
+    list.innerHTML = state.notifications.length ? state.notifications.map((n,i)=>`
+      <div class="row">
+        <div class="r-ic">${ICON('bell')}</div>
+        <div class="r-main"><div class="r-title">${esc(n.title)}</div><div class="r-sub">${esc(n.sub)}</div></div>
+        <div class="r-right">${esc(n.time)}</div>
+        <div class="toggle ${n.on?'on':''}" data-notif="${i}" role="switch" tabindex="0" aria-checked="${n.on}" aria-label="${esc(n.title)}"></div>
+      </div>`).join('') : '<div class="empty">You are all caught up. New alerts will appear here.</div>';
+    const flip=t=>{
+      const i=+t.dataset.notif; state.notifications[i].on=!state.notifications[i].on;
+      t.classList.toggle('on'); t.setAttribute('aria-checked', state.notifications[i].on);
+      toast(state.notifications[i].on?'Notification on':'Notification off');
+    };
+    $$('[data-notif]', list).forEach(t=>{
+      t.addEventListener('click', ()=>flip(t));
+      t.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(t); } });
+    });
   });
 }
-$('#clearNotifs').onclick=()=>{ state.notifications=[]; renderNotifs(); toast('Notifications cleared'); };
+function clearAllNotifs(){ state.notifications=[]; renderNotifs(); toast('Notifications cleared'); }
+$('#clearNotifs').onclick=clearAllNotifs;
+$('#zClearNotifs').onclick=clearAllNotifs;
 
 /* ----------------- render: aliases / tone ----------------- */
 function renderAliases(){
@@ -1098,12 +2047,14 @@ wireRange('warmth','warmthVal', v=>v);
 /* ----------------- render: structured explanation ----------------- */
 function renderExplain(){
   const e=state.explain;
-  $('#explainTopic').textContent=e.topic;
-  $('#explainSteps').innerHTML=e.steps.map((s,i)=>`
+  ['#explainTopic','#zExplainTopic'].forEach(sel=>{ const el=$(sel); if(el) el.textContent=e.topic; });
+  const steps=e.steps.map((s,i)=>`
     <div class="guide-step fade"><div class="num">${i+1}</div>
       <div><div class="st">${esc(s.t)}</div><div class="sd">${esc(s.d)}</div></div></div>`).join('');
-  $('#explainConcepts').innerHTML=e.concepts.map(c=>`
+  const concepts=e.concepts.map(c=>`
     <div class="concept fade"><div class="ct">${esc(c.t)}</div><div class="cd">${esc(c.d)}</div></div>`).join('');
+  ['#explainSteps','#zExplainSteps'].forEach(sel=>{ const el=$(sel); if(el) el.innerHTML=steps; });
+  ['#explainConcepts','#zExplainConcepts'].forEach(sel=>{ const el=$(sel); if(el) el.innerHTML=concepts; });
 }
 const explainPresets={
   'vs code workspace': state.explain,
@@ -1138,19 +2089,26 @@ function explainTopic(v){
       {t:'Why it matters', d:'The practical effect of getting this right, and the common mistake to avoid.'}
     ]
   };
-  renderExplain(); $('#explainInput').value=''; toast('Structured explanation ready');
+  renderExplain(); ['#explainInput','#zExplainInput'].forEach(sel=>{ const el=$(sel); if(el) el.value=''; });
+  toast('Structured explanation ready');
 }
-$('#explainGo').onclick=()=>explainTopic($('#explainInput').value);
-$('#explainInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#explainGo').click(); }});
+function zExplainGo(){ const v=$('#explainInput').value, v2=$('#zExplainInput').value; explainTopic(v || v2); $('#explainInput').value=''; $('#zExplainInput').value=''; }
+$('#explainGo').onclick=zExplainGo;
+$('#zExplainGo').onclick=zExplainGo;
+[['explainInput','explainGo'],['zExplainInput','zExplainGo']].forEach(pair=>{
+  const el=$('#'+pair[0]); if(el) el.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#'+pair[1]).click(); }});
+});
 
 /* ----------------- resource telemetry + execution log ----------------- */
 let resTick=0;
 function fluctuate(base, spread){ return Math.max(1, Math.round(base + Math.sin(resTick*1.7)*spread + (Math.random()-.5)*spread)); }
 function logExec(cls, text){
-  const log=$('#execLog'); if(!log) return;
-  const div=document.createElement('div');
-  div.innerHTML='<span class="ts">'+now()+'</span><span class="'+cls+'">'+esc(text)+'</span>';
-  log.appendChild(div); log.scrollTop=log.scrollHeight;
+  ['#execLog','#execLogZ'].forEach(sel=>{
+    const log=$(sel); if(!log) return;
+    const div=document.createElement('div');
+    div.innerHTML='<span class="ts">'+now()+'</span><span class="'+cls+'">'+esc(text)+'</span>';
+    log.appendChild(div); log.scrollTop=log.scrollHeight;
+  });
 }
 setInterval(()=>{
   resTick++;
@@ -1163,6 +2121,16 @@ setInterval(()=>{
   const lat=Math.round(300+Math.sin(resTick*1.1)*70);
   const latEl=$('#latVal'); if(latEl) latEl.textContent=lat+' ms';
   const health=$('#healthBadge'); if(health){ const high=cpu>70; health.textContent=high?'High load':'Healthy'; health.className='badge '+(high?'warn':'ok'); }
+  const npu=fluctuate(22,8);
+  $$('[data-res="cpu"]').forEach(e=>{ e.textContent=cpu+'%'; });
+  $$('[data-resbar="cpu"]').forEach(e=>{ e.style.width=Math.min(100,cpu)+'%'; });
+  $$('[data-res="ram"]').forEach(e=>{ e.textContent=ramGB+' GB / 16 GB'; });
+  $$('[data-resbar="ram"]').forEach(e=>{ e.style.width=Math.min(100,ramPct)+'%'; });
+  $$('[data-res="npu"]').forEach(e=>{ e.textContent=npu+'%'; });
+  $$('[data-resbar="npu"]').forEach(e=>{ e.style.width=Math.min(100,npu)+'%'; });
+  $$('[data-res="lat"]').forEach(e=>{ e.textContent=lat+' ms'; });
+  $$('[data-health]').forEach(e=>{ const high=cpu>70, boost=$('[data-toggle="boostActive"]'); const boosted=boost && boost.classList.contains('on');
+    e.textContent=high?'High load':(boosted?'Boosted':'Healthy'); e.className='badge '+(high?'warn':(boosted?'ok':'info')); });
   if(!state.busy){ const sub=$('#execSub'); if(sub && state.view==='home') sub.textContent='CPU '+cpu+'% • RAM '+ramGB+'GB'; }
 }, 3500);
 
@@ -1218,7 +2186,7 @@ function activatePal(i){
   else if(raw.trim()){ handleCommand(raw.trim()); }
 }
 function syncPlaceholder(){
-  gs.placeholder = window.innerWidth < 1050 ? 'Ask anything or run commands...' : 'Ask anything, search transcription, or run commands...';
+  gs.placeholder = window.innerWidth < 900 ? 'Ask or run a command...' : window.innerWidth < 1050 ? 'Ask anything or run commands...' : 'Ask anything, search transcription, or run commands...';
 }
 window.addEventListener('resize', syncPlaceholder);
 syncPlaceholder();
@@ -1255,6 +2223,7 @@ function runCommand(text, source){
   $('#convTitle').textContent = t+' – “'+cap(text)+'”';
   $('#execTitle').textContent = '› '+cap(text)+' (Active: VS Code)';
   $('#execBadge').textContent='Running';
+  $$('[data-exec-badge]').forEach(b=>b.textContent='Running');
   setStatus('Live','Processing request...');
   logExec('run','> '+text);
   const steps=[
@@ -1271,6 +2240,8 @@ function runCommand(text, source){
       if(state.history[0]) state.history[0].sub=(source==='voice'?'voice':'typed')+' · done';
       renderHistory($('#historySearch').value);
       $('#execBadge').textContent='Done';
+      $$('[data-exec-badge]').forEach(b=>b.textContent='Done');
+      const vcs=$('#voiceCmdStatus'); if(vcs) vcs.textContent='Live · '+state.commands.length+' commands today';
       $('#execTitle').textContent='› '+cap(text)+' · completed';
       const cpu=$('#cpuVal')?$('#cpuVal').textContent:'14%';
       const ram=$('#ramVal')?$('#ramVal').textContent.split(' / ')[0].replace(' GB',''):'5.4';
@@ -1349,12 +2320,366 @@ $$('[data-toggle]').forEach(t=>{
     const name=t.dataset.toggle;
     if(name==='reduceMotion'){ state.reduceMotion=on; }
     if(name==='compact'){ if(on) document.documentElement.dataset.density='compact'; else delete document.documentElement.dataset.density; }
-    if(name==='safetyExfil'){ toast(on?'Exfiltration guard on':'Exfiltration guard off'); }
-    if(name==='notifPush'){ toast(on?'Push to phone on — only when you ask':'Push to phone off'); }
+    if(name==='depth3d'){ document.documentElement.dataset.depth = on ? 'on' : 'off'; }
+    if(name==='strictLocal' && on && typeof zState!=='undefined' && zState.routing==='Cloud Offload'){ zState.routing='Hybrid'; zRenderRoute(); }
+    if(name==='shieldActive'){ zSetShield(on); }
+    if(name==='anticipate'){ const a=$('#zAnticipate'); if(a) a.classList.toggle('off', !on); }
+    if(name==='safetyExfil'){ toast(on?'Exfiltration guard on':'Exfiltration guard off'); return; }
+    if(name==='notifPush'){ toast(on?'Push to phone on — only when you ask':'Push to phone off'); return; }
+    const msg=TOGGLE_MSG[name]; if(msg) toast(on ? msg[0] : msg[1]);
   };
   t.addEventListener('click', fire);
   t.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); fire(); } });
 });
+
+/* ----------------- settings: Zyricon-style control window ----------------- */
+const zState = {
+  routing:'Hybrid',
+  digestHeld:3,
+  shielded:true,
+  widgets:[
+    {name:'System monitor', sub:'CPU 14% · RAM 5.4 GB · live bound'},
+    {name:'Focus timer', sub:'18:24 remaining · bound to notification digest'}
+  ],
+  arise:[
+    {t:'10:41', app:'VS Code · workspace', note:'3 open files, terminal idle', tag:'parsed'},
+    {t:'09:18', app:'File Explorer · Downloads', note:'12 new files detected', tag:'indexed'}
+  ],
+  memories:[
+    {t:'Today · 10:41', text:'Arise snapshot — VS Code workspace with index.ts and terminal', src:'Arise'},
+    {t:'Today · 10:42', text:'Focus session logged: 2h 10m deep work on Skyfall v2.1 UI', src:'Habit'},
+    {t:'Yesterday · 17:30', text:'Downloads tidy-up sorted 34 files into 6 folders', src:'Routine'},
+    {t:'Mon · 09:12', text:'Preference: replies stay short, confirm before deleting files', src:'Memory'}
+  ]
+};
+
+/* sidebar section switching */
+const zSecs=$$('[data-zsec]'), zPanels=$$('[data-zpanel]');
+const zRoutes={
+  'Hybrid':{badge:'Hybrid',lat:'42 ms',cost:'local only · 0 tokens',loc:'Private · on this PC',pill:'Skyfall v2.1 · Hybrid'},
+  'Edge NPU':{badge:'Edge NPU',lat:'28 ms',cost:'local NPU · 0 tokens',loc:'Private · on this PC',pill:'Skyfall v2.1 · Edge NPU'},
+  'Cloud Offload':{badge:'Cloud Offload',lat:'410 ms',cost:'offload permitted · 2.1k tokens',loc:'Non-sensitive only · encrypted',pill:'Skyfall v2.1 · Cloud'}
+};
+function zRenderRoute(){
+  const r=zRoutes[zState.routing];
+  const txt=$('#zModeText'); if(txt) txt.textContent=r.pill;
+  const b=$('#routeBadge'); if(b) b.textContent=r.badge;
+  const l=$('#routeLat'); if(l) l.textContent=r.lat;
+  const c=$('#routeCost'); if(c) c.textContent=r.cost;
+  const lo=$('#routeLoc'); if(lo) lo.textContent=r.loc;
+}
+function zShow(sec){
+  if(!zPanels.some(p=>p.dataset.zpanel===sec)) return false;
+  zSecs.forEach(b=>{ const on=b.dataset.zsec===sec; b.classList.toggle('active', on); b.setAttribute('aria-current', on?'page':'false'); });
+  zPanels.forEach(p=>p.classList.toggle('active', p.dataset.zpanel===sec));
+  const body=$('.z-body'); if(body) body.scrollTop=0;
+  return true;
+}
+zSecs.forEach(b=>b.addEventListener('click', ()=>zShow(b.dataset.zsec)));
+$$('[data-zopen]').forEach(b=>b.addEventListener('click', ()=>zShow(b.dataset.zopen)));
+$('#zCollapse').addEventListener('click', ()=>{
+  const c=$('#zShell').classList.toggle('collapsed');
+  $('#zCollapse').setAttribute('aria-expanded', String(!c));
+  $('#zCollapse').title=c?'Expand sidebar':'Collapse sidebar';
+});
+$('#zHome').addEventListener('click', ()=>showView('home'));
+$('#zMode').addEventListener('click', ()=>{
+  const order=['Hybrid','Edge NPU','Cloud Offload'];
+  const strict=$('[data-toggle="strictLocal"]');
+  const next=order[(order.indexOf(zState.routing)+1)%order.length];
+  if(next==='Cloud Offload' && strict && strict.classList.contains('on')){ toast('Strict Local Mode is on — switch it off to allow Cloud Offload'); return; }
+  zState.routing=next; zRenderRoute(); toast('Routing · '+next);
+});
+$('#zConfig').addEventListener('click', ()=>{ zShow('appearance'); toast('Configuration · appearance, modes and density'); });
+$('#zExport').addEventListener('click', ()=>{
+  const toggles={}; $$('[data-toggle]').forEach(t=>{ toggles[t.dataset.toggle]=t.classList.contains('on'); });
+  const data={app:'Skyfall', version:'2.1', exported:new Date().toISOString(), theme:state.theme, routing:zState.routing,
+    aliases:state.aliases, tone:{preset:$('#voicePreset').value,pitch:$('#pitch').value,speed:$('#speed').value,warmth:$('#warmth').value},
+    toggles, habits:state.habits.map(h=>({name:h.name,done:h.done}))};
+  try{
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='skyfall-v2.1-settings.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+    toast('Settings exported · skyfall-v2.1-settings.json');
+  }catch(e){ toast('Export unavailable in this browser'); }
+});
+$$('[data-theme-set]').forEach(b=>b.addEventListener('click', ()=>applyTheme(b.dataset.themeSet)));
+$$('[data-mode]').forEach(b=>b.addEventListener('click', ()=>{
+  $$('[data-mode]').forEach(x=>x.classList.toggle('on', x===b));
+  const badge=$('#uiModeBadge'); if(badge) badge.textContent=b.dataset.mode+' Mode';
+  toast('Adaptive interface · '+b.dataset.mode+' Mode');
+}));
+$$('[data-upgrade-btn]').forEach(b=>b.addEventListener('click', ()=>{
+  const el=$('#upgradeState'), on=el && el.dataset.on==='1';
+  if(el){ el.dataset.on=on?'0':'1'; el.textContent=on?'Upgrade: Off':'Upgrade: Master Control'; el.className='badge '+(on?'info':'ok'); }
+  if(on) toast('Master Control closed · native tools only');
+  else { toast('Master Control ready · MCP Direct, Code AST and Release available'); logExec('ok','master control upgrade · integration mode: MCP preferred'); }
+}));
+
+/* hero chips + anticipation bar + composer */
+$$('[data-zchip]').forEach(b=>b.addEventListener('click', ()=>{
+  const k=b.dataset.zchip;
+  if(k==='arise'){ zShow('memory'); zArise(); return; }
+  if(k==='brainstorm'){ showView('home'); handleCommand('brainstorm ideas for the Skyfall desktop UI'); return; }
+  if(k==='plan'){ showView('home'); handleCommand('plan my focus blocks for today'); }
+}));
+$$('[data-anti]').forEach(b=>b.addEventListener('click', ()=>{
+  const k=b.dataset.anti, bar=$('#zAnticipate'); if(bar) bar.classList.add('off');
+  if(k==='accept'){ openInspector(); toast('Suggestion accepted · opening live workspace context'); }
+  else if(k==='snooze'){ toast('Suggestion snoozed for 30 minutes'); }
+  else toast('Dismissed — restore it in Memory & Arise');
+}));
+const zPrompt=$('#zPrompt');
+function zSubmit(){
+  const v=zPrompt.value.trim(); if(!v){ zPrompt.focus(); return; }
+  zPrompt.value=''; handleCommand(v);
+}
+$('#zSend').addEventListener('click', zSubmit);
+zPrompt.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); zSubmit(); } });
+$$('[data-ztool]').forEach(b=>b.addEventListener('click', ()=>{
+  const k=b.dataset.ztool;
+  if(k==='attach'){ zShow('shortcuts'); const zone=$('#dropZone'); if(zone){ zone.classList.add('hot'); setTimeout(()=>zone.classList.remove('hot'), 1400); zone.scrollIntoView({behavior:'smooth',block:'center'}); } toast('Drop files or snippets into the dock below'); }
+  else if(k==='settings'){ zShow('appearance'); }
+  else if(k==='options'){ const t=$('[data-toggle="compact"]'); if(t) t.click(); }
+  else if(k==='mic'){ showView('home'); toast('Voice control lives on Home — tap the mic to talk'); }
+}));
+
+/* arise + memory */
+function renderArise(){
+  const el=$('#ariseList'); if(!el) return;
+  el.innerHTML=zState.arise.length ? zState.arise.map(a=>`
+    <div class="row">
+      <span class="r-ic">${ICON('camera')}</span>
+      <div class="r-main"><div class="r-title">${esc(a.app)}</div><div class="r-sub">${esc(a.t)} · ${esc(a.note)}</div></div>
+      <span class="badge info">${esc(a.tag)}</span>
+    </div>`).join('') : '<div class="empty">No snapshots yet. Press “Arise capture” to save your current screen context.</div>';
+}
+function zArise(){
+  const stamp=now();
+  const apps=[
+    {app:'VS Code · workspace', note:'editor anchors locked, 3 files open'},
+    {app:'Terminal · build output', note:'last command succeeded, 4 lines captured'},
+    {app:'Browser · dashboard', note:'tab title and visible table parsed'}
+  ];
+  const pick=apps[(zState.arise.length+zState.memories.length)%apps.length];
+  zState.arise.unshift({t:stamp, app:pick.app, note:pick.note, tag:'encrypted'});
+  zState.memories.unshift({t:'Today · '+stamp, text:'Arise snapshot — '+pick.app+' ('+pick.note+')', src:'Arise'});
+  renderArise(); renderMemories();
+  logExec('ok','arise snapshot saved · '+pick.app+' · encrypted locally');
+  toast('Arise snapshot saved · encrypted locally');
+}
+$$('[data-arise]').forEach(b=>b.addEventListener('click', ()=>{ zShow('memory'); zArise(); }));
+function renderMemories(){
+  const el=$('#memList'); if(!el) return;
+  const search=$('#memSearch');
+  const q=((search && search.value)||'').trim().toLowerCase();
+  const items=zState.memories.filter(m=>!q || (m.text+' '+m.src+' '+m.t).toLowerCase().includes(q));
+  el.innerHTML=items.length ? items.map(m=>`
+    <div class="row">
+      <span class="r-ic">${ICON('spark')}</span>
+      <div class="r-main"><div class="r-title">${esc(m.t)} · ${esc(m.src)}</div><div class="r-sub">${esc(m.text)}</div></div>
+      <button class="btn" data-mem-del title="Forget memory" aria-label="Forget memory">${ICON('x')}</button>
+    </div>`).join('') : '<div class="empty">No local memories match that search.</div>';
+  const c=$('#memCount'); if(c) c.textContent=zState.memories.length+' memories';
+  $$('[data-mem-del]', el).forEach((b,i)=>b.addEventListener('click', ()=>{
+    const idx=zState.memories.indexOf(items[i]);
+    if(idx>=0){ zState.memories.splice(idx,1); renderMemories(); toast('Memory forgotten'); }
+  }));
+}
+const memSearch=$('#memSearch'); if(memSearch) memSearch.addEventListener('input', renderMemories);
+$$('[data-forget]').forEach(b=>b.addEventListener('click', ()=>{
+  const chip=b.closest('.ctx-chip'); if(chip) chip.remove(); toast('Context removed from this answer');
+}));
+$('#resetAnticipation').addEventListener('click', ()=>{
+  const bar=$('#zAnticipate'); if(bar) bar.classList.remove('off');
+  toast('Dismissed suggestions restored');
+});
+
+/* routines */
+$$('[data-routine-act]').forEach(b=>b.addEventListener('click', ()=>{
+  const row=b.closest('.routine'); if(!row) return;
+  if(b.dataset.routineAct==='enable'){
+    const label=row.querySelector('.r-title').textContent;
+    row.classList.add('enabled');
+    row.querySelector('.routine-acts').innerHTML='<span class="badge ok">Enabled · asks before running</span>';
+    toast('Routine enabled · '+label);
+  } else { row.remove(); toast('Routine discarded'); }
+}));
+
+/* privacy shield + safety preview + verification + digest */
+function zSetShield(on){
+  zState.shielded=on;
+  $$('#shieldPreview .sp-v.redacted').forEach(e=>e.classList.toggle('unmasked', !on));
+  const b=$('#shieldBadge'); if(b){ b.textContent=on?'Active':'Off'; b.className='badge '+(on?'ok':'warn'); }
+}
+let unmaskTimer=0;
+$('#unmaskBtn').addEventListener('click', ()=>{
+  if(!zState.shielded){ toast('Privacy Shield is off — enable it to mask fields'); return; }
+  const vals=$$('#shieldPreview .sp-v.redacted');
+  const revealing=!vals.every(v=>v.classList.contains('unmasked'));
+  vals.forEach(v=>v.classList.toggle('unmasked', revealing));
+  clearTimeout(unmaskTimer);
+  if(revealing){
+    toast('Unmasked for 5 seconds — re-masks automatically');
+    unmaskTimer=setTimeout(()=>{ if(zState.shielded) $$('#shieldPreview .sp-v.redacted').forEach(v=>v.classList.remove('unmasked')); }, 5000);
+  } else toast('Masked again');
+});
+$('#shieldTest').addEventListener('click', ()=>toast('Screen re-scanned · 3 sensitive fields detected and masked'));
+$('#testConfirm').addEventListener('click', ()=>toast('Safety gate preview: “Delete 14 files” would pause for your explicit confirmation'));
+$$('[data-verify]').forEach(b=>b.addEventListener('click', ()=>b.closest('.verify-item').classList.toggle('open')));
+$('#releaseDigest').addEventListener('click', ()=>{
+  zState.digestHeld=0;
+  const dc=$('#digestCount'); if(dc) dc.textContent='0 held — digest released';
+  const dp=$('#digestPill'); if(dp){ dp.classList.add('done'); dp.innerHTML=ICON('check')+'Digest · released'; }
+  toast('Digest released · 3 low-priority alerts shared');
+});
+$('#mcpScan').addEventListener('click', ()=>toast('Re-scanned integrations · 4 MCP servers healthy, 1 visual fallback'));
+
+/* live execution: pipeline tracker, recovery, self-healing */
+let pipePaused=false;
+$('#pipePause').addEventListener('click', ()=>{
+  pipePaused=!pipePaused;
+  const p=$('#pipePause'); p.innerHTML=ICON(pipePaused?'bolt':'power')+(pipePaused?'Resume':'Pause');
+  const badge=$('[data-pipe-state]');
+  if(badge){ badge.textContent=pipePaused?'Paused':'Running'; badge.className='badge '+(pipePaused?'warn':'info'); }
+  const active=$$('#pipe .pipe-step').find(s=>s.classList.contains('active'));
+  if(active) active.classList.toggle('paused', pipePaused);
+  toast(pipePaused?'Pipeline paused':'Pipeline resumed');
+});
+$('#pipeBack').addEventListener('click', ()=>{
+  const steps=$$('#pipe .pipe-step'), i=steps.findIndex(s=>s.classList.contains('active'));
+  if(i>0){
+    steps[i].classList.remove('active','paused'); steps[i].classList.add('skipped');
+    steps[i-1].classList.remove('done'); steps[i-1].classList.add('active');
+    toast('Stepped back to “'+steps[i-1].querySelector('.pt').textContent+'”');
+  } else toast('Already at the first step');
+});
+$('#pipeCancel').addEventListener('click', ()=>{
+  const active=$$('#pipe .pipe-step').find(s=>s.classList.contains('active'));
+  if(active){ active.classList.remove('active','paused'); active.classList.add('cancelled'); }
+  const badge=$('[data-pipe-state]'); if(badge){ badge.textContent='Cancelled'; badge.className='badge warn'; }
+  const pb=$('#pipeBar'); if(pb) pb.style.width='0%';
+  const pp=$('#pipePct'); if(pp) pp.textContent='0%';
+  const pe=$('#pipeEta'); if(pe) pe.textContent='cancelled · checkpoint kept for undo';
+  logExec('err','pipeline cancelled by user · checkpoint saved');
+  toast('Pipeline cancelled · checkpoint kept for undo');
+});
+$('#recResume').addEventListener('click', ()=>{ const r=$('#recBanner'); if(r) r.classList.add('off'); toast('Resumed from checkpoint · workspace state restored'); });
+$('#recLog').addEventListener('click', ()=>toast('Crash log: timeout at anchor lookup · auto-retry succeeded in 42 ms'));
+$('#fixRevert').addEventListener('click', ()=>{ const f=$('#fixCard'); if(f) f.classList.add('off'); toast('Reverted the self-corrected step'); });
+$('#openInspectorFromSettings').addEventListener('click', ()=>openInspector());
+function zBoostNote(on){
+  const h=$('[data-health]:not(#healthBadge)');
+  if(h){ h.textContent=on?'Boosted':'Healthy'; h.className='badge '+(on?'ok':'info'); }
+}
+
+/* gesture studio */
+const gp=$('#gesturePad'), gt=$('#gestureTrail'), gr=$('#gestureRadial');
+let gpDraw=false, gpPts=[], gpRecording=false;
+function gpAdd(e){
+  if(!gpDraw) return;
+  const r=gp.getBoundingClientRect(); if(!r.width || !r.height) return;
+  const x=Math.max(0,Math.min(100, +(((e.clientX-r.left)/r.width*100).toFixed(1))));
+  const y=Math.max(0,Math.min(100, +(((e.clientY-r.top)/r.height*100).toFixed(1))));
+  gpPts.push([x,y]);
+  gt.setAttribute('points', gpPts.map(p=>p[0]+','+p[1]).join(' '));
+  gp.classList.add('has-trail');
+}
+function gpGuess(){
+  if(gpPts.length<4) return null;
+  const xs=gpPts.map(p=>p[0]), ys=gpPts.map(p=>p[1]);
+  const spanX=Math.max.apply(null,xs)-Math.min.apply(null,xs), spanY=Math.max.apply(null,ys)-Math.min.apply(null,ys);
+  if(spanX<12 && spanY<12) return null;
+  if(spanY>spanX*0.85) return {code:'↑', label:'Maximize window'};
+  if(spanX>spanY*0.9) return {code:'L', label:'Open terminal'};
+  return {code:'C', label:'Arise capture'};
+}
+gp.addEventListener('pointerdown', e=>{
+  if(!gpRecording){ toast('Press “Start recording” first, then draw a gesture'); return; }
+  gpDraw=true; gpPts=[]; gt.setAttribute('points',''); gr.classList.remove('show'); gp.classList.remove('has-trail');
+  try{ gp.setPointerCapture(e.pointerId); }catch(err){}
+  gpAdd(e);
+});
+gp.addEventListener('pointermove', gpAdd);
+gp.addEventListener('pointerup', ()=>{
+  if(!gpDraw) return; gpDraw=false;
+  const g=gpGuess();
+  if(g){
+    gr.textContent=g.code+' · '+g.label; gr.classList.add('show');
+    toast('Gesture '+g.code+' → '+g.label);
+    logExec('run','gesture '+g.code+' → '+g.label);
+    setTimeout(()=>gr.classList.remove('show'), 2200);
+  } else if(gpRecording) toast('Trail too short — draw a larger L, C or ↑ shape');
+});
+gp.addEventListener('pointercancel', ()=>{ gpDraw=false; });
+$('#gestureRec').addEventListener('click', ()=>{
+  gpRecording=!gpRecording;
+  gp.classList.toggle('rec', gpRecording);
+  $('#gestureRec').innerHTML=ICON(gpRecording?'check':'gesture')+(gpRecording?'Recording — draw now':'Start recording');
+  if(gpRecording){ gpPts=[]; gt.setAttribute('points',''); gp.classList.remove('has-trail'); toast('Gesture recording armed · draw inside the pad'); }
+  else toast('Gesture recording stopped');
+});
+$('#gestureClear').addEventListener('click', ()=>{
+  gpPts=[]; gt.setAttribute('points',''); gp.classList.remove('has-trail'); gr.classList.remove('show');
+  gpRecording=false; gp.classList.remove('rec'); $('#gestureRec').innerHTML=ICON('gesture')+'Start recording';
+});
+
+/* drop zone */
+const dropZone=$('#dropZone');
+['dragenter','dragover'].forEach(ev=>dropZone.addEventListener(ev, e=>{ e.preventDefault(); dropZone.classList.add('hot'); }));
+['dragleave','drop'].forEach(ev=>dropZone.addEventListener(ev, e=>{ e.preventDefault(); dropZone.classList.remove('hot'); }));
+dropZone.addEventListener('drop', e=>{
+  const n=e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files.length : 0;
+  if(n){ logExec('ok','dropped '+n+' file'+(n>1?'s':'')+' into action dock'); toast(n+' file'+(n>1?'s':'')+' ready in the action dock'); }
+  else toast('Dropped content ready in the action dock');
+});
+dropZone.addEventListener('click', ()=>toast('Drop files, snippets or images from Explorer or your browser'));
+$$('[data-dropact]').forEach(b=>b.addEventListener('click', ()=>{
+  logExec('run','drop action: '+b.dataset.dropact); toast('Drop action · '+b.dataset.dropact);
+}));
+
+/* dynamic widgets */
+function renderWidgets(){
+  const el=$('#widgetList'); if(!el) return;
+  el.innerHTML=zState.widgets.length ? zState.widgets.map((w,i)=>`
+    <div class="widget-row">
+      <span class="live-dot" aria-hidden="true"></span>
+      <div class="r-main"><div class="r-title">${esc(w.name)}</div><div class="r-sub">${esc(w.sub)}</div></div>
+      <span class="badge info">Live</span>
+      <button class="btn" data-widget-del="${i}" title="Dismiss widget" aria-label="Dismiss widget">${ICON('x')}</button>
+    </div>`).join('') : '<div class="empty">No widgets pinned. Create one to bind live workspace data.</div>';
+  const c=$('#widgetCount'); if(c) c.textContent=zState.widgets.length+' widget'+(zState.widgets.length===1?'':'s');
+  $$('[data-widget-del]', el).forEach(b=>b.addEventListener('click', ()=>{ zState.widgets.splice(+b.dataset.widgetDel,1); renderWidgets(); toast('Widget dismissed'); }));
+}
+$('#newWidget').addEventListener('click', ()=>{
+  const presets=[
+    {name:'Build status', sub:'Bound to terminal · watches the last build result'},
+    {name:'Focus timer', sub:'Bound to notifications · counts down current focus block'},
+    {name:'Workspace snapshot', sub:'Bound to Arise · latest capture summary'}
+  ];
+  const p=presets[zState.widgets.length % presets.length];
+  zState.widgets.push(p); renderWidgets(); toast('Widget created · '+p.name);
+});
+
+/* audio level + extra toggles feedback */
+const aecSens=$('#aecSens'); if(aecSens) aecSens.addEventListener('input', ()=>{ const v=$('#aecVal'); if(v) v.textContent=aecSens.value; });
+const TOGGLE_MSG={
+  aec:['Echo cancellation on','Echo cancellation off'], ptt:['Push-to-talk on','Push-to-talk off'], mute:['Microphone muted','Microphone live'],
+  safetyConfirm:['Confirm before acting on','Confirm before acting off'], safetyLocal:['Local speech-to-text on','Local speech-to-text off'], safetyScreen:['Read-only screen inspection on','Read-only screen inspection off'],
+  privacyMask:['Sensitive fields masked while sharing','Masking while sharing off'],
+  depth3d:['Subtle 3D depth on','Subtle 3D depth off'], lockLayout:['Layout locked','Layout unlocked'],
+  mcpVscode:['VS Code integration on','VS Code integration off'], mcpTerm:['Terminal integration on','Terminal integration off'], mcpFiles:['File Explorer integration on','File Explorer integration off'], mcpBrowser:['Browser fallback on','Browser fallback off'], mcpMail:['Mail integration on','Mail integration off'],
+  autoFallbackConfirm:['Fallback confirmation on','Fallback confirmation off'], diagShare:['Anonymous diagnostics on','Anonymous diagnostics off'],
+  syncHabits:['Habit sync on','Habit sync off'], syncAliases:['Alias and tone sync on','Alias and tone sync off'], syncHistory:['History sync on','History sync off'],
+  boostActive:['Boost Active App on','Boost Active App off'], prealloc:['Adaptive pre-allocation on','Adaptive pre-allocation off'],
+  permCode:['VS Code permission on','VS Code permission revoked'], permTerm:['Terminal permission on','Terminal permission revoked'], permFiles:['Files permission on','Files permission revoked'], permScreen:['Screen inspection on','Screen inspection off'],
+  notifCritical:['Critical alerts on','Critical alerts off'], notifDone:['Task completion alerts on','Task completion alerts off'], notifSuggest:['Proactive suggestions on','Proactive suggestions off'], digestOn:['Digest during focus on','Digest during focus off'],
+  anticipate:['Anticipation bar on','Anticipation bar off'], preExec:['Predictive pre-execution on','Predictive pre-execution off'], bgMonitor:['Background monitoring on','Background monitoring off'], recall:['Contextual memory recall on','Contextual recall off'],
+  smartSuggest:['Smart suggestions on','Smart suggestions off'], proactiveSuggest:['Proactive suggestions on','Proactive suggestions off'], learnFeedback:['Learning from corrections on','Learning from corrections off'],
+  voiceShortcuts:['Voice shortcuts on','Voice shortcuts off'], strictLocal:['Strict Local Mode on','Strict Local Mode off'], shieldActive:['Privacy Shield on','Privacy Shield off']
+};
+zRenderRoute(); renderArise(); renderMemories(); renderWidgets();
 
 /* ----------------- init ----------------- */
 renderHistory(''); renderCommands(''); renderHabits(); renderDevices(); renderNotifs(); renderAliases(); renderExplain();
