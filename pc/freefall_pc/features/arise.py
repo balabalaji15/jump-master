@@ -83,7 +83,7 @@ def save_snapshot(config, app: str, content: str, *, title: str = "", now: float
         "title": plain_note(title)[:120],
         "content": redact(str(content or "")).strip()[:MAX_CONTENT],
     }
-    encoded = local_crypto.seal_text(json.dumps(record, ensure_ascii=False)) + "\n"
+    encoded = json.dumps(record, ensure_ascii=False) + "\n"
     with local_file.exclusive(lock, ValueError, "arise store locked"):
         existing = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
         if len(existing) >= MAX_PER_DAY:
