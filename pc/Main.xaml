@@ -208,36 +208,59 @@
  </Window.Resources>
  <!-- About 720 x 470 inside the frame (the 17 December mock-up, pc/DESIGN.md section 9). -->
  <Grid>
-  <!-- Smoothly feathered radial backdrop (zero sharp top/bottom/side edges). -->
-  <Border IsHitTestVisible="False" Opacity=".42">
+  <!-- Smoothly feathered obsidian-teal radial backdrop (zero sharp top/bottom/side edges, no purple). -->
+  <Border IsHitTestVisible="False" Opacity=".62">
    <Border.Background>
-    <RadialGradientBrush Center="0.5,0.28" GradientOrigin="0.5,0.24" RadiusX="0.72" RadiusY="0.68">
-     <GradientStop Color="{DynamicResource LineColor}" Offset="0"/>
-     <GradientStop Color="{DynamicResource RaisedColor}" Offset="0.5"/>
+    <RadialGradientBrush Center="0.5,0.34" GradientOrigin="0.5,0.30" RadiusX="0.72" RadiusY="0.62">
+     <GradientStop Color="{DynamicResource BackdropGlowColor}" Offset="0"/>
+     <GradientStop Color="{DynamicResource LineColor}" Offset="0.42"/>
      <GradientStop Color="Transparent" Offset="1"/>
     </RadialGradientBrush>
    </Border.Background>
   </Border>
-  <!-- Subtle silk-ribbon wave visualizer behind the main stage, feathered to transparent on all sides. -->
-  <Canvas IsHitTestVisible="False" Opacity=".18" VerticalAlignment="Center" HorizontalAlignment="Center" Width="640" Height="110" ClipToBounds="False">
-   <Path StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,62 C110,18 220,96 340,48 C450,6 545,86 640,42">
+  <!-- Layered cyan -> teal -> mint silk-ribbon wave visualizer, smoothly feathered on all sides. -->
+  <Canvas IsHitTestVisible="False" Opacity=".38" VerticalAlignment="Center" HorizontalAlignment="Center" Width="680" Height="130" ClipToBounds="False">
+   <!-- Soft teal halo behind the ribbons -->
+   <Border Width="540" Height="96" Canvas.Left="70" Canvas.Top="17">
+    <Border.Background>
+     <RadialGradientBrush Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+      <GradientStop Color="{DynamicResource WaveCoreColor}" Offset="0"/>
+      <GradientStop Color="Transparent" Offset="1"/>
+     </RadialGradientBrush>
+    </Border.Background>
+    <Border.Opacity>.18</Border.Opacity>
+   </Border>
+   <!-- Ribbon 1: wide luminous cyan wave -->
+   <Path StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,72 C105,22 215,108 340,56 C465,8 565,98 680,48">
     <Path.Stroke>
      <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
       <GradientStop Color="Transparent" Offset="0"/>
-      <GradientStop Color="{DynamicResource InkSoftColor}" Offset="0.32"/>
-      <GradientStop Color="{DynamicResource InkColor}" Offset="0.5"/>
-      <GradientStop Color="{DynamicResource InkSoftColor}" Offset="0.68"/>
+      <GradientStop Color="{DynamicResource WaveCyanColor}" Offset="0.24"/>
+      <GradientStop Color="{DynamicResource WaveCoreColor}" Offset="0.52"/>
+      <GradientStop Color="{DynamicResource WaveMintColor}" Offset="0.78"/>
       <GradientStop Color="Transparent" Offset="1"/>
      </LinearGradientBrush>
     </Path.Stroke>
    </Path>
-   <Path StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,50 C125,92 245,14 365,64 C470,104 560,26 640,60">
+   <!-- Ribbon 2: intersecting teal-mint wave -->
+   <Path StrokeThickness="2.0" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,56 C125,104 250,14 375,70 C490,114 580,26 680,68">
     <Path.Stroke>
      <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
       <GradientStop Color="Transparent" Offset="0"/>
-      <GradientStop Color="{DynamicResource EdgeColor}" Offset="0.28"/>
-      <GradientStop Color="{DynamicResource InkSoftColor}" Offset="0.5"/>
-      <GradientStop Color="{DynamicResource EdgeColor}" Offset="0.72"/>
+      <GradientStop Color="{DynamicResource WaveMintColor}" Offset="0.22"/>
+      <GradientStop Color="{DynamicResource WaveCoreColor}" Offset="0.5"/>
+      <GradientStop Color="{DynamicResource WaveCyanColor}" Offset="0.78"/>
+      <GradientStop Color="Transparent" Offset="1"/>
+     </LinearGradientBrush>
+    </Path.Stroke>
+   </Path>
+   <!-- Ribbon 3: fine harmonic shimmer wave -->
+   <Path StrokeThickness="1.2" Opacity=".7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,64 C140,42 260,88 380,44 C500,12 590,78 680,60">
+    <Path.Stroke>
+     <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+      <GradientStop Color="Transparent" Offset="0"/>
+      <GradientStop Color="{DynamicResource WaveCoreColor}" Offset="0.32"/>
+      <GradientStop Color="{DynamicResource WaveMintColor}" Offset="0.68"/>
       <GradientStop Color="Transparent" Offset="1"/>
      </LinearGradientBrush>
     </Path.Stroke>

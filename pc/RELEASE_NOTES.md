@@ -1,4 +1,14 @@
-Skyfall 0.5.45 for Windows 11 x64
+Skyfall 0.5.46 for Windows 11 x64
+
+This release refines the native WPF UI to precisely match the **obsidian-teal Skyfall v2.1** screenshots — zero purple/violet tint anywhere, deeper obsidian-teal surfaces, luminous cyan → teal → mint layered silk-ribbon wave visualizer, and a smoothly feathered radial backdrop halo.
+
+## What is new in 0.5.46
+
+- **Exact obsidian-teal palette**: `#050C0E` ground, `#0A1417` raised surfaces, `#182A2F` hairlines, `#2CE0C3` glowing cyan-teal accent (dark) and `#F2F8F8` ground / `#0C7C6D` deep teal (light). Zero purple or violet tint.
+- **Layered luminous ribbon wave visualizer**: Three intersecting cyan → teal → mint silk-ribbon waves over a soft radial teal halo, feathered to transparent on every edge.
+- **Feathered obsidian-teal backdrop**: Smooth multi-stop radial ambient glow fading cleanly to transparent with no sharp top, bottom, or side cuts.
+
+## Earlier in 0.5.45
 
 This release completes the Skyfall improvements checklist on top of the **Teal v2.1** native WPF UI (`0.5.44`) and enlarged Custom instructions (`0.5.43`).
 

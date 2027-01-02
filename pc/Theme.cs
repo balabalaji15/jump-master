@@ -88,20 +88,20 @@ static class Theme {
     // The self-test forces each one with Use().
     public static Func<string> Startup=delegate{return AppsUseLightTheme()?"light":"dark";};
 
-    // Look A ("Skyfall v2.1"), matching the native teal/cyan ink-slate desktop UI:
-    // Dark uses deep ink-slate neutrals with glowing teal Signal (#36DFC2);
-    // Light uses pale mist-teal neutrals with crisp deep-teal Signal (#0C7C6D).
+    // Look A ("Skyfall v2.1"), matching the attached obsidian-teal desktop screenshots:
+    // Pure deep obsidian-teal neutrals with zero purple/violet tint, paired with
+    // luminous cyan-teal Signal (#2CE0C3) in dark mode and deep teal (#0C7C6D) in light mode.
     // Every text pair passes WCAG 4.5:1 in both palettes (pc/tests/test_tokens.py).
     static readonly string[,] LookA={
-        {"Ground",   "#070D10", "#F4F9F9"},
-        {"Raised",   "#0E161A", "#FFFFFF"},
-        {"Line",     "#1D2C32", "#D8E4E6"},
-        {"Edge",     "#586F76", "#677E82"},
-        {"Ink",      "#EFF6F6", "#0B1D21"},
-        {"InkSoft",  "#B3C6CA", "#3F565B"},
-        {"InkFaint", "#91A5AA", "#546C71"},
-        {"Signal",   "#36DFC2", "#0C7C6D"},
-        {"OnSignal", "#070D10", "#FFFFFF"},
+        {"Ground",   "#050C0E", "#F2F8F8"},
+        {"Raised",   "#0A1417", "#FFFFFF"},
+        {"Line",     "#182A2F", "#D4E2E4"},
+        {"Edge",     "#556E73", "#637C80"},
+        {"Ink",      "#EDF6F6", "#081C20"},
+        {"InkSoft",  "#AFC6C9", "#3B5358"},
+        {"InkFaint", "#8EA6AA", "#506A6F"},
+        {"Signal",   "#2CE0C3", "#0C7C6D"},
+        {"OnSignal", "#050C0E", "#FFFFFF"},
     };
     // Look B overrides: warm paper and ink, the teal pen as the signal.
     static readonly string[,] LookB={
@@ -312,6 +312,18 @@ static class Theme {
     public static void Install(ResourceDictionary r){
         if(Current==null)Select(Startup());
         foreach(var t in Current.Tokens()){r[t.Key]=t.Value;r[t.Key+"Color"]=t.Value.Color;}
+        // Pure teal/cyan ambient glow & silk-ribbon wave colors (zero purple/violet tint).
+        if(Current.Dark){
+            r["BackdropGlowColor"]=Color.FromRgb(0x10,0x34,0x3B);
+            r["WaveCoreColor"]=Color.FromRgb(0x36,0xE8,0xCA);
+            r["WaveCyanColor"]=Color.FromRgb(0x2C,0xC8,0xFF);
+            r["WaveMintColor"]=Color.FromRgb(0x7E,0xF5,0xC6);
+        }else{
+            r["BackdropGlowColor"]=Color.FromRgb(0xC2,0xE5,0xE2);
+            r["WaveCoreColor"]=Color.FromRgb(0x0D,0x9F,0x8B);
+            r["WaveCyanColor"]=Color.FromRgb(0x1E,0x8F,0xD4);
+            r["WaveMintColor"]=Color.FromRgb(0x12,0xA6,0x7E);
+        }
         foreach(var f in typeof(Theme).GetFields(BindingFlags.Public|BindingFlags.Static)){
             if(f.FieldType==typeof(double) || f.FieldType==typeof(CornerRadius) || f.FieldType==typeof(Thickness))r[f.Name]=f.GetValue(null);
         }
