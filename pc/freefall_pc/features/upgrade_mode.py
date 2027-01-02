@@ -49,7 +49,7 @@ def toggle(ctx, msg):
 def memory(ctx):
     if ctx.request.get("vendor") in ("controls", "fake"):
         return []
-    state = ctx.state.get("upgrade_mode") or {}
+    state = (getattr(ctx, "state", None) or {}).get("upgrade_mode") or {}
     if not state.get("active"):
         return []
     return [
