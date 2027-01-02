@@ -22,6 +22,7 @@ from freefall_pc.features import (  # noqa: E402
     pipeline_planner,
     security_scan,
     semantic_verify,
+    self_heal,
     upgrade_mode,
 )
 
@@ -96,6 +97,11 @@ class ImprovementsChecklistTests(unittest.TestCase):
         self.assertEqual(semantic_verify.verify_outcome(["saved", "done"], "File saved, all done")["status"], "verified")
         self.assertEqual(semantic_verify.verify_outcome(["saved", "error"], "File saved")["status"], "partial")
         self.assertEqual(semantic_verify.verify_outcome(["saved"], "Nothing happened")["status"], "unverified")
+
+    def test_self_heal_and_predictive_resources(self):
+        self.assertIn("refresh_elements", self_heal.recover_plan("stale_target"))
+        self.assertEqual(self_heal.predict_resources("research")["parallel_desks"], 4)
+        self.assertEqual(self_heal.predict_resources("unknown")["workload"], "idle")
 
 
 if __name__ == "__main__":

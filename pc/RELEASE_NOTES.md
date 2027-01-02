@@ -1,4 +1,15 @@
-Skyfall 0.5.46 for Windows 11 x64
+Skyfall 0.5.47 for Windows 11 x64
+
+This release adds **per-window Upgrade tracking**, an **Arise notes & history viewer**, a **Quick command palette**, and **autonomous self-healing & predictive resource planning** on top of the exact obsidian-teal `0.5.46` UI.
+
+## What is new in 0.5.47
+
+- **Per-window Upgrade tracking (`UpgradeOverlay.cs`)**: The animated Ben 10 Upgrade–inspired cyan-teal outline now tracks the active foreground window bounds live.
+- **Arise notes & history viewer (`AriseViewer.cs`)**: Searchable window for plain JSONL Arise screen snapshots.
+- **Quick command palette (`QuickPalette.cs`)**: Fast launcher for Arise, Upgrade, dynamic widgets, notes, and Settings.
+- **Autonomous self-healing & predictive resources (`self_heal.py`)**: Deterministic recovery playbooks (`stale_target`, `timeout`, `popup_block`, `network_drop`) and workload-based concurrency/cache planning.
+
+## Earlier in 0.5.46
 
 This release refines the native WPF UI to precisely match the **obsidian-teal Skyfall v2.1** screenshots — zero purple/violet tint anywhere, deeper obsidian-teal surfaces, luminous cyan → teal → mint layered silk-ribbon wave visualizer, and a smoothly feathered radial backdrop halo.
 

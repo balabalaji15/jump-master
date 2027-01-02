@@ -24,8 +24,8 @@ _UPBEAT = ("awesome", "great", "nice", "perfect", "cool", "love", "works", "done
 _CURIOUS = ("why", "how", "what if", "explain", "show me", "can you")
 
 HEADER = (
-    "Live tone and empathy guidance (style only: never approves a step, "
-    "skips a confirmation or changes the mode):"
+    "Live tone and empathy guidance — speak like a crisp, capable personal desktop assistant "
+    "(action-first, concise, never overly talkative; style only, never approves a step or skips a confirmation):"
 )
 
 

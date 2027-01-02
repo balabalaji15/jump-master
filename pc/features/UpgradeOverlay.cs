@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -7,14 +8,20 @@ using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-// Visual overlays for Upgrade (animated edge outline around the active app, inspired
-// by Ben 10's Upgrade) and Arise (brief full-screen scan flash when capturing screen
-// content into encrypted local knowledge). Pure Theme.cs tokens; click-through and
-// topmost so they never block input or steal focus.
+// Visual overlays for Upgrade (animated edge outline that tracks the active
+// target app window, inspired by Ben 10's Upgrade) and Arise (brief full-screen
+// scan flash when capturing screen content into plain local knowledge).
 partial class Desktop {
+    [StructLayout(LayoutKind.Sequential)]
+    struct UpgradeRect { public int Left, Top, Right, Bottom; }
+
+    [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hWnd, out UpgradeRect rect);
+
     Window upgradeOverlayWin, ariseFlashWin;
     Rectangle upgradeBorderRect;
-    DispatcherTimer ariseFlashTimer;
+    DispatcherTimer ariseFlashTimer, upgradeTrackTimer;
+    bool upgradeOverlayActive;
 
     void Init_UpgradeOverlay(){
         On("upgrade_overlay", delegate(WorkerEvent e){
@@ -36,8 +43,28 @@ partial class Desktop {
         };
     }
 
+    void PositionUpgradeToTarget(){
+        if(upgradeOverlayWin == null) return;
+        IntPtr hwnd = IntPtr.Zero;
+        try{ hwnd = GetForegroundWindow(); }catch{}
+        UpgradeRect r;
+        if(hwnd != IntPtr.Zero && GetWindowRect(hwnd, out r) && (r.Right - r.Left) > 80 && (r.Bottom - r.Top) > 80){
+            upgradeOverlayWin.Left = r.Left;
+            upgradeOverlayWin.Top = r.Top;
+            upgradeOverlayWin.Width = r.Right - r.Left;
+            upgradeOverlayWin.Height = r.Bottom - r.Top;
+        }else{
+            upgradeOverlayWin.Left = SystemParameters.VirtualScreenLeft;
+            upgradeOverlayWin.Top = SystemParameters.VirtualScreenTop;
+            upgradeOverlayWin.Width = SystemParameters.VirtualScreenWidth;
+            upgradeOverlayWin.Height = SystemParameters.VirtualScreenHeight;
+        }
+    }
+
     void SetUpgradeOverlay(bool active){
+        upgradeOverlayActive = active;
         if(!active){
+            if(upgradeTrackTimer != null) upgradeTrackTimer.Stop();
             if(upgradeOverlayWin != null){
                 try{ upgradeOverlayWin.Hide(); }catch{}
             }
@@ -53,10 +80,6 @@ partial class Desktop {
                 ShowActivated = false,
                 IsHitTestVisible = false,
                 ResizeMode = ResizeMode.NoResize,
-                Left = SystemParameters.VirtualScreenLeft,
-                Top = SystemParameters.VirtualScreenTop,
-                Width = SystemParameters.VirtualScreenWidth,
-                Height = SystemParameters.VirtualScreenHeight,
             };
             upgradeBorderRect = new Rectangle{
                 StrokeThickness = Theme.S1,
@@ -67,17 +90,22 @@ partial class Desktop {
             };
             upgradeBorderRect.SetResourceReference(Shape.StrokeProperty, Token.Signal);
             upgradeOverlayWin.Content = upgradeBorderRect;
-        }
-        upgradeOverlayWin.Left = SystemParameters.VirtualScreenLeft;
-        upgradeOverlayWin.Top = SystemParameters.VirtualScreenTop;
-        upgradeOverlayWin.Width = SystemParameters.VirtualScreenWidth;
-        upgradeOverlayWin.Height = SystemParameters.VirtualScreenHeight;
-        upgradeOverlayWin.Show();
-        if(!testing && SystemParameters.ClientAreaAnimation){
-            var anim = new DoubleAnimation(0, 30, TimeSpan.FromSeconds(1.2)){
-                RepeatBehavior = RepeatBehavior.Forever,
+            upgradeTrackTimer = new DispatcherTimer{ Interval = TimeSpan.FromMilliseconds(100) };
+            upgradeTrackTimer.Tick += delegate{
+                if(upgradeOverlayActive) PositionUpgradeToTarget();
+                else upgradeTrackTimer.Stop();
             };
-            upgradeBorderRect.BeginAnimation(Shape.StrokeDashOffsetProperty, anim);
+        }
+        PositionUpgradeToTarget();
+        upgradeOverlayWin.Show();
+        if(!testing){
+            upgradeTrackTimer.Start();
+            if(SystemParameters.ClientAreaAnimation){
+                var anim = new DoubleAnimation(0, 30, TimeSpan.FromSeconds(1.2)){
+                    RepeatBehavior = RepeatBehavior.Forever,
+                };
+                upgradeBorderRect.BeginAnimation(Shape.StrokeDashOffsetProperty, anim);
+            }
         }
     }
 
