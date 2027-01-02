@@ -8,36 +8,41 @@ desktop shell is not hosted here.
 
 ## Design direction
 
-The reference is a single dark glass window floating on a slate backdrop:
+The prototype is a full-screen dark app surface with one persistent shell and a
+teal → cyan → mint visual language:
 
-- **Frame** — a large rounded-rectangle window (concentric radii: window
-  `clamp(20px, 2.6vw, 36px)`, inner shells `clamp(15px, 1.9vw, 24px)`) inset on a
-  soft slate gradient, with a thin 1px border and a soft outer shadow, plus a
-  small four-point star watermark at the bottom-right of the backdrop. The title
-  bar rule, floating inspector, palette, toasts and overlays are all rounded and
-  inset so no square element cuts across the window corners.
+- **Frame** — the app fills the viewport edge to edge with no outer window
+  border, radius, shadow or backdrop padding, and no star/Gemini watermark
+  anywhere. The title bar rule, floating inspector, palette, toasts and overlays
+  are rounded and inset.
+- **Sidebar** — a rounded navigation rail that stays visible across every view:
+  the orb emblem, **New Chat**, grouped section links and the Upgrade card. It
+  collapses to an icon rail below 940px and via its collapse button.
 - **Title bar** — `SKYFALL` wordmark, a `v2.1` teal badge and a live
   `● LISTENING` status on the left; a centred rounded search field
   (`⌘K`) in the middle; theme pill, mic, system inspector, settings gear and
   clock on the right.
-- **Home stage** — a centred, symmetrical flowing silk-ribbon waveform
-  (cyan → teal → mint) with a soft radial halo, the current request quote with a
-  blinking caret, and a small `Live • Processing request...` status line.
+- **Home stage** — a wide, centred silk-ribbon visualizer canvas (cyan → teal →
+  mint) with a soft radial halo and feathered, fully transparent edges. Every
+  ribbon drifts in the same direction at the same pace so the motion reads as
+  one calm, uniform flow. Below it sit the current request quote with a blinking
+  caret and a small `Live • Processing request...` status line.
 - **Quick commands** — one rounded pill group holding four segmented actions:
   `Optimize memory`, `UI Inspection`, `Habit Tracker`, `History`.
 - **Status cards** — three grounded rounded cards along the bottom:
   `CONVERSATION`, `LIVE EXECUTION` (slightly raised, live resource readout) and
-  `HABITS`. There is no sidebar.
+  `HABITS`.
 - **Palette** — deep ink/slate surfaces with a teal → cyan → mint glow. No purple
-  anywhere; light theme mirrors the same hues on a pale mist canvas.
+  theme anywhere (the visualizer and accents use the same teal family); light
+  theme mirrors the same hues on a pale mist canvas.
 - **Type** — system UI sans stack with a monospace face for telemetry, logs and
   clocks.
 - **Iconography** — one inline SVG sprite (stroke, `currentColor`) so icons stay
   monochrome in both themes.
 - **Density** — the home screen fits an 800×600 viewport with no scrolling; the
   top bar collapses cleanly and the cards stack on narrow widths.
-- **Motion** — ribbons drift continuously; the caret blinks; overlays slide and
-  views fade in; all animation honours reduced motion.
+- **Motion** — ribbons drift uniformly at one shared pace; the caret blinks;
+  overlays slide and views fade in; all animation honours reduced motion.
 
 ## Extended features
 
@@ -63,19 +68,22 @@ overlays and sub-views reached from the title bar, chips, cards and search:
 | Notification management | Settings → Notifications | Per-item toggles, clear all, delivery rules (push to phone off by default). |
 | Theme, motion, density | Title-bar pill, Settings | Dark/light (persisted in `localStorage`), reduce motion, compact density. |
 
-## Settings — control window
+## Settings — integrated shell panels
 
-The gear in the title bar (or palette → Settings, or the `open settings` command)
-opens a dedicated, Zyricon-style control window inside the Skyfall frame: a
-rounded sidebar with the orb emblem, **New Chat**, grouped navigation and an
-Upgrade card, beside a rounded main panel with a routing pill, Configuration and
-Export actions, hero orb, suggestion chips, anticipation bar, composer and three
-feature cards. Everything from the earlier Settings view stays reachable here,
-alongside the master-prompt feature areas:
+Settings are integrated directly into the main shell rather than hidden behind
+a separate page: the sidebar is always present beside the Home view and switches
+the main panel in place. The gear in the title bar (or palette → Settings, or the
+`open settings` command) jumps to the Settings view; selecting any sidebar
+section from Home swaps the content area to that panel and highlights the active
+item. The panel has a routing pill, Configuration and Export actions, a hero
+visualizer, suggestion chips, anticipation bar, composer and three feature
+cards. Everything from the earlier Settings view stays reachable here, alongside
+the master-prompt feature areas:
 
 | Sidebar section | Contains |
 | --- | --- |
-| Overview | Hero orb, Arise Capture / Brainstorm / Make a Plan chips, intent anticipation bar, prompt composer (Attach / Settings / Options / mic / send), three feature cards. |
+| Home | Full-screen main interface with the ribbon visualizer, request quote, quick commands and status cards. |
+| Overview | Hero visualizer (the same uniform ribbon canvas), Arise Capture / Brainstorm / Make a Plan chips, intent anticipation bar, prompt composer (Attach / Settings / Options / mic / send), three feature cards. |
 | Voice & Audio | Audio state + AEC equaliser, mic gain, AEC / push-to-talk / mute toggles, contextual handoff (Edge NPU / Hybrid / Cloud Offload + Strict Local Mode), live transcription, Voice tone, Custom voice aliases, voice command status. |
 | Appearance | Dark/Light segmented control, reduce motion, compact density, subtle 3D depth, adaptive interface modes + Lock Layout, quick shortcuts. |
 | Privacy & Security | Safety guard toggles, Privacy Shield preview with temporary unmask and re-scan, least-privilege permissions dashboard, safety-gate preview, semantic verification badges. |
