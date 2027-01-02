@@ -208,14 +208,41 @@
  </Window.Resources>
  <!-- About 720 x 470 inside the frame (the 17 December mock-up, pc/DESIGN.md section 9). -->
  <Grid>
-  <Border IsHitTestVisible="False" Opacity=".35">
+  <!-- Smoothly feathered radial backdrop (zero sharp top/bottom/side edges). -->
+  <Border IsHitTestVisible="False" Opacity=".42">
    <Border.Background>
-    <RadialGradientBrush Center="0.5,0.12" GradientOrigin="0.5,0.08" RadiusX="0.65" RadiusY="0.55">
+    <RadialGradientBrush Center="0.5,0.28" GradientOrigin="0.5,0.24" RadiusX="0.72" RadiusY="0.68">
      <GradientStop Color="{DynamicResource LineColor}" Offset="0"/>
+     <GradientStop Color="{DynamicResource RaisedColor}" Offset="0.5"/>
      <GradientStop Color="Transparent" Offset="1"/>
     </RadialGradientBrush>
    </Border.Background>
   </Border>
+  <!-- Subtle silk-ribbon wave visualizer behind the main stage, feathered to transparent on all sides. -->
+  <Canvas IsHitTestVisible="False" Opacity=".18" VerticalAlignment="Center" HorizontalAlignment="Center" Width="640" Height="110" ClipToBounds="False">
+   <Path StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,62 C110,18 220,96 340,48 C450,6 545,86 640,42">
+    <Path.Stroke>
+     <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+      <GradientStop Color="Transparent" Offset="0"/>
+      <GradientStop Color="{DynamicResource InkSoftColor}" Offset="0.32"/>
+      <GradientStop Color="{DynamicResource InkColor}" Offset="0.5"/>
+      <GradientStop Color="{DynamicResource InkSoftColor}" Offset="0.68"/>
+      <GradientStop Color="Transparent" Offset="1"/>
+     </LinearGradientBrush>
+    </Path.Stroke>
+   </Path>
+   <Path StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,50 C125,92 245,14 365,64 C470,104 560,26 640,60">
+    <Path.Stroke>
+     <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+      <GradientStop Color="Transparent" Offset="0"/>
+      <GradientStop Color="{DynamicResource EdgeColor}" Offset="0.28"/>
+      <GradientStop Color="{DynamicResource InkSoftColor}" Offset="0.5"/>
+      <GradientStop Color="{DynamicResource EdgeColor}" Offset="0.72"/>
+      <GradientStop Color="Transparent" Offset="1"/>
+     </LinearGradientBrush>
+    </Path.Stroke>
+   </Path>
+  </Canvas>
   <Grid Margin="{DynamicResource WindowPad}">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
   <Border BorderThickness="{DynamicResource Rule}" BorderBrush="{DynamicResource Line}" Padding="{DynamicResource HeaderPad}">

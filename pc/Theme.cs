@@ -88,20 +88,20 @@ static class Theme {
     // The self-test forces each one with Use().
     public static Func<string> Startup=delegate{return AppsUseLightTheme()?"light":"dark";};
 
-    // Look A ("Cosmic Violet"), inspired by the dark obsidian-violet glass UI:
-    // Dark uses deep obsidian-violet neutrals with luminous electric-violet Signal;
-    // Light uses soft mist-violet paper with deep royal-violet Signal.
+    // Look A ("Skyfall v2.1"), matching the native teal/cyan ink-slate desktop UI:
+    // Dark uses deep ink-slate neutrals with glowing teal Signal (#36DFC2);
+    // Light uses pale mist-teal neutrals with crisp deep-teal Signal (#0C7C6D).
     // Every text pair passes WCAG 4.5:1 in both palettes (pc/tests/test_tokens.py).
     static readonly string[,] LookA={
-        {"Ground",   "#0E0A14", "#F6F3FA"},
-        {"Raised",   "#191224", "#FFFFFF"},
-        {"Line",     "#2D223E", "#E2DAEE"},
-        {"Edge",     "#6C607E", "#7A6E8C"},
-        {"Ink",      "#F3EFFA", "#1A1426"},
-        {"InkSoft",  "#BCB3CE", "#524765"},
-        {"InkFaint", "#9C93AF", "#655A78"},
-        {"Signal",   "#B07CFF", "#6D28D9"},
-        {"OnSignal", "#0E0A14", "#FFFFFF"},
+        {"Ground",   "#070D10", "#F4F9F9"},
+        {"Raised",   "#0E161A", "#FFFFFF"},
+        {"Line",     "#1D2C32", "#D8E4E6"},
+        {"Edge",     "#586F76", "#677E82"},
+        {"Ink",      "#EFF6F6", "#0B1D21"},
+        {"InkSoft",  "#B3C6CA", "#3F565B"},
+        {"InkFaint", "#91A5AA", "#546C71"},
+        {"Signal",   "#36DFC2", "#0C7C6D"},
+        {"OnSignal", "#070D10", "#FFFFFF"},
     };
     // Look B overrides: warm paper and ink, the teal pen as the signal.
     static readonly string[,] LookB={
@@ -224,7 +224,7 @@ static class Theme {
     public const double S1=4, S2=8, S3=12, S4=16, S6=24, S8=32;
     // RadiusSurface also rounds the large buttons and the task field. RadiusPill: the pill
     // (the companion while Live or Drive works) is a capsule, half its height; its buttons too.
-    public static readonly CornerRadius RadiusControl=new CornerRadius(8), RadiusSurface=new CornerRadius(14),
+    public static readonly CornerRadius RadiusControl=new CornerRadius(10), RadiusSurface=new CornerRadius(14),
         RadiusPill=new CornerRadius(24), RadiusPillButton=new CornerRadius(16);
     // A tick box is 16 across, so the control radius would round it into a circle, which reads as a choice of one.
     public static readonly CornerRadius RadiusCheck=new CornerRadius(5);

@@ -1,4 +1,15 @@
-Skyfall 0.5.43 for Windows 11 x64
+Skyfall 0.5.44 for Windows 11 x64
+
+This release brings the **Skyfall v2.1 futuristic teal** native desktop UI to Windows WPF, with a smoothly feathered radial backdrop, an integrated silk-ribbon wave visualizer, softer rounded geometry, and no purple theme anywhere. All enlarged Custom instructions (`32,000` / `36,000` caps) and Phase 1–4 features remain included.
+
+## What is new in 0.5.44
+
+- **Teal v2.1 native palette**: Deep ink-slate dark theme (`#070D10` ground, `#0E161A` raised surfaces, `#36DFC2` glowing teal Signal) and pale mist-teal light theme (`#F4F9F9` ground, `#0C7C6D` deep-teal Signal), passing WCAG 4.5:1 text contrast.
+- **Smoothly feathered backdrop**: Soft multi-stop radial backdrop gradient fading cleanly to transparent on every edge with no sharp top, bottom, or side cuts.
+- **Integrated ribbon wave visualizer**: Subtle dual silk-ribbon curves on the main stage feathered to transparent at both ends.
+- **Softer modern controls**: `RadiusControl` 10, `RadiusSurface` 14, `RadiusCheck` 5.
+
+## Earlier in 0.5.43
 
 This release introduces a redesigned **Cosmic Violet** UI theme inspired by a modern obsidian-violet glass desktop assistant: deeper obsidian-violet surfaces, luminous electric-violet Live/active accent, softer rounded controls and input surfaces, an orb-framed Skyfall header mark, and a subtle ambient radial glow — all while maintaining WCAG 4.5:1 text contrast in both dark and light palettes.
 
