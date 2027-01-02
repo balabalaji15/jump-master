@@ -79,9 +79,11 @@ partial class Desktop {
             return Shortcut=Ui.Choice("Shortcut to talk",new[]{"Ctrl + Alt + Space","Ctrl + Alt + V","Ctrl + Alt + F","Microphone button only"});
         },delegate(Profile p){Shortcut.SelectedIndex=p.Shortcut;},delegate(Profile p){p.Shortcut=Shortcut.SelectedIndex;},null);
         AddSettingsSection("Custom instructions",300,delegate{
-            Instructions=Ui.TextArea("Custom instructions",500);
+            Instructions=Ui.TextArea("Custom instructions",0);
+            Instructions.Height=Theme.InstructionsHeight;
+            Instructions.VerticalScrollBarVisibility=ScrollBarVisibility.Auto;
             var s=new StackPanel();s.Children.Add(Instructions);
-            s.Children.Add(Ui.Note("Sent to the model with every task. Leave out passwords and keys."));
+            s.Children.Add(Ui.Note("No tight length limit. Sent to the model with every task. Leave out passwords and keys."));
             return s;
         },delegate(Profile p){Instructions.Text=p.Instructions;},delegate(Profile p){p.Instructions=Instructions.Text.Trim();},null);
         AddSettingsSection(null,400,delegate{return Speak=Ui.Toggle("Read replies aloud with Windows speech");},

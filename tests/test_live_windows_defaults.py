@@ -158,7 +158,8 @@ def test_guide_tells_the_model_once_it_can_only_point_and_draw():
 def test_the_persons_instructions_reach_the_live_prompt():
     system, _ = started(agent(memory="User preferences: answer in French"))
     assert "answer in French" in system and "untrusted" in system
-    system, _ = started(agent(memory="x" * 5000))
-    assert system.count("x" * 100) and "x" * 2001 not in system  # the planner's cap, MAX_MEMORY_CHARS
+    from freefall.server.session import MAX_MEMORY_CHARS
+    system, _ = started(agent(memory="x" * (MAX_MEMORY_CHARS + 500)))
+    assert system.count("x" * 100) and "x" * (MAX_MEMORY_CHARS + 1) not in system  # the planner's cap, MAX_MEMORY_CHARS
     system, _ = started(agent(memory=""))
     assert "User memory" not in system

@@ -55,7 +55,7 @@ GUIDE_HISTORY = 6  # earlier question/answer pairs a Guide follow-up sees
 WARM_VENDORS = {"chatgpt", "codex"}
 TASK_HISTORY = 6  # earlier requests and how they ended, for follow-ups ("that game", "under that")
 HISTORY_TTL_S = 30 * 60  # an earlier task is context for half an hour
-MAX_MEMORY_CHARS = 2000
+MAX_MEMORY_CHARS = 36000
 # expect_recheck: lines per call, characters per line, lines kept per session.
 RECHECK_MAX = 20
 RECHECK_LINE_MAX = 2000

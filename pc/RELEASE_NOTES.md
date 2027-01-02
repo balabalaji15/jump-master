@@ -1,4 +1,15 @@
-Skyfall 0.5.42 for Windows 11 x64
+Skyfall 0.5.43 for Windows 11 x64
+
+This release introduces a redesigned **Cosmic Violet** UI theme inspired by a modern obsidian-violet glass desktop assistant: deeper obsidian-violet surfaces, luminous electric-violet Live/active accent, softer rounded controls and input surfaces, an orb-framed Skyfall header mark, and a subtle ambient radial glow — all while maintaining WCAG 4.5:1 text contrast in both dark and light palettes.
+
+## What is new in 0.5.43
+
+- **Cosmic Violet palette**: Deep obsidian-violet dark theme (`#0E0A14` ground, `#191224` raised surfaces, `#B07CFF` electric-violet Signal) and matching soft mist-violet light theme (`#F6F3FA` ground, `#6D28D9` royal-violet Signal).
+- **Softer modern geometry**: Refined rounded corners (`RadiusControl` 8, `RadiusSurface` 14, `RadiusCheck` 5) and deeper companion elevation shadow.
+- **Expanded custom instructions**: Enlarged the Custom instructions editor (`InstructionsHeight` 220 with vertical scrolling and no tight UI `MaxLength` cap) and raised worker/brain memory caps to 32,000 / 36,000 characters so you can add detailed prompts.
+- **Ambient glow & orb emblem**: Subtle radial glow behind the main window and a circular orb-framed Skyfall emblem in the header.
+
+## Earlier in 0.5.42
 
 This release integrates master prompt v2.1 into the core app logic: action-first autonomous orchestration, CPU and latency telemetry with critical voice-only alerts, speech-to-text spelling correction, habit learning with next-command prediction and a bounded smart cache, structured JSON/graph voice macros, a modular plugin framework, dynamic prompt refinement, and stronger credential-exfiltration blocking on top of Skyfall 0.5.41.
 
