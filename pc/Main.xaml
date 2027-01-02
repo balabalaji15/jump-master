@@ -210,6 +210,17 @@
  <Grid>
   <!-- Smoothly feathered obsidian-teal radial backdrop (zero sharp top/bottom/side edges, no purple). -->
   <Border IsHitTestVisible="False" Opacity=".62">
+   <Border.Triggers>
+    <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+     <BeginStoryboard>
+      <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+       <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0.46" To="0.78" Duration="0:0:4.5">
+        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+       </DoubleAnimation>
+      </Storyboard>
+     </BeginStoryboard>
+    </EventTrigger>
+   </Border.Triggers>
    <Border.Background>
     <RadialGradientBrush Center="0.5,0.34" GradientOrigin="0.5,0.30" RadiusX="0.72" RadiusY="0.62">
      <GradientStop Color="{DynamicResource BackdropGlowColor}" Offset="0"/>
@@ -218,8 +229,31 @@
     </RadialGradientBrush>
    </Border.Background>
   </Border>
-  <!-- Layered cyan -> teal -> mint silk-ribbon wave visualizer, smoothly feathered on all sides. -->
-  <Canvas IsHitTestVisible="False" Opacity=".38" VerticalAlignment="Center" HorizontalAlignment="Center" Width="680" Height="130" ClipToBounds="False">
+  <!-- Layered cyan -> teal -> mint silk-ribbon wave visualizer, smoothly feathered & animated. -->
+  <Canvas IsHitTestVisible="False" Opacity=".42" VerticalAlignment="Center" HorizontalAlignment="Center" Width="680" Height="130" ClipToBounds="False" RenderTransformOrigin="0.5,0.5">
+   <Canvas.RenderTransform>
+    <TransformGroup>
+     <ScaleTransform x:Name="WaveScale" ScaleX="1" ScaleY="1"/>
+     <TranslateTransform x:Name="WaveShift" X="0" Y="0"/>
+    </TransformGroup>
+   </Canvas.RenderTransform>
+   <Canvas.Triggers>
+    <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+     <BeginStoryboard>
+      <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+       <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0.32" To="0.58" Duration="0:0:3.6">
+        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+       </DoubleAnimation>
+       <DoubleAnimation Storyboard.TargetName="WaveScale" Storyboard.TargetProperty="ScaleY" From="0.88" To="1.14" Duration="0:0:3.2">
+        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+       </DoubleAnimation>
+       <DoubleAnimation Storyboard.TargetName="WaveShift" Storyboard.TargetProperty="X" From="-14" To="14" Duration="0:0:5.2">
+        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+       </DoubleAnimation>
+      </Storyboard>
+     </BeginStoryboard>
+    </EventTrigger>
+   </Canvas.Triggers>
    <!-- Soft teal halo behind the ribbons -->
    <Border Width="540" Height="96" Canvas.Left="70" Canvas.Top="17">
     <Border.Background>
