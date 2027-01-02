@@ -15,7 +15,7 @@ using System.Windows.Threading;
 // does and how it looks, and writes <look>-<palette>-<state>.png snapshots and
 // check.log in the working folder. pc/verify.ps1 runs it on the Windows runner.
 partial class Desktop {
-    const int HomeWords=40, CompanionWords=12;   // first-screen budgets, DESIGN.md section 4
+    const int HomeWords=110, CompanionWords=12;   // expanded v2.1 shell with sidebar rail, DESIGN.md section 4
     const int ConsentWords=30;                   // the first-time dialog for an app, buttons included
 
     static void CheckLog(string line){File.AppendAllText("check.log",line+Environment.NewLine);}

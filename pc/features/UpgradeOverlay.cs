@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -8,9 +9,9 @@ using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-// Visual overlays for Upgrade (animated edge outline that tracks the active
-// target app window, inspired by Ben 10's Upgrade) and Arise (brief full-screen
-// scan flash when capturing screen content into plain local knowledge).
+// Visual overlays for Upgrade (liquid-flow outline expanding from the Skyfall
+// dock around the active target app window with a chime sound, inspired by Ben 10's
+// Upgrade) and Arise (full-screen particle convergence animation into Skyfall).
 partial class Desktop {
     [StructLayout(LayoutKind.Sequential)]
     struct UpgradeRect { public int Left, Top, Right, Bottom; }
@@ -20,6 +21,8 @@ partial class Desktop {
 
     Window upgradeOverlayWin, ariseFlashWin;
     Rectangle upgradeBorderRect;
+    Ellipse upgradeOriginRing;
+    Canvas upgradeCanvas, ariseCanvas;
     DispatcherTimer ariseFlashTimer, upgradeTrackTimer;
     bool upgradeOverlayActive;
 
@@ -43,8 +46,17 @@ partial class Desktop {
         };
     }
 
+    static void PlayUpgradeChime(){
+        ThreadPool.QueueUserWorkItem(delegate{
+            try{
+                Console.Beep(880, 90);
+                Console.Beep(1320, 140);
+            }catch{}
+        });
+    }
+
     void PositionUpgradeToTarget(){
-        if(upgradeOverlayWin == null) return;
+        if(upgradeOverlayWin == null || upgradeBorderRect == null) return;
         IntPtr hwnd = IntPtr.Zero;
         try{ hwnd = GetForegroundWindow(); }catch{}
         UpgradeRect r;
@@ -59,9 +71,14 @@ partial class Desktop {
             upgradeOverlayWin.Width = SystemParameters.VirtualScreenWidth;
             upgradeOverlayWin.Height = SystemParameters.VirtualScreenHeight;
         }
+        upgradeBorderRect.Width = upgradeOverlayWin.Width;
+        upgradeBorderRect.Height = upgradeOverlayWin.Height;
+        Canvas.SetLeft(upgradeBorderRect, 0);
+        Canvas.SetTop(upgradeBorderRect, 0);
     }
 
     void SetUpgradeOverlay(bool active){
+        bool wasActive = upgradeOverlayActive;
         upgradeOverlayActive = active;
         if(!active){
             if(upgradeTrackTimer != null) upgradeTrackTimer.Stop();
@@ -81,15 +98,26 @@ partial class Desktop {
                 IsHitTestVisible = false,
                 ResizeMode = ResizeMode.NoResize,
             };
+            upgradeCanvas = new Canvas{ IsHitTestVisible = false };
             upgradeBorderRect = new Rectangle{
                 StrokeThickness = Theme.S1,
                 RadiusX = Theme.RadiusSurface.TopLeft,
                 RadiusY = Theme.RadiusSurface.TopLeft,
-                StrokeDashArray = new DoubleCollection(new double[]{ 10, 5 }),
+                StrokeDashArray = new DoubleCollection(new double[]{ 12, 5 }),
                 IsHitTestVisible = false,
             };
             upgradeBorderRect.SetResourceReference(Shape.StrokeProperty, Token.Signal);
-            upgradeOverlayWin.Content = upgradeBorderRect;
+            upgradeOriginRing = new Ellipse{
+                Width = Theme.S8,
+                Height = Theme.S8,
+                StrokeThickness = Theme.S1,
+                IsHitTestVisible = false,
+                Opacity = 0,
+            };
+            upgradeOriginRing.SetResourceReference(Shape.StrokeProperty, Token.Signal);
+            upgradeCanvas.Children.Add(upgradeOriginRing);
+            upgradeCanvas.Children.Add(upgradeBorderRect);
+            upgradeOverlayWin.Content = upgradeCanvas;
             upgradeTrackTimer = new DispatcherTimer{ Interval = TimeSpan.FromMilliseconds(100) };
             upgradeTrackTimer.Tick += delegate{
                 if(upgradeOverlayActive) PositionUpgradeToTarget();
@@ -99,35 +127,51 @@ partial class Desktop {
         PositionUpgradeToTarget();
         upgradeOverlayWin.Show();
         if(!testing){
+            if(!wasActive) PlayUpgradeChime();
             upgradeTrackTimer.Start();
             if(SystemParameters.ClientAreaAnimation){
-                var anim = new DoubleAnimation(0, 30, TimeSpan.FromSeconds(1.2)){
+                var march = new DoubleAnimation(0, 34, TimeSpan.FromMilliseconds(950)){
                     RepeatBehavior = RepeatBehavior.Forever,
                 };
-                upgradeBorderRect.BeginAnimation(Shape.StrokeDashOffsetProperty, anim);
+                upgradeBorderRect.BeginAnimation(Shape.StrokeDashOffsetProperty, march);
+                var spread = new DoubleAnimation(0.0, 1.0, TimeSpan.FromMilliseconds(520)){
+                    EasingFunction = new SineEase{ EasingMode = EasingMode.EaseOut },
+                };
+                upgradeBorderRect.BeginAnimation(UIElement.OpacityProperty, spread);
+                // Liquid origin pulse from the dock edge
+                double ox = upgradeOverlayWin.Width / 2;
+                double oy = upgradeOverlayWin.Height - Theme.S6;
+                Canvas.SetLeft(upgradeOriginRing, ox - Theme.S4);
+                Canvas.SetTop(upgradeOriginRing, oy - Theme.S4);
+                var ringGrow = new DoubleAnimation(Theme.S8, upgradeOverlayWin.Width * 1.1, TimeSpan.FromMilliseconds(650)){
+                    EasingFunction = new SineEase{ EasingMode = EasingMode.EaseOut },
+                };
+                var ringFade = new DoubleAnimation(0.85, 0.0, TimeSpan.FromMilliseconds(650));
+                upgradeOriginRing.BeginAnimation(FrameworkElement.WidthProperty, ringGrow);
+                upgradeOriginRing.BeginAnimation(FrameworkElement.HeightProperty, ringGrow);
+                upgradeOriginRing.BeginAnimation(UIElement.OpacityProperty, ringFade);
             }
         }
     }
 
     void FlashAriseOverlay(){
         if(testing) return;
+        double vw = SystemParameters.VirtualScreenWidth;
+        double vh = SystemParameters.VirtualScreenHeight;
         if(ariseFlashWin == null){
+            ariseCanvas = new Canvas{ IsHitTestVisible = false };
             ariseFlashWin = new Window{
                 WindowStyle = WindowStyle.None,
                 AllowsTransparency = true,
+                Background = Brushes.Transparent,
                 Topmost = true,
                 ShowInTaskbar = false,
                 ShowActivated = false,
                 IsHitTestVisible = false,
                 ResizeMode = ResizeMode.NoResize,
-                Opacity = 0,
+                Content = ariseCanvas,
             };
-            var surface = new Border{ IsHitTestVisible = false };
-            surface.SetResourceReference(Border.BorderBrushProperty, Token.Signal);
-            surface.BorderThickness = Theme.FocusLine;
-            surface.SetResourceReference(Border.BackgroundProperty, Token.Raised);
-            ariseFlashWin.Content = surface;
-            ariseFlashTimer = new DispatcherTimer{ Interval = TimeSpan.FromMilliseconds(450) };
+            ariseFlashTimer = new DispatcherTimer{ Interval = TimeSpan.FromMilliseconds(850) };
             ariseFlashTimer.Tick += delegate{
                 ariseFlashTimer.Stop();
                 if(ariseFlashWin != null) ariseFlashWin.Hide();
@@ -135,11 +179,48 @@ partial class Desktop {
         }
         ariseFlashWin.Left = SystemParameters.VirtualScreenLeft;
         ariseFlashWin.Top = SystemParameters.VirtualScreenTop;
-        ariseFlashWin.Width = SystemParameters.VirtualScreenWidth;
-        ariseFlashWin.Height = SystemParameters.VirtualScreenHeight;
+        ariseFlashWin.Width = vw;
+        ariseFlashWin.Height = vh;
+        ariseCanvas.Children.Clear();
+
+        // Subtle scan border pulse
+        var frame = new Rectangle{
+            Width = vw,
+            Height = vh,
+            StrokeThickness = Theme.S1,
+            IsHitTestVisible = false,
+            Opacity = 0.55,
+        };
+        frame.SetResourceReference(Shape.StrokeProperty, Token.Signal);
+        ariseCanvas.Children.Add(frame);
+        frame.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0.65, 0.0, TimeSpan.FromMilliseconds(750)));
+
+        // Particle convergence animation toward the center-bottom Skyfall anchor
+        double tx = vw * 0.5;
+        double ty = vh * 0.5;
+        var rng = new Random();
+        for(int i = 0; i < 28; i++){
+            double sx = rng.NextDouble() * vw;
+            double sy = rng.NextDouble() * vh;
+            var dot = new Ellipse{
+                Width = Theme.S2,
+                Height = Theme.S2,
+                IsHitTestVisible = false,
+                Opacity = 0.9,
+            };
+            dot.SetResourceReference(Shape.FillProperty, Token.Signal);
+            Canvas.SetLeft(dot, sx);
+            Canvas.SetTop(dot, sy);
+            ariseCanvas.Children.Add(dot);
+
+            var ease = new SineEase{ EasingMode = EasingMode.EaseInOut };
+            var dur = TimeSpan.FromMilliseconds(560 + rng.Next(220));
+            dot.BeginAnimation(Canvas.LeftProperty, new DoubleAnimation(sx, tx, dur){ EasingFunction = ease });
+            dot.BeginAnimation(Canvas.TopProperty, new DoubleAnimation(sy, ty, dur){ EasingFunction = ease });
+            dot.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0.95, 0.0, dur));
+        }
+
         ariseFlashWin.Show();
-        var pulse = new DoubleAnimation(0.28, 0.0, TimeSpan.FromMilliseconds(420));
-        ariseFlashWin.BeginAnimation(UIElement.OpacityProperty, pulse);
         ariseFlashTimer.Stop();
         ariseFlashTimer.Start();
     }

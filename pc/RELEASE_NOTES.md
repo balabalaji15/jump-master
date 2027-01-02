@@ -1,4 +1,15 @@
-Skyfall 0.5.47 for Windows 11 x64
+Skyfall 0.5.48 for Windows 11 x64
+
+This release rebuilds the native WPF window into the **Skyfall v2.1 obsidian-teal desktop shell** (top titlebar, persistent left sidebar rail, centered search pill, Upgrade card), adds the **Arise particle convergence overlay** (silent, concluding with "Arise completed."), upgrades **Upgrade** with a **dock-origin liquid-flow outline animation + chime sound**, and fixes **Bluetooth / Home-Theater speaker echo loops** with strict half-duplex playback mic gating.
+
+## What is new in 0.5.48
+
+- **Skyfall v2.1 desktop shell (`Main.xaml`, `SidebarNav.cs`)**: `1080x680` obsidian-teal window with 64px-style titlebar (`SKYFALL v2.1`, centered command search), persistent `212px` left sidebar rail (`New chat`, `Features`, `Workspaces`, bottom `Upgrade` card), and smooth feathered cyan-teal-mint wave backdrop.
+- **Arise particle convergence overlay (`UpgradeOverlay.cs`, `arise.py`)**: 28 cyan-teal particles converge across the screen with zero mid-action chatter, ending with `"Arise completed."`.
+- **Ben 10 Upgrade liquid outline & chime (`UpgradeOverlay.cs`, `upgrade_mode.py`)**: Two-tone chime (`ding-ding`) + liquid origin pulse expanding from the dock edge into a live per-window marching cyan-teal outline, plus deep MCP/CLI/codebase guidance.
+- **Bluetooth / Home-Theater echo-loop fix (`src/freefall/live/agent.py`)**: Strict half-duplex playback mic gating in speaker mode (`not self.duplex`) stops outgoing mic audio while the agent's own voice plays (plus 2.0 s BT latency/reverb tail), eliminating repeated feedback loops.
+
+## Earlier in 0.5.47
 
 This release adds **per-window Upgrade tracking**, an **Arise notes & history viewer**, a **Quick command palette**, and **autonomous self-healing & predictive resource planning** on top of the exact obsidian-teal `0.5.46` UI.
 

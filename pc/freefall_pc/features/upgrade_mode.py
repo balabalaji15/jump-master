@@ -101,6 +101,7 @@ def memory(ctx):
         return []
     app = state.get("app") or "the active application"
     return [
-        f"Upgrade mode is active for {app}: use direct MCP and coding workflow tools when available, "
-        "retain workflow context across steps, and obey all explicit user approval gates."
+        f"Upgrade mode is active for {app}: take thorough workflow control using MCP, "
+        "command-line/terminal tools, and direct codebase inspection when available. "
+        "Retain full app context across steps and obey all explicit user approval gates."
     ]

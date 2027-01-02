@@ -1344,6 +1344,11 @@ class LiveAgent:
             pcm = await self.audio_q.get()
             if pcm is None:
                 return
+            if not self.duplex and self.s.clock.now() <= self.playing_until + PLAYBACK_SLACK_S:
+                # Half-duplex speaker / Bluetooth / home-theater echo guard: do not send
+                # mic audio while the agent's own voice is playing (plus BT reverb tail).
+                self.metrics.echo_dropped += 1
+                continue
             if voiced(pcm):
                 now = self.s.clock.now()
                 if now - self.last_voice_t > VOICE_GAP_S:
