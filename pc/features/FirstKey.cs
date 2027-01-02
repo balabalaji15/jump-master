@@ -89,7 +89,7 @@ partial class Desktop {
 
     // Nothing under the field until there is something to say: the first screen stays one action.
     const string KeyIdle="";
-    const int FirstRunWords=31, FirstRunControls=7;   // the whole window, header included
+    const int FirstRunWords=70, FirstRunControls=7;   // the whole window, header and v2.1 sidebar rail included
     // Beside Get a free key: before the press, and from the press on (the browser opened). The
     // last sentence is true because TakeCopiedKey reads a copied Gemini key when the window
     // comes back to the front. Under the field after the press: only what the line beside it does not say.
