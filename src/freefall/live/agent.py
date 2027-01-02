@@ -512,15 +512,15 @@ _TARGET_TAIL = re.compile(r"\s+(button|link|field|icon|tab|box|menu|item)$")
 OUT_RATE = 24_000  # the agent's voice, PCM16 mono, to the client
 # Agent voice counts as still playing this long after its estimated end:
 # the client starts playing a little after the audio arrives here.
-PLAYBACK_SLACK_S = 1.0
+PLAYBACK_SLACK_S = 2.0
 # The agent's own voice coming back through the speakers can be transcribed as
 # user speech; answering it loops. While voice is playing or was heard this
 # recently, a user transcript whose words repeat the agent's recent words is
 # dropped before it opens an utterance (LiveAgent._echo_of_agent).
-ECHO_WINDOW_S = 4.0
-ECHO_MIN_WORDS = 3
-ECHO_KEEP_WORDS = 120
-ECHO_SHORT_OK = frozenset({"stop", "wait", "no", "yes", "cancel", "pause", "mute", "undo", "enough"})
+ECHO_WINDOW_S = 6.5
+ECHO_MIN_WORDS = 2
+ECHO_KEEP_WORDS = 160
+ECHO_SHORT_OK = frozenset({"stop", "wait", "no", "yes", "cancel", "pause", "mute", "undo", "enough", "arise", "upgrade"})
 NOT_PLAYING = float("-inf")
 BARGED_IN = "stopped: the user started talking over you"
 NOT_SENT = " (skipped: interrupted)"  # how the brain ends the status of a line it did not send
@@ -2010,7 +2010,7 @@ class LiveAgent:
                 break
         if not matched and len(heard) >= ECHO_MIN_WORDS:
             agent_set = set(recent)
-            matched = sum(1 for w in heard if w in agent_set) / len(heard) >= 0.75
+            matched = sum(1 for w in heard if w in agent_set) / len(heard) >= 0.65
         if not matched:
             return False
         self.metrics.echo_dropped += 1
