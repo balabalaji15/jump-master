@@ -1,4 +1,17 @@
-Skyfall 0.5.44 for Windows 11 x64
+Skyfall 0.5.45 for Windows 11 x64
+
+This release completes the Skyfall improvements checklist on top of the **Teal v2.1** native WPF UI (`0.5.44`) and enlarged Custom instructions (`0.5.43`).
+
+## What is new in 0.5.45
+
+- **Arise command (`arise.py`)**: Say "Arise" to save a redacted, DPAPI-encrypted snapshot of active screen context into local memory with searchable recall.
+- **Upgrade command & overlay state (`upgrade_mode.py`)**: Say "Upgrade" to enter retained-context master workflow mode and emit `upgrade_overlay` state around the target app (respecting all safety approvals).
+- **Mouse gestures (`mouse_gestures.py`)**: Pointer stroke recognizer (`left`, `right`, `up`, `down`, `L`, `Z`) mapped to customizable desktop actions.
+- **Dynamic widgets (`dynamic_widgets.py`)**: Validated JSON widget spec builder (`metric`, `checklist`, `progress`, `table`, `alert`).
+- **Focus-aware notifications (`notifications.py`)**: Priority filtering across `normal`, `focus`, `deep_work`, and `meeting` modes.
+- **Global event awareness (`event_calendar.py`)**, **proactive security scan (`security_scan.py`)**, **pipeline task decomposition & capability negotiation (`pipeline_planner.py`)**, and **autonomous semantic verification (`semantic_verify.py`)**.
+
+## Earlier in 0.5.44
 
 This release brings the **Skyfall v2.1 futuristic teal** native desktop UI to Windows WPF, with a smoothly feathered radial backdrop, an integrated silk-ribbon wave visualizer, softer rounded geometry, and no purple theme anywhere. All enlarged Custom instructions (`32,000` / `36,000` caps) and Phase 1–4 features remain included.
 
