@@ -29,16 +29,29 @@ from freefall_pc.features import (  # noqa: E402
 class ImprovementsChecklistTests(unittest.TestCase):
     def test_arise_capture_and_recall(self):
         self.assertTrue(arise.is_arise_command("Skyfall arise"))
+        self.assertTrue(arise.is_arise_command("Arise"))
         self.assertFalse(arise.is_arise_command("Open notepad"))
+        raw_elements = [
+            {"role": "button", "name": "Deploy"},
+            {"role": "text", "name": "Status", "value": "Build succeeded"},
+        ]
+        formatted = arise.format_elements(raw_elements)
+        self.assertIn("Deploy", formatted)
+        self.assertIn("Build succeeded", formatted)
         with tempfile.TemporaryDirectory() as tmp:
             cfg = SimpleNamespace(data_dir=tmp)
-            arise.save_snapshot(cfg, "VS Code", "editing theme tokens", title="Skyfall", now=1700000000.0)
-            items = arise.recall_snapshots(cfg, query="tokens", limit=5)
+            arise.save_snapshot(cfg, "VS Code", formatted, title="Skyfall", now=1700000000.0)
+            items = arise.recall_snapshots(cfg, query="Deploy", limit=5)
             self.assertEqual(len(items), 1)
             self.assertEqual(items[0]["app"], "VS Code")
+            ctx = SimpleNamespace(request={"vendor": "gemini"}, config=cfg, state={})
+            mem = arise.memory(ctx)
+            self.assertTrue(mem and any("Build succeeded" in line for line in mem))
 
     def test_upgrade_command_detection(self):
         self.assertTrue(upgrade_mode.is_upgrade_command("Upgrade VS Code"))
+        self.assertEqual(upgrade_mode.extract_target("Upgrade to Antigravity"), "Antigravity")
+        self.assertEqual(upgrade_mode.extract_target("Upgrade to VS Code"), "VS Code")
         self.assertFalse(upgrade_mode.is_upgrade_command("exit upgrade"))
         self.assertTrue(upgrade_mode.is_exit_upgrade("Please exit upgrade now"))
 
